@@ -10,7 +10,7 @@ const en = {
     title: 'Free birth chart · AstrologyBird',
     description: 'Calculate your birth chart with Swiss Ephemeris precision: planets, houses, aspects and your Sun, Moon and Rising sign.',
   },
-  nav: { home: 'astrologybird.com', account: 'Create your free account', chart: 'Birth chart', relationship: 'Relationship' },
+  nav: { home: 'astrologybird.com', account: 'Create your free account', chart: 'Your chart', relationship: 'You + them', label: 'Main menu', language: 'Language' },
   acct: {
     myAccount: 'My account',
     loginTitle: 'Sign in or create your account',
@@ -96,7 +96,7 @@ const en = {
     metaDescription: 'Compare two birth charts. See the aspects between you, where your planets land in each other\'s houses, and the composite chart of your relationship.',
     eyebrow: 'Relationship chart',
     title: 'What happens between the two of you?',
-    lead: 'Compare two birth charts (synastry) and meet the chart of the relationship itself (composite). Free, no account needed.',
+    lead: 'Their chart next to yours: where you pull, where you rub, and the chart you make together. Free, no account needed.',
     personA: 'You',
     personB: 'The other person',
     submit: 'Compare our charts',
@@ -162,7 +162,7 @@ const en = {
   hero: {
     eyebrow: 'Free birth chart',
     title: 'Where were the stars when you arrived?',
-    lead: 'Enter your birth details and see your chart: planets, houses, aspects and your Big Three. No account needed.',
+    lead: 'Your planets, houses and Big Three, in about a minute. Free, no account, nobody watching.',
   },
   form: {
     name: 'Name (optional)',
@@ -207,6 +207,9 @@ const en = {
     warnNonexistent: 'This local time did not exist (clocks went forward). We used the time just before the change.',
     warnAmbiguous: 'This local time happened twice (clocks went back). We used the first one.',
     warnFallback: 'Placidus houses do not work this close to the pole, so we used Porphyry houses.',
+    next: 'Now theirs.',
+    nextText: 'The one who is on your mind tonight. Put their chart next to yours and see what happens between you.',
+    nextCta: 'Your chart + theirs, free',
     save: 'Save this chart',
     saveText: 'Create a free AstrologyBird account to keep your chart, add the people you love for relationship readings, and get a personal daily digest.',
     saveTextSignedIn: 'Add this chart to your people, so you can open it or compare it with yours any time.',
@@ -257,7 +260,7 @@ const nl: Dictionary = {
     title: 'Gratis geboortehoroscoop · AstrologyBird',
     description: 'Bereken je geboortehoroscoop met de precisie van de Swiss Ephemeris: planeten, huizen, aspecten en je zon, maan en ascendant.',
   },
-  nav: { home: 'astrologybird.com', account: 'Maak je gratis account', chart: 'Geboortehoroscoop', relationship: 'Relatie' },
+  nav: { home: 'astrologybird.com', account: 'Maak je gratis account', chart: 'Jouw horoscoop', relationship: 'Jij + die ander', label: 'Hoofdmenu', language: 'Taal' },
   acct: {
     myAccount: 'Mijn account',
     loginTitle: 'Log in of maak je account',
@@ -343,7 +346,7 @@ const nl: Dictionary = {
     metaDescription: 'Vergelijk twee geboortehoroscopen. Zie de aspecten tussen jullie, in welke huizen jullie planeten bij elkaar vallen en de composiethoroscoop van jullie relatie.',
     eyebrow: 'Relatiehoroscoop',
     title: 'Wat gebeurt er tussen jullie twee?',
-    lead: 'Vergelijk twee geboortehoroscopen (synastrie) en ontmoet de horoscoop van de relatie zelf (composiet). Gratis, zonder account.',
+    lead: 'Hun horoscoop naast de jouwe: waar het trekt, waar het schuurt, en de horoscoop die jullie samen maken. Gratis, zonder account.',
     personA: 'Jij',
     personB: 'De ander',
     submit: 'Vergelijk onze horoscopen',
@@ -409,7 +412,7 @@ const nl: Dictionary = {
   hero: {
     eyebrow: 'Gratis geboortehoroscoop',
     title: 'Hoe stonden de sterren toen jij aankwam?',
-    lead: 'Vul je geboortegegevens in en zie je horoscoop: planeten, huizen, aspecten en je Big Three. Zonder account.',
+    lead: 'Je planeten, huizen en Big Three, in ongeveer een minuut. Gratis, zonder account, niemand kijkt mee.',
   },
   form: {
     name: 'Naam (optioneel)',
@@ -454,6 +457,9 @@ const nl: Dictionary = {
     warnNonexistent: 'Deze lokale tijd bestond niet (de klok ging vooruit). We gebruikten de tijd vlak voor de omschakeling.',
     warnAmbiguous: 'Deze lokale tijd kwam twee keer voor (de klok ging terug). We gebruikten de eerste.',
     warnFallback: 'Placidus-huizen werken niet zo dicht bij de pool, daarom gebruikten we Porphyrius-huizen.',
+    next: 'Nu die van hen.',
+    nextText: 'Degene aan wie je vannacht denkt. Leg hun horoscoop naast de jouwe en zie wat er tussen jullie gebeurt.',
+    nextCta: 'Jouw horoscoop + die van hen, gratis',
     save: 'Bewaar deze horoscoop',
     saveText: 'Maak een gratis AstrologyBird-account om je horoscoop te bewaren, je dierbaren toe te voegen voor relatie-duidingen en een persoonlijke daily digest te krijgen.',
     saveTextSignedIn: 'Voeg deze horoscoop toe aan je mensen, zodat je hem altijd kunt openen of met de jouwe kunt vergelijken.',

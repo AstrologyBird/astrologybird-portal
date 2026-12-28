@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { LOCALES, getDictionary, isLocale, localePath } from '../../lib/i18n';
 import AccountLink from '../../components/AccountLink';
+import { LangSwitch, NavLinks } from '../../components/SiteNav';
 import { ACCOUNTS_OPEN } from '../../lib/supabase/config';
 import '../globals.css';
 
@@ -28,7 +29,6 @@ export default async function LangLayout({ children, params }: { children: React
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
-  const waitlist = process.env.NEXT_PUBLIC_WAITLIST_URL ?? 'https://www.astrologybird.com/waitlist';
   return (
     <html lang={lang}>
       <head>
@@ -40,26 +40,27 @@ export default async function LangLayout({ children, params }: { children: React
         />
       </head>
       <body>
+        <div className="sky" aria-hidden="true" />
         <div className="wrap">
           <header className="topbar">
             <a href={lang === 'nl' ? 'https://www.astrologybird.com/nl' : 'https://www.astrologybird.com'} aria-label={t.nav.home}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.svg" alt="AstrologyBird" width={148} height={34} />
             </a>
-            <nav>
-              <a className="navlink" href={localePath(lang)}>{t.nav.chart}</a>
-              <a className="navlink" href={localePath(lang, '/relationship')}>{t.nav.relationship}</a>
-              {ACCOUNTS_OPEN && <a className="navlink" href={localePath(lang, '/constellation')}>{t.con.nav}</a>}
-              {ACCOUNTS_OPEN && <a className="navlink" href={localePath(lang, '/bird')}>{t.bird.nav}</a>}
-              <span className="lang">
-                <a href={localePath('en')} aria-current={lang === 'en'}>EN</a>
-                <a href={localePath('nl')} aria-current={lang === 'nl'}>NL</a>
-              </span>
-              <AccountLink lang={lang} t={t} waitlistUrl={waitlist} />
-            </nav>
+            <NavLinks
+              lang={lang}
+              label={t.nav.label}
+              items={[
+                { path: '/', label: t.nav.chart },
+                { path: '/relationship', label: t.nav.relationship },
+                ...(ACCOUNTS_OPEN ? [{ path: '/constellation', label: t.con.nav }, { path: '/bird', label: t.bird.nav }] : []),
+              ]}
+            />
+            {ACCOUNTS_OPEN && <AccountLink lang={lang} t={t} />}
           </header>
           {children}
           <footer className="footer">
+            <LangSwitch lang={lang} label={t.nav.language} />
             <span>{t.footer.privacy}</span>
             <a href={lang === 'nl' ? 'https://www.astrologybird.com/nl' : 'https://www.astrologybird.com'}>{t.footer.back}</a>
           </footer>
