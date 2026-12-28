@@ -32,7 +32,12 @@ export async function POST(req: NextRequest) {
   const waiverAt = new Date().toISOString();
   const base = `${appUrl()}${lang === 'nl' ? '/nl' : ''}`;
 
-  const session = await s.checkout.sessions.create({
+  // Stripe refuses the session when, for example, the price id is from the other mode (test vs live),
+  // a product id was pasted instead of a price id, or Stripe Tax has no origin address yet. Log the
+  // reason so it shows in the Vercel logs instead of a bare 500.
+  let session: Awaited<ReturnType<typeof s.checkout.sessions.create>>;
+  try {
+    session = await s.checkout.sessions.create({
     mode: 'subscription',
     line_items: [{ price, quantity: 1 }],
     client_reference_id: user.id,
@@ -53,6 +58,11 @@ export async function POST(req: NextRequest) {
     },
     success_url: `${base}/membership?welcome=1`,
     cancel_url: `${base}/membership`,
-  });
+    });
+  } catch (err) {
+    const e = err as { type?: string; code?: string; param?: string; message?: string };
+    console.error('stripe checkout failed', e.type, e.code, e.param, e.message);
+    return NextResponse.json({ error: 'stripe' }, { status: 502 });
+  }
   return NextResponse.json({ url: session.url });
 }
