@@ -6,7 +6,7 @@ import { FOUNDING_SEATS, PLANS, appUrl, priceFor, stripe, type Plan } from '../.
 
 export const dynamic = 'force-dynamic';
 
-// Starts a Stripe Checkout for Inner Circle. The page only calls this after the
+// Starts a Stripe Checkout for the club membership (name: CLUB in lib/i18n.ts). The page only calls this after the
 // buyer ticked "start now, I waive my 14-day withdrawal right" (digital content).
 export async function POST(req: NextRequest) {
   const s = stripe();

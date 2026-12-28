@@ -63,13 +63,29 @@ redirect URLs `https://app.astrologybird.com/**`, `https://*-astrology-bird.verc
 - `/constellation`: the user and their saved people as one sky. Lines show synastry between everyone
   (gold = flow, red = friction, dashed red over gold = both). Lines a slow planet touches this week pulse.
   Group composite (circular mean of each point) for any selection; download as PNG. Free accounts see
-  5 people (`FREE_CONSTELLATION`), Inner Circle sees everyone. Logic in `lib/constellation.ts`.
+  5 people (`FREE_CONSTELLATION`), members see everyone. Logic in `lib/constellation.ts`.
 - `/tap/<card>`: landing page for the chip / QR code in the physical deck; links to Ask the Bird.
 - `/preview/constellation`: local design preview with sample people (404 in production).
 - Schema: `supabase/migrations/20261107100000_reader_directory.sql` (applied 2026-11-11): reader directory tables for marketplace phase 1.
 - Card art for the web: `public/cards/*.jpg` (360 px wide, made from the deck PNGs).
 
-## Inner Circle membership (Stripe)
+## The 11pm Club chat
+
+- `/club`: chat between signed-in people in four rooms (`ROOMS` in `lib/lounge.ts`). First visit asks for a room name,
+  an optional sign, 18+ and the house rules. Others only ever see that name, the sign and the messages: no real name,
+  e-mail, birth data or user ids leave the server.
+- Free accounts get a guest pass: `LOUNGE_FREE_MINUTES` (default 10), given once per account, or every day with
+  `LOUNGE_FREE_RESET=daily`. Time counts only while the page is open and visible (each 4-second poll adds the time
+  since the last one, gaps over 20 s count as away). Members (`memberships`, see below) have no clock.
+- Safety: no links, e-mail, phone numbers or social handles in messages; 1 message per 3 s, 20 per 5 min; report
+  (reason list) and block (both ways invisible). Three reports, or one "might be under 18", hide a message for
+  everyone. Every report is mailed to `LOUNGE_REPORTS_TO` (default info@astrologybird.com) via Resend.
+  To keep someone out: set `banned_at` on their row in `lounge_members`.
+- The tables (`supabase/migrations/20261228130000_lounge_chat.sql`) have RLS on and no policies; only the API routes
+  under `/api/lounge` touch them, with `SUPABASE_SECRET_KEY`.
+- The club name lives in one place: `CLUB` in `lib/i18n.ts`.
+
+## The 11pm Club membership (Stripe)
 
 - `/membership`: plans (monthly €9.99, yearly €89, Founding Member €69/yr, 333 numbered places), a required
   "start now, I waive my 14-day withdrawal right" checkbox, then Stripe Checkout (`/api/checkout`, iDEAL/card,

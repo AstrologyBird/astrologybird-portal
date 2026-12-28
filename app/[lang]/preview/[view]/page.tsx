@@ -6,6 +6,7 @@ import type { PersonRow, ProfileRow } from '../../../../lib/people';
 import { loadSky } from '../../../../lib/constellation-server';
 import ConstellationSky from '../../../../components/ConstellationSky';
 import MembershipClient from '../../../../components/MembershipClient';
+import ClubChat from '../../../../components/ClubChat';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +37,10 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
   if (view === 'membership' || view === 'member') {
     const row = view === 'member' ? { status: 'active' as const, plan: 'founding' as const, current_period_end: '2027-12-03T12:00:00Z', founding_number: 27, stripe_customer_id: 'cus_preview' } : null;
     return <main><section className="hero"><div className="eyebrow">{t.mem.eyebrow}</div><h1>{t.mem.title}</h1><p className="lead">{t.mem.lead}</p></section><MembershipClient lang={lang} t={t} row={row} open seatsLeft={306} welcome={false} /></main>;
+  }
+  if (view === 'club') {
+    // The chat polls /api/lounge; for a design preview, mock that in the browser.
+    return <main><section className="hero club-hero"><div className="eyebrow">{t.lounge.eyebrow}</div><h1>{t.lounge.title}</h1><p className="lead">{t.lounge.lead}</p></section><ClubChat lang={lang} t={t} membershipOpen /></main>;
   }
   notFound();
 }

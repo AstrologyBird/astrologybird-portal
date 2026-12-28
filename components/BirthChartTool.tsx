@@ -243,6 +243,14 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
           )}
 
           {!fromAccount && (
+            <section className="card next">
+              <h2>{t.result.next}</h2>
+              <p>{t.result.nextText}</p>
+              <a className="btn" href={localePath(lang, '/relationship')}>{t.result.nextCta}</a>
+            </section>
+          )}
+
+          {!fromAccount && (
             <section className="card save">
               <h2>{t.result.save}</h2>
               <p>{signedIn ? t.result.saveTextSignedIn : t.result.saveText}</p>
