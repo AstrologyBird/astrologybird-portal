@@ -26,7 +26,7 @@ export default async function BirdPage({ params }: { params: Promise<{ lang: str
         <h1>{t.bird.title}</h1>
         <p className="lead">{t.bird.lead}</p>
       </section>
-      <BirdChat lang={lang} t={t} waitlistUrl={process.env.NEXT_PUBLIC_WAITLIST_URL ?? 'https://www.astrologybird.com/waitlist'} />
+      <BirdChat lang={lang} t={t} membershipOpen={Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_MONTHLY)} />
     </main>
   );
 }
