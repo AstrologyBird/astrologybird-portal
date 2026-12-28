@@ -1,0 +1,54 @@
+import { supabaseServer } from '../../../../lib/supabase/server';
+import { supabaseAdmin } from '../../../../lib/supabase/admin';
+import { FREE_SECONDS, bodyProblem, isRoom, loungeContext, usedSeconds } from '../../../../lib/lounge';
+
+export const dynamic = 'force-dynamic';
+
+const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+
+async function session() {
+  const admin = supabaseAdmin();
+  if (!admin) return { error: json({ error: 'unavailable' }, 503) } as const;
+  const sb = await supabaseServer();
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return { error: json({ error: 'signin' }, 401) } as const;
+  return { sb, admin, user } as const;
+}
+
+/** Post a message to a room. */
+export async function POST(req: Request) {
+  const s = await session();
+  if ('error' in s) return s.error;
+  const { sb, admin, user } = s;
+  const body = await req.json().catch(() => null) as { room?: unknown; body?: unknown } | null;
+  if (!isRoom(body?.room)) return json({ error: 'room' }, 400);
+  const text = typeof body?.body === 'string' ? body.body.trim().replace(/\n{3,}/g, '\n\n') : '';
+  const problem = bodyProblem(text);
+  if (problem) return json({ error: problem }, 400);
+
+  const { me, member } = await loungeContext(sb, admin, user.id);
+  if (!me) return json({ error: 'join' }, 400);
+  if (me.banned_at) return json({ error: 'banned' }, 403);
+  if (!member && usedSeconds(me) >= FREE_SECONDS) return json({ error: 'locked' }, 402);
+
+  // Slow down floods: one message per 3 seconds, 20 per 5 minutes.
+  const { data: recent } = await admin.from('lounge_messages').select('created_at')
+    .eq('author_id', user.id).gte('created_at', new Date(Date.now() - 5 * 60_000).toISOString())
+    .order('created_at', { ascending: false }).limit(20);
+  if (recent?.length && (Date.now() - new Date(recent[0].created_at).getTime() < 3000 || recent.length >= 20)) return json({ error: 'slow' }, 429);
+
+  const { data, error } = await admin.from('lounge_messages').insert({ room: body!.room, author_id: user.id, body: text }).select('id,created_at').single();
+  if (error || !data) return json({ error: 'save' }, 500);
+  return json({ id: data.id, at: data.created_at, handle: me.handle, sign: me.sign });
+}
+
+/** Take back your own message: ?id=123 */
+export async function DELETE(req: Request) {
+  const s = await session();
+  if ('error' in s) return s.error;
+  const id = Number(new URL(req.url).searchParams.get('id'));
+  if (!Number.isInteger(id) || id <= 0) return json({ error: 'id' }, 400);
+  const { error } = await s.admin.from('lounge_messages').update({ hidden_at: new Date().toISOString(), hidden_reason: 'author' })
+    .eq('id', id).eq('author_id', s.user.id).is('hidden_at', null);
+  return error ? json({ error: 'save' }, 500) : json({ ok: true });
+}

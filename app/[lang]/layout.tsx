@@ -51,6 +51,7 @@ export default async function LangLayout({ children, params }: { children: React
               <a className="navlink" href={localePath(lang, '/relationship')}>{t.nav.relationship}</a>
               {ACCOUNTS_OPEN && <a className="navlink" href={localePath(lang, '/constellation')}>{t.con.nav}</a>}
               {ACCOUNTS_OPEN && <a className="navlink" href={localePath(lang, '/bird')}>{t.bird.nav}</a>}
+              {ACCOUNTS_OPEN && <a className="navlink" href={localePath(lang, '/club')}>{t.lounge.nav}</a>}
               {ACCOUNTS_OPEN && process.env.STRIPE_PRICE_MONTHLY && <a className="navlink" href={localePath(lang, '/membership')}>{t.mem.nav}</a>}
               <span className="lang">
                 <a href={localePath('en')} aria-current={lang === 'en'}>EN</a>
