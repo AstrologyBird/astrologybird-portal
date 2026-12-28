@@ -16,3 +16,10 @@ export async function questionsUsedThisMonth(sb: SupabaseClient, userId: string)
     .eq('owner_id', userId).eq('role', 'user').gte('created_at', start);
   return count ?? 0;
 }
+
+/** Founding Member seats taken so far (rows with a number). Needs the admin client. */
+export async function foundingTaken(admin: SupabaseClient | null): Promise<number> {
+  if (!admin) return 0;
+  const { count } = await admin.from('memberships').select('user_id', { count: 'exact', head: true }).not('founding_number', 'is', null);
+  return count ?? 0;
+}

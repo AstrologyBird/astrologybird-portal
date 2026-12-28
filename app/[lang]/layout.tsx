@@ -54,6 +54,7 @@ export default async function LangLayout({ children, params }: { children: React
                 { path: '/', label: t.nav.chart },
                 { path: '/relationship', label: t.nav.relationship },
                 ...(ACCOUNTS_OPEN ? [{ path: '/constellation', label: t.con.nav }, { path: '/bird', label: t.bird.nav }] : []),
+                ...(ACCOUNTS_OPEN && process.env.STRIPE_PRICE_MONTHLY ? [{ path: '/membership', label: t.mem.nav }] : []),
               ]}
             />
             {ACCOUNTS_OPEN && <AccountLink lang={lang} t={t} />}
@@ -62,7 +63,11 @@ export default async function LangLayout({ children, params }: { children: React
           <footer className="footer">
             <LangSwitch lang={lang} label={t.nav.language} />
             <span>{t.footer.privacy}</span>
-            <a href={lang === 'nl' ? 'https://www.astrologybird.com/nl' : 'https://www.astrologybird.com'}>{t.footer.back}</a>
+            <span className="footer-links">
+              <a href={localePath(lang, '/terms')}>{t.footer.terms}</a>
+              <a href={localePath(lang, '/privacy')}>{t.footer.privacyPolicy}</a>
+              <a href={lang === 'nl' ? 'https://www.astrologybird.com/nl' : 'https://www.astrologybird.com'}>{t.footer.back}</a>
+            </span>
           </footer>
         </div>
       </body>

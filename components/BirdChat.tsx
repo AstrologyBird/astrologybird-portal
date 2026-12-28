@@ -7,7 +7,7 @@ interface Msg { role: 'user' | 'assistant'; content: string }
 interface CardInfo { id: string; glyph: string; en: { name: string; title: string; question: string }; nl: { name: string; title: string; question: string } }
 interface State { messages: Msg[]; member: boolean; remaining: number | null; limit: number; hasProfile: boolean; card: CardInfo | null }
 
-export default function BirdChat({ lang, t, waitlistUrl }: { lang: Locale; t: Dictionary; waitlistUrl: string }) {
+export default function BirdChat({ lang, t, membershipOpen }: { lang: Locale; t: Dictionary; membershipOpen: boolean }) {
   const [state, setState] = useState<State | null>(null);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -77,6 +77,7 @@ export default function BirdChat({ lang, t, waitlistUrl }: { lang: Locale; t: Di
 
   return (
     <div className="bird">
+      <p className="bird-ai-notice"><span className="ai-badge">{t.bird.aiBadge}</span> {t.bird.aiNotice}</p>
       {card && (
         <aside className="bird-card" aria-label={t.bird.cardToday}>
           <span className="bird-card-glyph" aria-hidden="true">{state.card!.glyph || '✦'}</span>
@@ -98,7 +99,7 @@ export default function BirdChat({ lang, t, waitlistUrl }: { lang: Locale; t: Di
         )}
         {state.messages.map((m, i) => (
           <div key={i} className={`bird-msg bird-${m.role}`}>
-            <span className="bird-who">{m.role === 'user' ? t.bird.you : t.bird.bird}</span>
+            <span className="bird-who">{m.role === 'user' ? t.bird.you : <>{t.bird.bird} <span className="ai-badge">{t.bird.aiBadge}</span></>}</span>
             <div className="bird-text">{m.content || (busy && i === state.messages.length - 1 ? <span className="hint">{t.bird.thinking}</span> : null)}</div>
           </div>
         ))}
@@ -111,7 +112,9 @@ export default function BirdChat({ lang, t, waitlistUrl }: { lang: Locale; t: Di
         <div className="card bird-empty">
           <h2>{t.bird.quotaTitle}</h2>
           <p>{t.bird.quotaLead}</p>
-          <a className="btn" href={waitlistUrl}>{t.bird.quotaCta}</a>
+          {membershipOpen
+            ? <a className="btn" href={localePath(lang, '/membership')}>{t.bird.quotaCtaMember}</a>
+            : <a className="btn" href={process.env.NEXT_PUBLIC_WAITLIST_URL ?? 'https://www.astrologybird.com/waitlist'}>{t.bird.quotaCta}</a>}
         </div>
       ) : (
         <form className="bird-form" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
