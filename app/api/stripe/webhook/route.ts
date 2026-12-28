@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import type Stripe from 'stripe';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
-import { FOUNDING_SEATS, planForPrice, stripe, type Plan } from '../../../../lib/stripe';
+import { planForPrice, stripe, type Plan } from '../../../../lib/stripe';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,20 +64,6 @@ export async function POST(req: NextRequest) {
   }, { onConflict: 'user_id' });
   if (error) return NextResponse.json({ error: 'db' }, { status: 500 });
 
-  if (plan === 'founding' && (status === 'active' || status === 'trialing')) await assignFoundingNumber(admin, userId);
   return NextResponse.json({ received: true });
 }
 
-/** Gives a Founding Member the next free number once; a member keeps their number for good. */
-async function assignFoundingNumber(admin: NonNullable<ReturnType<typeof supabaseAdmin>>, userId: string) {
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const { data: mine } = await admin.from('memberships').select('founding_number').eq('user_id', userId).maybeSingle();
-    if (mine?.founding_number) return;
-    const { data: top } = await admin.from('memberships').select('founding_number').not('founding_number', 'is', null)
-      .order('founding_number', { ascending: false }).limit(1).maybeSingle();
-    const next = (top?.founding_number ?? 0) + 1;
-    if (next > FOUNDING_SEATS) return;
-    const { error } = await admin.from('memberships').update({ founding_number: next }).eq('user_id', userId).is('founding_number', null);
-    if (!error) return;
-  }
-}

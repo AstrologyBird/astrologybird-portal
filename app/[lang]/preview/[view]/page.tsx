@@ -35,8 +35,8 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
     return <main><section className="hero"><div className="eyebrow">{t.con.eyebrow}</div><h1>{t.con.title}</h1><p className="lead">{t.con.lead}</p></section><ConstellationSky lang={lang} t={t} initial={sky!} /></main>;
   }
   if (view === 'membership' || view === 'member') {
-    const row = view === 'member' ? { status: 'active' as const, plan: 'founding' as const, current_period_end: '2027-12-03T12:00:00Z', founding_number: 27, stripe_customer_id: 'cus_preview' } : null;
-    return <main><section className="hero"><div className="eyebrow">{t.mem.eyebrow}</div><h1>{t.mem.title}</h1><p className="lead">{t.mem.lead}</p></section><MembershipClient lang={lang} t={t} row={row} open seatsLeft={306} welcome={false} /></main>;
+    const row = view === 'member' ? { status: 'active' as const, plan: 'yearly' as const, current_period_end: '2027-12-03T12:00:00Z', stripe_customer_id: 'cus_preview' } : null;
+    return <main><section className="hero"><div className="eyebrow">{t.mem.eyebrow}</div><h1>{t.mem.title}</h1><p className="lead">{t.mem.lead}</p></section><MembershipClient lang={lang} t={t} row={row} open welcome={false} /></main>;
   }
   if (view === 'club') {
     // The chat polls /api/lounge; for a design preview, mock that in the browser.
