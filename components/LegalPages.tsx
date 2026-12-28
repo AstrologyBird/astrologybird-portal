@@ -34,10 +34,10 @@ export function Terms({ lang }: { lang: Locale }) {
 
       <h2>5. {CLUB} membership</h2>
       <ul>
-        <li>{CLUB} membership is a subscription: monthly (€9.99) or yearly (€89). Founding Member costs €69 per year and is limited to 333 numbered places. Prices include VAT.</li>
+        <li>{CLUB} membership is a subscription: monthly (€9.99) or yearly (€89). We use the Dutch small business scheme (KOR), so no VAT is charged.</li>
         <li>Payments are handled by Stripe. The subscription renews automatically at the end of each period until you cancel.</li>
         <li>You can cancel at any time under <a href={localePath(lang, '/membership')}>Manage membership</a>. Your access continues until the end of the period you paid for. We do not refund part-periods.</li>
-        <li>We may change prices for future periods. We tell you at least 30 days in advance and you can cancel before the change. A Founding Member keeps the Founding price as long as the membership runs without a break.</li>
+        <li>We may change prices for future periods. We tell you at least 30 days in advance and you can cancel before the change.</li>
         <li>If a payment fails, we may pause member features until it is paid.</li>
       </ul>
 

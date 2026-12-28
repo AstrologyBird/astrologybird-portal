@@ -87,13 +87,13 @@ redirect URLs `https://app.astrologybird.com/**`, `https://*-astrology-bird.verc
 
 ## The 11pm Club membership (Stripe)
 
-- `/membership`: plans (monthly €9.99, yearly €89, Founding Member €69/yr, 333 numbered places), a required
+- `/membership`: plans (monthly €9.99, yearly €89; no VAT, KOR small business scheme), a required
   "start now, I waive my 14-day withdrawal right" checkbox, then Stripe Checkout (`/api/checkout`, iDEAL/card,
-  Stripe Tax). Members see their plan, Founding number and a "Manage membership" button (`/api/billing`, Stripe customer portal).
+  no Stripe Tax). Members see their plan and a "Manage membership" button (`/api/billing`, Stripe customer portal).
 - `/api/stripe/webhook` is the only writer of `memberships`: it handles `checkout.session.completed` and
   `customer.subscription.created|updated|deleted`, stores status, plan, period end, Stripe ids and the waiver moment,
-  and numbers Founding Members once. Schema: `supabase/migrations/20261203120000_membership_checkout.sql`.
-- Stripe setup: three recurring prices (tax behaviour inclusive), Stripe Tax on, customer portal on (cancel at period end),
+  Schema: `supabase/migrations/20261203120000_membership_checkout.sql`.
+- Stripe setup: two recurring prices (monthly, yearly), Stripe Tax off, customer portal on (cancel at period end),
   webhook endpoint `https://app.astrologybird.com/api/stripe/webhook` with the four events above. Env vars in `.env.example`.
 - The membership page and nav link stay closed until `STRIPE_SECRET_KEY` and the price ids are set.
 

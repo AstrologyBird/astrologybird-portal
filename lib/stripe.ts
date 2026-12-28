@@ -1,16 +1,13 @@
 import Stripe from 'stripe';
 
-export type Plan = 'monthly' | 'yearly' | 'founding';
-export const PLANS: Plan[] = ['monthly', 'yearly', 'founding'];
-/** Founding Members are numbered 1..FOUNDING_SEATS. */
-export const FOUNDING_SEATS = 333;
+export type Plan = 'monthly' | 'yearly';
+export const PLANS: Plan[] = ['monthly', 'yearly'];
 
 /** Stripe Price ids per plan, set in Vercel (test ids in Preview, live ids in Production). */
 export function priceFor(plan: Plan): string | undefined {
   return {
     monthly: process.env.STRIPE_PRICE_MONTHLY,
     yearly: process.env.STRIPE_PRICE_YEARLY,
-    founding: process.env.STRIPE_PRICE_FOUNDING,
   }[plan] || undefined;
 }
 

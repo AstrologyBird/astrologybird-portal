@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { supabaseServer } from '../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../lib/supabase/admin';
-import { foundingTaken, isMember } from '../../../lib/membership';
-import { FOUNDING_SEATS, PLANS, appUrl, priceFor, stripe, type Plan } from '../../../lib/stripe';
+import { isMember } from '../../../lib/membership';
+import { PLANS, appUrl, priceFor, stripe, type Plan } from '../../../lib/stripe';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,14 +26,13 @@ export async function POST(req: NextRequest) {
   if (!price) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
 
   if (await isMember(sb, user.id)) return NextResponse.json({ error: 'member' }, { status: 409 });
-  if (plan === 'founding' && (await foundingTaken(admin)) >= FOUNDING_SEATS) return NextResponse.json({ error: 'soldout' }, { status: 409 });
 
   const { data: row } = await admin.from('memberships').select('stripe_customer_id').eq('user_id', user.id).maybeSingle();
   const waiverAt = new Date().toISOString();
   const base = `${appUrl()}${lang === 'nl' ? '/nl' : ''}`;
 
-  // Stripe refuses the session when, for example, the price id is from the other mode (test vs live),
-  // a product id was pasted instead of a price id, or Stripe Tax has no origin address yet. Log the
+  // Stripe refuses the session when, for example, the price id is from the other mode (test vs live)
+  // or a product id was pasted instead of a price id. Log the
   // reason so it shows in the Vercel logs instead of a bare 500.
   let session: Awaited<ReturnType<typeof s.checkout.sessions.create>>;
   try {
@@ -42,8 +41,7 @@ export async function POST(req: NextRequest) {
     line_items: [{ price, quantity: 1 }],
     client_reference_id: user.id,
     ...(row?.stripe_customer_id ? { customer: row.stripe_customer_id } : { customer_email: user.email }),
-    automatic_tax: { enabled: true },
-    ...(row?.stripe_customer_id ? { customer_update: { address: 'auto' as const } } : {}),
+    // No Stripe Tax: AstrologyBird uses the Dutch small business scheme (KOR) and charges no VAT.
     billing_address_collection: 'auto',
     allow_promotion_codes: true,
     locale: lang,
