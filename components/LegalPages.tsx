@@ -1,5 +1,5 @@
 import type { Locale } from '../lib/i18n';
-import { localePath } from '../lib/i18n';
+import { CLUB, localePath } from '../lib/i18n';
 import { COMPANY } from '../lib/legal';
 
 // English is the binding text. The Dutch pages show the same text with a short note,
@@ -19,7 +19,7 @@ export function Terms({ lang }: { lang: Locale }) {
 
       <h2>1. Who we are</h2>
       <Who />
-      <p>These terms apply to app.astrologybird.com, your AstrologyBird account and the Inner Circle membership.</p>
+      <p>These terms apply to app.astrologybird.com, your AstrologyBird account and the {CLUB} membership.</p>
 
       <h2>2. What AstrologyBird is, and is not</h2>
       <p>AstrologyBird offers astrology, oracle cards and reflection for self-knowledge and enjoyment. Charts are calculated with Swiss Ephemeris; their meaning is interpretation, not fact.</p>
@@ -32,9 +32,9 @@ export function Terms({ lang }: { lang: Locale }) {
       <h2>4. Your account</h2>
       <p>You sign in with a link sent to your e-mail address. Keep access to that mailbox safe. Only save other people&apos;s birth details if you have a good reason to and they would not object. You can delete people, your birth details and your account at any time.</p>
 
-      <h2>5. Inner Circle membership</h2>
+      <h2>5. {CLUB} membership</h2>
       <ul>
-        <li>Inner Circle is a subscription: monthly (€9.99) or yearly (€89). Founding Member costs €69 per year and is limited to 333 numbered places. Prices include VAT.</li>
+        <li>{CLUB} membership is a subscription: monthly (€9.99) or yearly (€89). Founding Member costs €69 per year and is limited to 333 numbered places. Prices include VAT.</li>
         <li>Payments are handled by Stripe. The subscription renews automatically at the end of each period until you cancel.</li>
         <li>You can cancel at any time under <a href={localePath(lang, '/membership')}>Manage membership</a>. Your access continues until the end of the period you paid for. We do not refund part-periods.</li>
         <li>We may change prices for future periods. We tell you at least 30 days in advance and you can cancel before the change. A Founding Member keeps the Founding price as long as the membership runs without a break.</li>
@@ -42,13 +42,14 @@ export function Terms({ lang }: { lang: Locale }) {
       </ul>
 
       <h2>6. Right of withdrawal</h2>
-      <p>As a consumer in the EU you normally have 14 days to withdraw from an online purchase. Inner Circle gives you digital content and features right away. Before paying, you ask us to start immediately and confirm that you lose your right of withdrawal once access starts. Without that confirmation we cannot start your membership. You can still cancel any time as described above.</p>
+      <p>As a consumer in the EU you normally have 14 days to withdraw from an online purchase. The membership gives you digital content and features right away. Before paying, you ask us to start immediately and confirm that you lose your right of withdrawal once access starts. Without that confirmation we cannot start your membership. You can still cancel any time as described above.</p>
 
       <h2>7. Readers in our directory</h2>
       <p>Readers listed on astrologybird.com are independent. If you book a reading, you make the agreement and payment directly with the reader. AstrologyBird is not a party to that agreement and is not responsible for the reading, but we do want to hear about any reader who breaks The Bird Code.</p>
 
       <h2>8. Fair use</h2>
       <p>Do not misuse the service: no attempts to break in, scrape it at scale, resell access or use the Bird to harm others. We may suspend accounts that do.</p>
+      <p>The {CLUB} chat is for people aged 18 and older and has house rules: be kind, share no links or contact details, no selling, nothing sexual. Others see only the name you choose there and, if you want, one sign. Never share your own or anyone else&apos;s full name or birth details in the chat. We may remove messages and keep people out of the chat when they break the house rules or when we receive reports. Free accounts get a guest pass of limited minutes; members can stay as long as they like.</p>
 
       <h2>9. Our work</h2>
       <p>The AstrologyBird deck, card art, texts, videos and the Bird are ours. You may share screenshots and your own charts for personal use. The chart engine is open source under the AGPL-3.0 licence.</p>
@@ -80,6 +81,7 @@ export function Privacy({ lang }: { lang: Locale }) {
         <li><strong>E-mail address and name</strong>, to sign you in and address you.</li>
         <li><strong>Your birth date, time and place</strong>, and those of people you save, to calculate charts, relationships and Your Constellation.</li>
         <li><strong>Your conversations with the Bird</strong>, so the conversation can continue and to count free questions.</li>
+        <li><strong>The club chat</strong>: the name and sign you chose there, your messages, the minutes you spent there, and the reports and blocks you made. Other people only see your chosen name, sign and messages, never your e-mail, real name or birth details. Reported messages are read by us to keep the chat safe.</li>
         <li><strong>Digest settings</strong> and which days a digest was sent.</li>
         <li><strong>Membership details</strong>: plan, status, renewal date, Stripe customer number and the moment you asked for immediate access. We never see or store your card or bank details.</li>
       </ul>
@@ -106,7 +108,7 @@ export function Privacy({ lang }: { lang: Locale }) {
       <p>We only use the cookies needed to keep you signed in. No tracking or advertising cookies, so there is no cookie banner.</p>
 
       <h2>How long</h2>
-      <p>Account data stays until you delete it or your account. Deleting your account removes your birth details, saved people and Bird conversations. Payment records are kept for 7 years.</p>
+      <p>Account data stays until you delete it or your account. Deleting your account removes your birth details, saved people, Bird conversations and club chat messages. Payment records are kept for 7 years.</p>
 
       <h2>Your rights</h2>
       <p>You may see, correct, download or delete your data, and object to or limit its use. Most of this you can do in your account; for anything else e-mail <strong>{COMPANY.email}</strong>. We answer within one month. You may also complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>

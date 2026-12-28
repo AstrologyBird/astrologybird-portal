@@ -3,7 +3,7 @@
 import type { AspectType, Chart, PointKey, SignKey } from './chart-types';
 import { SIGNS } from './glyphs';
 
-/** Free accounts see this many people in their constellation; Inner Circle sees everyone they saved. */
+/** Free accounts see this many people in their constellation; members see everyone they saved. */
 export const FREE_CONSTELLATION = 5;
 
 /** Points that carry a relationship, with how much each one counts. */
