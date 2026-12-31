@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { isMember } from './membership';
 import { SIGNS } from './glyphs';
-import type { SignKey } from './chart-types';
+import type { Chart, SignKey } from './chart-types';
+import { cleanPlacements, type Placement, type PlacementPoint } from './lounge-shared';
 
 /** The rooms of the club chat. Names and lines live in the dictionary (t.lounge.rooms). */
 export const ROOMS = ['awake', 'love', 'shadow', 'charts'] as const;
@@ -29,9 +30,44 @@ export type ReportReason = (typeof REPORT_REASONS)[number];
 export const HANDLE_RE = /^[A-Za-z0-9_.-]{3,20}$/;
 export const isSign = (x: unknown): x is SignKey => typeof x === 'string' && (SIGNS as string[]).includes(x);
 
+export { PLACEMENT_POINTS, MAX_PLACEMENTS, cleanPlacements, type Placement, type PlacementPoint } from './lounge-shared';
+
+/** What "fill from my chart" suggests: the personal points, plus the ascendant when the birth time is known. */
+export function placementsFromChart(chart: Chart): Placement[] {
+  const want: PlacementPoint[] = ['sun', 'moon', 'mercury', 'venus', 'mars'];
+  const out: Placement[] = [];
+  for (const key of want) {
+    const pos = chart.points.find((x) => x.key === key);
+    if (pos && !(key === 'moon' && chart.moonSignUncertain)) out.push({ p: key, s: pos.sign });
+  }
+  if (chart.timeKnown && chart.angles) out.push({ p: 'asc', s: chart.angles.asc.sign });
+  return cleanPlacements(out) ?? [];
+}
+
 export interface LoungeMember {
-  user_id: string; handle: string; sign: SignKey | null; free_seconds_used: number; free_period: string | null;
+  user_id: string; handle: string; sign: SignKey | null; placements: Placement[]; free_seconds_used: number; free_period: string | null;
   last_seen_at: string | null; banned_at: string | null;
+}
+
+/** How long a request for a private chat waits for an answer, and how many someone may send a day. */
+export const DM_REQUEST_DAYS = 7;
+export const DM_REQUESTS_PER_DAY = 5;
+
+export interface DmRow {
+  id: number; a_id: string; b_id: string; requested_by: string; status: 'pending' | 'accepted' | 'declined';
+  created_at: string; last_at: string | null; last_by: string | null; a_read_at: string | null; b_read_at: string | null;
+}
+export const DM_COLUMNS = 'id,a_id,b_id,requested_by,status,created_at,last_at,last_by,a_read_at,b_read_at';
+export const pair = (x: string, y: string): [string, string] => (x < y ? [x, y] : [y, x]);
+export const otherOf = (d: Pick<DmRow, 'a_id' | 'b_id'>, me: string) => (d.a_id === me ? d.b_id : d.a_id);
+export const requestOpen = (d: Pick<DmRow, 'status' | 'created_at'>) =>
+  d.status === 'pending' && Date.now() - new Date(d.created_at).getTime() < DM_REQUEST_DAYS * 86_400_000;
+
+/** The private chat with this id, only when the person is one of its two people. */
+export async function dmFor(admin: SupabaseClient, userId: string, id: number): Promise<DmRow | null> {
+  if (!Number.isInteger(id) || id <= 0) return null;
+  const { data } = await admin.from('lounge_dms').select(DM_COLUMNS).eq('id', id).maybeSingle<DmRow>();
+  return data && (data.a_id === userId || data.b_id === userId) ? data : null;
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -46,7 +82,7 @@ export function usedSeconds(m: Pick<LoungeMember, 'free_seconds_used' | 'free_pe
  * Counts the time since the last poll (if the person was here a moment ago) and
  * returns how many free seconds are left. Members are not counted: null means no limit.
  */
-export async function tick(admin: SupabaseClient, m: LoungeMember, room: Room, member: boolean): Promise<number | null> {
+export async function tick(admin: SupabaseClient, m: LoungeMember, room: Room | 'dm', member: boolean): Promise<number | null> {
   const now = new Date();
   const gap = m.last_seen_at ? (now.getTime() - new Date(m.last_seen_at).getTime()) / 1000 : Infinity;
   const add = member || gap > MAX_COUNTED_GAP_S ? 0 : Math.max(0, Math.round(gap));
@@ -87,7 +123,7 @@ export function bodyProblem(body: string): 'length' | 'contact' | null {
 /** The signed-in person's room record plus whether they are a member. */
 export async function loungeContext(sb: SupabaseClient, admin: SupabaseClient, userId: string) {
   const [{ data }, member] = await Promise.all([
-    admin.from('lounge_members').select('user_id,handle,sign,free_seconds_used,free_period,last_seen_at,banned_at').eq('user_id', userId).maybeSingle<LoungeMember>(),
+    admin.from('lounge_members').select('user_id,handle,sign,placements,free_seconds_used,free_period,last_seen_at,banned_at').eq('user_id', userId).maybeSingle<LoungeMember>(),
     isMember(sb, userId),
   ]);
   return { me: data ?? null, member };

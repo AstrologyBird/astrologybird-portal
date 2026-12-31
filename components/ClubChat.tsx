@@ -2,24 +2,31 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { localePath, type Dictionary, type Locale } from '../lib/i18n';
-import { SIGNS, SIGN_GLYPH } from '../lib/glyphs';
+import { POINT_GLYPH, SIGNS, SIGN_GLYPH } from '../lib/glyphs';
 import type { SignKey } from '../lib/chart-types';
+import { PLACEMENT_POINTS, MAX_PLACEMENTS, type Placement, type PlacementPoint } from '../lib/lounge-shared';
 
 type Room = 'awake' | 'love' | 'shadow' | 'charts';
+type View = { kind: 'room'; room: Room } | { kind: 'dm'; id: number };
+const viewKey = (v: View) => (v.kind === 'room' ? `room=${v.room}` : `dm=${v.id}`);
 type Reason = 'harassment' | 'sexual' | 'spam' | 'scam' | 'minor' | 'selfharm' | 'other';
 const REASONS: Reason[] = ['harassment', 'sexual', 'spam', 'scam', 'minor', 'selfharm', 'other'];
 const POLL_MS = 4000;
 const FULL_REFRESH_EVERY = 15; // polls: also drops messages that were hidden in the meantime
 
-interface Msg { id: number; handle: string; sign: SignKey | null; body: string; at: string; mine: boolean }
+interface Msg { id: number; handle: string; sign: SignKey | null; placements: Placement[]; body: string; at: string; mine: boolean }
+interface Dm { id: number; handle: string; placements: Placement[]; status: 'accepted' | 'sent' | 'incoming'; unread: boolean }
+interface Me { handle: string; sign: SignKey | null; placements: Placement[] }
 interface Poll {
-  me: { handle: string; sign: SignKey | null } | null; member: boolean; freeMinutes: number; freeReset: 'once' | 'daily';
+  me: Me | null; member: boolean; freeMinutes: number; freeReset: 'once' | 'daily';
   rooms: Room[]; banned?: boolean; left?: number | null; locked?: boolean; messages?: Msg[]; cursor?: number; online?: number; blocked?: string[];
+  dms?: Dm[]; gone?: boolean;
 }
 
 export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t: Dictionary; membershipOpen: boolean }) {
   const c = t.lounge;
-  const [room, setRoom] = useState<Room>('awake');
+  const [view, setView] = useState<View>({ kind: 'room', room: 'awake' });
+  const key = viewKey(view);
   const [poll, setPoll] = useState<Poll | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [left, setLeft] = useState<number | null>(null);
@@ -32,20 +39,24 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
   const [editing, setEditing] = useState(false);
   const [warning, setWarning] = useState<string | null>(null);
   const [support, setSupport] = useState(false);
+  const [profile, setProfile] = useState<number | null>(null);
+  const [dms, setDms] = useState<Dm[]>([]);
   const cursor = useRef(0);
   const polls = useRef(0);
   const logRef = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
 
-  const fetchPoll = useCallback(async (r: Room, full: boolean) => {
+  const fetchPoll = useCallback(async (k: string, full: boolean) => {
     const after = full ? 0 : cursor.current;
-    const res = await fetch(`/api/lounge?room=${r}&after=${after}`, { cache: 'no-store' });
+    const res = await fetch(`/api/lounge?${k}&after=${after}`, { cache: 'no-store' });
     if (res.status === 401) { setFatal(t.bird.signin); return; }
     if (res.status === 503) { setFatal(c.errors.unavailable); return; }
     if (!res.ok) return;
     const data = await res.json() as Poll;
     setPoll(data);
     setLeft(data.left ?? null);
+    if (data.dms) setDms(data.dms);
+    if (data.gone) { setView({ kind: 'room', room: 'awake' }); setNotice(c.errors.gone); return; }
     if (!data.me || data.banned || data.locked) return;
     const incoming = data.messages ?? [];
     setMessages((prev) => {
@@ -55,13 +66,15 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
       return add.length ? [...prev, ...add].slice(-200) : prev;
     });
     cursor.current = Math.max(cursor.current, data.cursor ?? 0);
-  }, [c.errors.unavailable, t.bird.signin]);
+  }, [c.errors.unavailable, c.errors.gone, t.bird.signin]);
 
   // Poll while the tab is visible; switching rooms starts that room from the top.
   useEffect(() => {
     cursor.current = 0;
     polls.current = 0;
     setMessages([]);
+    setProfile(null);
+    setReporting(null);
     let stop = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const run = async () => {
@@ -69,7 +82,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
       if (document.visibilityState === 'visible') {
         const full = polls.current % FULL_REFRESH_EVERY === 0;
         polls.current += 1;
-        await fetchPoll(room, full).catch(() => undefined);
+        await fetchPoll(key, full).catch(() => undefined);
       }
       if (!stop) timer = setTimeout(run, POLL_MS);
     };
@@ -77,7 +90,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     const onVisible = () => { if (document.visibilityState === 'visible') { clearTimeout(timer); run(); } };
     document.addEventListener('visibilitychange', onVisible);
     return () => { stop = true; clearTimeout(timer); document.removeEventListener('visibilitychange', onVisible); };
-  }, [room, fetchPoll]);
+  }, [key, fetchPoll]);
 
   // The clock between polls, so the minutes left count down smoothly.
   useEffect(() => {
@@ -97,12 +110,14 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     setSending(true);
     setError(null);
     try {
-      const res = await fetch('/api/lounge/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ room, body }) });
+      const target = view.kind === 'room' ? { room: view.room } : { dm: view.id };
+      const res = await fetch('/api/lounge/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...target, body }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (data.error === 'locked') { setLeft(0); setPoll((p) => p && { ...p, locked: true }); return; }
         if (data.error === 'warning') { setWarning(c.categories[data.category as keyof typeof c.categories] ?? data.category); return; }
         if (data.error === 'removed' || data.error === 'banned') { setPoll((p) => p && { ...p, banned: true }); return; }
+        if (data.error === 'gone') { setView({ kind: 'room', room: 'awake' }); setNotice(c.errors.gone); return; }
         setError(c.errors[data.error as keyof typeof c.errors] ?? c.errors.error);
         return;
       }
@@ -110,7 +125,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
       setWarning(null);
       if (data.support) setSupport(true);
       stick.current = true;
-      setMessages((prev) => (prev.some((m) => m.id === data.id) ? prev : [...prev, { id: data.id, handle: data.handle, sign: data.sign, body, at: data.at, mine: true }]));
+      setMessages((prev) => (prev.some((m) => m.id === data.id) ? prev : [...prev, { id: data.id, handle: data.handle, sign: data.sign, placements: data.placements ?? [], body, at: data.at, mine: true }]));
     } catch {
       setError(c.errors.error);
     } finally {
@@ -129,18 +144,39 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     setNotice(c.reported);
   };
 
-  const block = async (m: Msg) => {
-    if (!window.confirm(c.confirmBlock.replace('{name}', m.handle))) return;
-    const res = await post('/api/lounge/block', { messageId: m.id }).catch(() => null);
+  const block = async (who: { messageId: number } | { handle: string }, handle: string) => {
+    if (!window.confirm(c.confirmBlock.replace('{name}', handle))) return;
+    const res = await post('/api/lounge/block', who).catch(() => null);
     if (!res?.ok) { setError(c.errors.error); return; }
-    setMessages((prev) => prev.filter((x) => x.handle !== m.handle));
-    setPoll((p) => p && { ...p, blocked: [...new Set([...(p.blocked ?? []), m.handle])] });
+    setMessages((prev) => prev.filter((x) => x.handle !== handle));
+    setDms((prev) => prev.filter((d) => d.handle !== handle));
+    if (view.kind === 'dm') setView({ kind: 'room', room: 'awake' });
+    setPoll((p) => p && { ...p, blocked: [...new Set([...(p.blocked ?? []), handle])] });
+  };
+
+  // Private chats: ask, say yes, say not now (or leave). Nobody can write to you before you say yes.
+  const askPrivate = async (handle: string) => {
+    setProfile(null);
+    const res = await post('/api/lounge/dm', { handle }).catch(() => null);
+    const data = await res?.json().catch(() => ({})) ?? {};
+    if (!res?.ok) { setError(c.errors[data.error as keyof typeof c.errors] ?? c.errors.error); return; }
+    if (data.status === 'accepted') { setView({ kind: 'dm', id: data.id }); return; }
+    setNotice(c.requestSent);
+    await fetchPoll(key, false).catch(() => undefined);
+  };
+  const answer = async (d: Dm, action: 'accept' | 'decline') => {
+    if (action === 'decline' && d.status === 'accepted' && !window.confirm(c.confirmLeave.replace('{name}', d.handle))) return;
+    const res = await post('/api/lounge/dm', { id: d.id, action }).catch(() => null);
+    if (!res?.ok) { setError(c.errors.error); return; }
+    if (action === 'accept') { setView({ kind: 'dm', id: d.id }); return; }
+    setDms((prev) => prev.filter((x) => x.id !== d.id));
+    if (view.kind === 'dm' && view.id === d.id) setView({ kind: 'room', room: 'awake' });
   };
 
   const unblock = async (handle: string) => {
     await post('/api/lounge/block', { handle, unblock: true }).catch(() => null);
     setPoll((p) => p && { ...p, blocked: (p.blocked ?? []).filter((h) => h !== handle) });
-    await fetchPoll(room, true).catch(() => undefined);
+    await fetchPoll(key, true).catch(() => undefined);
   };
 
   const remove = async (id: number) => {
@@ -155,7 +191,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
 
   if (!poll.me || editing) {
     return <JoinForm t={t} current={poll.me} freeNote={poll.member ? null : freeNote}
-      onDone={async () => { setEditing(false); await fetchPoll(room, true); }} onCancel={poll.me ? () => setEditing(false) : undefined} />;
+      onDone={async () => { setEditing(false); await fetchPoll(key, true); }} onCancel={poll.me ? () => setEditing(false) : undefined} />;
   }
   if (poll.banned) {
     return (
@@ -167,6 +203,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     );
   }
 
+  const openDm = view.kind === 'dm' ? dms.find((d) => d.id === view.id && d.status === 'accepted') ?? null : null;
   const time = (iso: string) => new Date(iso).toLocaleTimeString(lang === 'nl' ? 'nl-NL' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
   const minutesLeft = left === null ? null : Math.ceil(left / 60);
   const clock = poll.member ? c.memberNote : minutesLeft !== null && minutesLeft > 0 ? (minutesLeft <= 1 ? c.freeLeftOne : c.freeLeft.replace('{m}', String(minutesLeft))) : null;
@@ -175,7 +212,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     <div className="club">
       <nav className="club-rooms" aria-label={c.eyebrow}>
         {poll.rooms.map((r, i) => (
-          <button key={r} type="button" className="club-room" aria-pressed={r === room} onClick={() => setRoom(r)}>
+          <button key={r} type="button" className="club-room" aria-pressed={view.kind === 'room' && r === view.room} onClick={() => setView({ kind: 'room', room: r })}>
             <span className="club-plate" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <strong>{c.rooms[r].name}</strong>
             <span>{c.rooms[r].line}</span>
@@ -183,10 +220,29 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
         ))}
       </nav>
 
+      {dms.length > 0 && (
+        <div className="club-private" aria-label={c.privateTitle}>
+          <span className="club-private-title">{c.privateTitle}</span>
+          {dms.map((d) => d.status === 'incoming' ? (
+            <span key={d.id} className="club-dm club-dm-ask">
+              {c.incoming.replace('{name}', d.handle)}<Chips placements={d.placements} t={t} max={3} />
+              <button type="button" className="btn btn-small" onClick={() => answer(d, 'accept')}>{c.accept}</button>
+              <button type="button" className="linkish" onClick={() => answer(d, 'decline')}>{c.decline}</button>
+            </span>
+          ) : d.status === 'sent' ? (
+            <span key={d.id} className="club-dm club-dm-sent">{d.handle} <em>{c.waiting}</em></span>
+          ) : (
+            <button key={d.id} type="button" className="club-dm" aria-pressed={view.kind === 'dm' && view.id === d.id} onClick={() => setView({ kind: 'dm', id: d.id })}>
+              {d.unread && <i className="club-dot" aria-hidden="true" />}{d.handle}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="club-status">
         <span><Stamp lang={lang} />{poll.online !== undefined && <><i className="club-dot" aria-hidden="true" />{poll.online === 1 ? c.onlineOne : c.online.replace('{n}', String(poll.online))}</>}</span>
         <span>
-          {clock && <>{clock}{' · '}</>}<span className="club-you">{poll.me.sign && <span className="club-sign">{SIGN_GLYPH[poll.me.sign]}</span>}{poll.me.handle}</span>
+          {clock && <>{clock}{' · '}</>}<span className="club-you"><Chips placements={poll.me.placements} t={t} max={3} />{poll.me.handle}</span>
           {' '}<button type="button" className="linkish" onClick={() => setEditing(true)}>{c.editName}</button>
         </span>
       </div>
@@ -206,24 +262,51 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
         </div>
       ) : (
         <>
+          {openDm && (
+            <div className="club-dm-head">
+              <strong>{c.privateWith.replace('{name}', openDm.handle)}</strong><Chips placements={openDm.placements} t={t} max={MAX_PLACEMENTS} />
+              <span className="club-actions">
+                <button type="button" className="linkish" onClick={() => answer(openDm, 'decline')}>{c.leave}</button>
+                <button type="button" className="linkish" onClick={() => block({ handle: openDm.handle }, openDm.handle)}>{c.block}</button>
+              </span>
+            </div>
+          )}
           <div className="club-log" ref={logRef} aria-live="polite"
             onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60; }}>
-            {messages.length === 0 && <p className="club-empty"><span>{c.empty}</span></p>}
+            {messages.length === 0 && <p className="club-empty"><span>{openDm ? c.privateEmpty : c.empty}</span></p>}
             {messages.map((m) => (
               <div key={m.id} className={`club-msg${m.mine ? ' club-mine' : ''}`}>
                 <div className="club-meta">
-                  <span className="club-handle">{m.sign && <span className="club-sign" title={t.signs[m.sign]}>{SIGN_GLYPH[m.sign]}</span>}{m.handle}{m.mine && <span className="club-you-tag"> ({c.you})</span>}</span>
+                  <span className="club-handle">
+                    <Chips placements={m.placements} t={t} max={3} />
+                    {m.mine || openDm
+                      ? m.handle
+                      : <button type="button" className="club-name" aria-expanded={profile === m.id} onClick={() => setProfile(profile === m.id ? null : m.id)}>{m.handle}</button>}
+                    {m.mine && <span className="club-you-tag"> ({c.you})</span>}
+                  </span>
                   <time dateTime={m.at}>{time(m.at)}</time>
                   <span className="club-actions">
                     {m.mine
                       ? <button type="button" className="linkish" onClick={() => remove(m.id)}>{c.del}</button>
                       : <>
                           <button type="button" className="linkish" onClick={() => setReporting(reporting === m.id ? null : m.id)}>{c.report}</button>
-                          <button type="button" className="linkish" onClick={() => block(m)}>{c.block}</button>
+                          <button type="button" className="linkish" onClick={() => block({ messageId: m.id }, m.handle)}>{c.block}</button>
                         </>}
                   </span>
                 </div>
                 <div className="club-body">{m.body}</div>
+                {profile === m.id && (
+                  <div className="club-profile">
+                    <strong>{m.handle}</strong>
+                    {m.placements.length
+                      ? <ul>{m.placements.map((x) => <li key={x.p}><span className="club-sign" aria-hidden="true">{POINT_GLYPH[x.p]}{SIGN_GLYPH[x.s]}</span>{c.inSign.replace('{p}', t.points[x.p]).replace('{s}', t.signs[x.s])}</li>)}</ul>
+                      : <p className="hint">{c.showsNothing}</p>}
+                    <div className="save-actions">
+                      <button type="button" className="btn btn-small" onClick={() => askPrivate(m.handle)}>{c.askPrivate}</button>
+                      <button type="button" className="linkish" onClick={() => setProfile(null)}>{c.close}</button>
+                    </div>
+                  </div>
+                )}
                 {reporting === m.id && (
                   <div className="club-report">
                     <span>{c.reportTitle}</span>
@@ -285,17 +368,59 @@ function Stamp({ lang }: { lang: Locale }) {
   return <span className="club-stamp" aria-hidden="true"><i />{txt}</span>;
 }
 
+/** Placements as small glyph pairs, e.g. ♀♎ for Venus in Libra; the full words are in the title. */
+function Chips({ placements, t, max }: { placements: Placement[]; t: Dictionary; max: number }) {
+  if (!placements?.length) return null;
+  const shown = placements.slice(0, max);
+  const words = placements.map((x) => t.lounge.inSign.replace('{p}', t.points[x.p]).replace('{s}', t.signs[x.s])).join(', ');
+  return (
+    <span className="club-chips" title={words}>
+      <span className="sr-only">{words}</span>
+      {shown.map((x) => <span key={x.p} className="club-sign" aria-hidden="true">{POINT_GLYPH[x.p]}{SIGN_GLYPH[x.s]}</span>)}
+      {placements.length > shown.length && <span className="club-more" aria-hidden="true">+{placements.length - shown.length}</span>}
+    </span>
+  );
+}
+
 function JoinForm({ t, current, freeNote, onDone, onCancel }: {
-  t: Dictionary; current: { handle: string; sign: SignKey | null } | null; freeNote: string | null;
+  t: Dictionary; current: Me | null; freeNote: string | null;
   onDone: () => void; onCancel?: () => void;
 }) {
   const c = t.lounge;
   const [handle, setHandle] = useState(current?.handle ?? '');
-  const [sign, setSign] = useState<SignKey | ''>(current?.sign ?? '');
+  const [rows, setRows] = useState<{ p: PlacementPoint | ''; s: SignKey | '' }[]>(
+    current?.placements?.length ? current.placements : current?.sign ? [{ p: 'sun', s: current.sign }] : [],
+  );
   const [adult, setAdult] = useState(false);
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [filling, setFilling] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const used = new Set(rows.map((r) => r.p));
+  const setRow = (i: number, patch: Partial<{ p: PlacementPoint | ''; s: SignKey | '' }>) =>
+    setRows((prev) => prev.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+
+  // Suggestions from the person's own saved chart. Nothing is shown to others until they save.
+  const fill = async () => {
+    setFilling(true); setNote(null); setError(null);
+    try {
+      const res = await fetch('/api/lounge/chart', { cache: 'no-store' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { setNote(data.error === 'nochart' ? c.fromChartNone : c.errors.error); return; }
+      const got = data.placements as Placement[];
+      setRows((prev) => {
+        const keep = prev.filter((r) => r.p && r.s && !got.some((g) => g.p === r.p));
+        return [...got, ...keep].slice(0, MAX_PLACEMENTS);
+      });
+      setNote(c.fromChartDone);
+    } catch {
+      setNote(c.errors.error);
+    } finally {
+      setFilling(false);
+    }
+  };
 
   const submit = async () => {
     setError(null);
@@ -303,13 +428,15 @@ function JoinForm({ t, current, freeNote, onDone, onCancel }: {
     if (!current && !(adult && agree)) { setError(c.needBoth); return; }
     setBusy(true);
     try {
+      const placements = rows.filter((r) => r.p && r.s);
       const res = await fetch('/api/lounge', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ handle: handle.trim(), sign: sign || null, rules: agree, adult }),
+        body: JSON.stringify({ handle: handle.trim(), placements, rules: agree, adult }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) { onDone(); return; }
-      setError(data.error === 'taken' ? c.taken : data.error === 'handle' ? c.handleBad : data.error === 'banned' ? c.errors.banned : c.errors.error);
+      setError(data.error === 'taken' ? c.taken : data.error === 'handle' ? c.handleBad : data.error === 'banned' ? c.errors.banned
+        : data.error === 'placements' ? c.errors.placements : c.errors.error);
     } catch {
       setError(c.errors.error);
     } finally {
@@ -321,18 +448,38 @@ function JoinForm({ t, current, freeNote, onDone, onCancel }: {
     <form className="card club-join" onSubmit={(e) => { e.preventDefault(); submit(); }}>
       <h2>{c.joinTitle}</h2>
       <p className="club-join-lead">{c.joinLead}</p>
-      <div className="form-row">
-        <label>{c.handle}
-          <input value={handle} maxLength={20} autoComplete="off" spellCheck={false} onChange={(e) => setHandle(e.target.value)} />
-          <span className="hint">{c.handleHint}</span>
-        </label>
-        <label>{c.sign}
-          <select value={sign} onChange={(e) => setSign(e.target.value as SignKey | '')}>
-            <option value="">{c.signNone}</option>
-            {SIGNS.map((s) => <option key={s} value={s}>{SIGN_GLYPH[s]} {t.signs[s]}</option>)}
-          </select>
-        </label>
-      </div>
+      <label>{c.handle}
+        <input value={handle} maxLength={20} autoComplete="off" spellCheck={false} onChange={(e) => setHandle(e.target.value)} />
+        <span className="hint">{c.handleHint}</span>
+      </label>
+
+      <fieldset className="club-placements">
+        <legend>{c.placements}</legend>
+        <p className="hint">{c.placementsHint}</p>
+        {rows.map((r, i) => (
+          <div key={i} className="club-placement-row">
+            <select aria-label={c.placements} value={r.p} onChange={(e) => setRow(i, { p: e.target.value as PlacementPoint })}>
+              <option value="">…</option>
+              {PLACEMENT_POINTS.map((p) => <option key={p} value={p} disabled={p !== r.p && used.has(p)}>{POINT_GLYPH[p]} {t.points[p]}</option>)}
+            </select>
+            <span aria-hidden="true">{c.inSign.replace('{p}', '').replace('{s}', '').trim()}</span>
+            <select aria-label={c.sign} value={r.s} onChange={(e) => setRow(i, { s: e.target.value as SignKey })}>
+              <option value="">…</option>
+              {SIGNS.map((s) => <option key={s} value={s}>{SIGN_GLYPH[s]} {t.signs[s]}</option>)}
+            </select>
+            <button type="button" className="linkish" onClick={() => setRows((prev) => prev.filter((_, j) => j !== i))}>{c.removePlacement}</button>
+          </div>
+        ))}
+        <div className="save-actions">
+          {rows.length < MAX_PLACEMENTS && (
+            <button type="button" className="btn btn-ghost btn-small"
+              onClick={() => setRows((prev) => [...prev, { p: PLACEMENT_POINTS.find((p) => !used.has(p)) ?? '', s: '' }])}>{c.addPlacement}</button>
+          )}
+          <button type="button" className="btn btn-ghost btn-small" disabled={filling} onClick={fill}>{c.fromChart}</button>
+        </div>
+        {note && <p className="hint" role="status">{note}</p>}
+      </fieldset>
+
       {!current && (
         <>
           <div>

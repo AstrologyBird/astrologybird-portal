@@ -1,5 +1,6 @@
 import { supabaseServer } from '../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
+import { dmFor } from '../../../../lib/lounge';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,7 +9,7 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 /**
  * Block or unblock someone. The browser only knows handles and message ids, never
  * user ids: block by the id of one of their messages, unblock by handle.
- * Body: { messageId } to block, { handle, unblock: true } to unblock.
+ * Body: { messageId } or { handle } to block, { handle, unblock: true } to unblock.
  */
 export async function POST(req: Request) {
   const admin = supabaseAdmin();
@@ -25,10 +26,19 @@ export async function POST(req: Request) {
     return json({ ok: true });
   }
 
+  // Block by handle, e.g. from a private chat where they have not written yet.
+  if (typeof body?.handle === 'string' && body.messageId === undefined) {
+    const { data: other } = await admin.from('lounge_members').select('user_id').ilike('handle', body.handle.replace(/[%_\\]/g, '\\$&')).maybeSingle();
+    if (!other || other.user_id === user.id) return json({ error: 'input' }, 400);
+    const { error } = await admin.from('lounge_blocks').upsert({ blocker_id: user.id, blocked_id: other.user_id }, { onConflict: 'blocker_id,blocked_id', ignoreDuplicates: true });
+    return error ? json({ error: 'save' }, 500) : json({ ok: true });
+  }
+
   const id = Number(body?.messageId);
   if (!Number.isInteger(id) || id <= 0) return json({ error: 'input' }, 400);
-  const { data: msg } = await admin.from('lounge_messages').select('author_id').eq('id', id).maybeSingle();
+  const { data: msg } = await admin.from('lounge_messages').select('author_id,dm_id').eq('id', id).maybeSingle();
   if (!msg || msg.author_id === user.id) return json({ error: 'input' }, 400);
+  if (msg.dm_id !== null && !(await dmFor(admin, user.id, msg.dm_id as number))) return json({ error: 'input' }, 400);
   const { error } = await admin.from('lounge_blocks').upsert({ blocker_id: user.id, blocked_id: msg.author_id }, { onConflict: 'blocker_id,blocked_id', ignoreDuplicates: true });
   return error ? json({ error: 'save' }, 500) : json({ ok: true });
 }
