@@ -1,6 +1,6 @@
 import { supabaseServer } from '../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
-import { REPORTS_TO_HIDE, REPORT_REASONS, dmFor, mailReport, type ReportReason } from '../../../../lib/lounge';
+import { REPORTS_TO_HIDE, REPORT_REASONS, maySee, mailReport, type ReportReason } from '../../../../lib/lounge';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,13 +21,14 @@ export async function POST(req: Request) {
 
   const [{ data: reporter }, { data: msg }] = await Promise.all([
     admin.from('lounge_members').select('user_id').eq('user_id', user.id).maybeSingle(),
-    admin.from('lounge_messages').select('id,room,dm_id,body,author_id,hidden_at,author:lounge_members!inner(handle)').eq('id', id).maybeSingle(),
+    admin.from('lounge_messages').select('id,room,dm_id,group_id,body,author_id,hidden_at,author:lounge_members!inner(handle)').eq('id', id).maybeSingle(),
   ]);
   if (!reporter || !msg) return json({ error: 'input' }, 400);
   if (msg.author_id === user.id) return json({ ok: true });
-  // A private message can only be reported by the other person in that chat.
+  // A private or circle message can only be reported by people in that chat.
   const isDm = msg.dm_id !== null;
-  if (isDm && !(await dmFor(admin, user.id, msg.dm_id as number))) return json({ error: 'input' }, 400);
+  const isCircle = msg.group_id !== null;
+  if (!(await maySee(admin, user.id, { dm_id: msg.dm_id as number | null, group_id: msg.group_id as number | null }))) return json({ error: 'input' }, 400);
 
   const { error } = await admin.from('lounge_reports').insert({ message_id: id, reporter_id: user.id, reason });
   if (error && error.code !== '23505') return json({ error: 'save' }, 500);
@@ -35,8 +36,9 @@ export async function POST(req: Request) {
 
   const { count } = await admin.from('lounge_reports').select('reporter_id', { count: 'exact', head: true }).eq('message_id', id);
   const reports = count ?? 1;
-  // Hide at once when someone may be a minor, in a private chat (only two people), or after enough reports.
-  const hide = !msg.hidden_at && (reports >= REPORTS_TO_HIDE || reason === 'minor' || isDm);
+  // Hide at once when someone may be a minor or in a private chat (only two people);
+  // in a small circle after two reports; elsewhere after enough reports.
+  const hide = !msg.hidden_at && (reports >= (isCircle ? 2 : REPORTS_TO_HIDE) || reason === 'minor' || isDm);
   if (hide) await admin.from('lounge_messages').update({ hidden_at: new Date().toISOString(), hidden_reason: 'reports' }).eq('id', id);
   const author = (Array.isArray(msg.author) ? msg.author[0] : msg.author) as { handle: string };
   await mailReport({ messageId: id, room: msg.room as string, handle: author.handle, body: msg.body as string, reason, reports, hidden: hide });

@@ -2,8 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseServer } from '../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../lib/supabase/admin';
 import {
-  FREE_MINUTES, FREE_RESET, HANDLE_RE, ONLINE_WINDOW_S, ROOMS, blockedIds, cleanPlacements, dmFor, isRoom, loungeContext,
-  otherOf, requestOpen, tick, DM_COLUMNS, type DmRow, type LoungeMember, type Placement,
+  FREE_MINUTES, FREE_RESET, HANDLE_RE, ONLINE_WINDOW_S, ROOMS, blockedIds, cleanPlacements, loungeContext,
+  otherOf, requestOpen, resolveTarget, skyGroups, tick, DM_COLUMNS, type DmRow, type LoungeMember, type Placement,
 } from '../../../lib/lounge';
 
 export const dynamic = 'force-dynamic';
@@ -47,48 +47,80 @@ async function dmList(admin: SupabaseClient, userId: string, hidden: Set<string>
 }
 
 /**
+ * The circles someone is in or invited to, with the handles of the people in them.
+ * Never with people they blocked; a circle that only has blocked people left still shows.
+ */
+async function groupList(admin: SupabaseClient, userId: string, hidden: Set<string>) {
+  const { data: mine } = await admin.from('lounge_group_members').select('group_id,status,read_at,invited_by').eq('user_id', userId).limit(50);
+  if (!mine?.length) return [];
+  const ids = mine.map((m) => m.group_id as number);
+  const [{ data: groups }, { data: people }, { data: last }] = await Promise.all([
+    admin.from('lounge_groups').select('id,name,created_by,closed_at').in('id', ids).is('closed_at', null),
+    admin.from('lounge_group_members').select('group_id,user_id,status,member:lounge_members!inner(handle,banned_at)').in('group_id', ids),
+    admin.from('lounge_messages').select('group_id,author_id,created_at').in('group_id', ids).is('hidden_at', null).order('id', { ascending: false }).limit(200),
+  ]);
+  return (groups ?? []).map((g) => {
+    const me = mine.find((m) => m.group_id === g.id)!;
+    const members = (people ?? []).filter((x) => x.group_id === g.id && !hidden.has(x.user_id as string)).flatMap((x) => {
+      const m = (Array.isArray(x.member) ? x.member[0] : x.member) as { handle: string; banned_at: string | null };
+      return m.banned_at ? [] : [{ handle: m.handle, joined: x.status === 'joined', you: x.user_id === userId }];
+    });
+    const newest = (last ?? []).find((x) => x.group_id === g.id && x.author_id !== userId && !hidden.has(x.author_id as string));
+    return {
+      id: g.id as number, name: g.name as string, owner: g.created_by === userId, members,
+      status: me.status === 'joined' ? 'joined' : 'invited',
+      unread: me.status === 'joined' && !!newest && (!me.read_at || me.read_at < newest.created_at),
+    };
+  });
+}
+
+/**
  * Polled by the chat every few seconds while the tab is visible.
- * ?room=awake&after=123 returns room messages newer than 123 (or the last page);
- * ?dm=7&after=123 does the same for a private chat. Each poll also counts the free
- * minutes of non-members and returns the list of private chats.
+ * ?room=awake, ?dm=7, ?group=3 or ?sky=venus-scorpio, plus &after=123 for messages newer
+ * than 123 (or the last page). Each poll also counts the free minutes of non-members and
+ * returns the private chats and circles; the first poll of a view also returns the sky groups.
  */
 export async function GET(req: Request) {
   const s = await session();
   if ('error' in s) return s.error;
   const { sb, admin, user } = s;
   const url = new URL(req.url);
-  const room = url.searchParams.get('room');
-  const dmId = Number(url.searchParams.get('dm') ?? 0) || 0;
+  const q = Object.fromEntries(['room', 'dm', 'group', 'sky'].map((k) => [k, url.searchParams.get(k) ?? undefined]));
   const after = Number(url.searchParams.get('after') ?? 0) || 0;
 
   const { me, member } = await loungeContext(sb, admin, user.id);
   const base = { member, freeMinutes: FREE_MINUTES, freeReset: FREE_RESET, rooms: ROOMS };
   if (!me) return json({ ...base, me: null });
   if (me.banned_at) return json({ ...base, me: meOf(me), banned: true });
-  if (!dmId && !isRoom(room)) return json({ error: 'room' }, 400);
 
   const { hidden, mine } = await blockedIds(admin, user.id);
-  let dm: DmRow | null = null;
-  if (dmId) {
-    dm = await dmFor(admin, user.id, dmId);
-    if (!dm || dm.status !== 'accepted' || hidden.has(otherOf(dm, user.id))) return json({ ...base, me: meOf(me), gone: true, dms: await dmList(admin, user.id, hidden) });
+  const target = await resolveTarget(admin, user.id, me, hidden, q);
+  if (target === 'bad') return json({ error: 'room' }, 400);
+  if (!target) {
+    const [dms, groups] = await Promise.all([dmList(admin, user.id, hidden), groupList(admin, user.id, hidden)]);
+    return json({ ...base, me: meOf(me), gone: true, dms, groups });
   }
 
-  const left = await tick(admin, me, dm ? 'dm' : room as (typeof ROOMS)[number], member);
-  if (left === 0) return json({ ...base, me: meOf(me), left: 0, locked: true, messages: [], dms: [] });
+  const left = await tick(admin, me, target.kind === 'room' ? target.room : target.kind, member);
+  if (left === 0) return json({ ...base, me: meOf(me), left: 0, locked: true, messages: [], dms: [], groups: [] });
 
-  let q = admin.from('lounge_messages')
+  let mq = admin.from('lounge_messages')
     .select('id,author_id,body,created_at,author:lounge_members!inner(handle,sign,placements)')
     .is('hidden_at', null).order('id', { ascending: false }).limit(PAGE);
-  q = dm ? q.eq('dm_id', dm.id) : q.eq('room', room!);
-  if (after > 0) q = q.gt('id', after);
+  mq = target.kind === 'dm' ? mq.eq('dm_id', target.dm.id) : target.kind === 'group' ? mq.eq('group_id', target.group.id)
+    : target.kind === 'sky' ? mq.eq('sky', target.key) : mq.eq('room', target.room);
+  if (after > 0) mq = mq.gt('id', after);
+  const now = new Date().toISOString();
   const since = new Date(Date.now() - ONLINE_WINDOW_S * 1000).toISOString();
-  const [{ data: rows }, { count: online }, { data: blockedRows }, dms] = await Promise.all([
-    q,
+  const [{ data: rows }, { count: online }, { data: blockedRows }, dms, groups, sky] = await Promise.all([
+    mq,
     admin.from('lounge_members').select('user_id', { count: 'exact', head: true }).gte('last_seen_at', since).is('banned_at', null),
     mine.length ? admin.from('lounge_members').select('user_id,handle').in('user_id', mine) : Promise.resolve({ data: [] as { user_id: string; handle: string }[] }),
     dmList(admin, user.id, hidden),
-    dm ? admin.from('lounge_dms').update(dm.a_id === user.id ? { a_read_at: new Date().toISOString() } : { b_read_at: new Date().toISOString() }).eq('id', dm.id) : null,
+    groupList(admin, user.id, hidden),
+    after === 0 ? skyGroups(admin, me.placements ?? []) : Promise.resolve(undefined),
+    target.kind === 'dm' ? admin.from('lounge_dms').update(target.dm.a_id === user.id ? { a_read_at: now } : { b_read_at: now }).eq('id', target.dm.id) : null,
+    target.kind === 'group' ? admin.from('lounge_group_members').update({ read_at: now }).eq('group_id', target.group.id).eq('user_id', user.id) : null,
   ]);
 
   // Only the handle and the placements someone chose to show ever leave the server: never
@@ -101,7 +133,7 @@ export async function GET(req: Request) {
   const cursor = rows?.length ? Math.max(...rows.map((r) => r.id as number)) : after;
   return json({
     ...base, me: meOf(me), left, locked: false, messages, cursor, online: online ?? 0,
-    blocked: (blockedRows ?? []).map((b) => b.handle), dms,
+    blocked: (blockedRows ?? []).map((b) => b.handle), dms, groups, ...(sky ? { sky } : {}),
   });
 }
 
