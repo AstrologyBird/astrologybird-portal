@@ -105,17 +105,19 @@ export default function BirdChat({ lang, t, membershipOpen }: { lang: Locale; t:
 
   return (
     <div className="bird">
-      <p className="bird-ai-notice"><span className="ai-badge">{t.bird.aiBadge}</span> {t.bird.aiNotice}</p>
-      {card && (
-        <aside className="bird-card" aria-label={t.bird.cardToday}>
-          <span className="bird-card-glyph" aria-hidden="true">{state.card!.glyph || '✦'}</span>
-          <div>
-            <div className="eyebrow">{t.bird.cardToday}</div>
-            <strong>{card.name}</strong> · <em>{card.title}</em>
-            <p>{card.question}</p>
-          </div>
-        </aside>
-      )}
+      <header className="bird-head">
+        <span className="bird-avatar" aria-hidden="true"><BirdMark /></span>
+        <div className="bird-head-text">
+          <strong>{t.bird.bird} <span className="ai-badge">{t.bird.aiBadge}</span></strong>
+          <span>{t.bird.aiNotice}</span>
+        </div>
+        {card && (
+          <span className="bird-card-chip" title={card.question}>
+            <span aria-hidden="true">{state.card!.glyph || '✦'}</span> {card.name}
+          </span>
+        )}
+      </header>
+      {card && state.messages.length === 0 && <p className="bird-card-q"><span className="eyebrow">{t.bird.cardToday}</span> {card.question}</p>}
 
       <div className="bird-log" aria-live="polite">
         {state.messages.length === 0 && (
