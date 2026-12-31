@@ -1,9 +1,11 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { supabaseServer } from '../../../lib/supabase/server';
 import type { ProfileRow } from '../../../lib/people';
+import type { Chart } from '../../../lib/chart-types';
 import { FREE_BIRD_QUESTIONS, isMember, questionsUsedThisMonth } from '../../../lib/membership';
 import { cardOfTheDay, describeChart, describeTransits, moonPhase, natalChart, personalTransits, skyNow } from '../../../lib/sky';
-import { BIRD_PERSONA, skyContext } from '../../../lib/bird-prompt';
+import { BIRD_CHAT, BIRD_PERSONA, SKY_TOOL, skyContext } from '../../../lib/bird-prompt';
+import { describePeriod, isoDay, MAX_PERIOD_DAYS, periodTransits } from '../../../lib/period-transits';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -11,7 +13,25 @@ export const maxDuration = 60;
 const MAX_QUESTION = 1000;
 const HISTORY = 20;
 
+const MAX_TOOL_ROUNDS = 3;
+
 const json = (body: unknown, status = 200) => Response.json(body, { status });
+
+/** Runs the sky_for_period tool; errors go back to the model as text so it can retry or answer without. */
+async function runSkyTool(natal: Chart, input: unknown): Promise<{ content: string; isError: boolean }> {
+  const i = (input ?? {}) as { start?: unknown; end?: unknown };
+  const start = isoDay(i.start);
+  const end = isoDay(i.end);
+  if (!start || !end) return { content: 'start and end must be dates as YYYY-MM-DD', isError: true };
+  if (end < start) return { content: 'end is before start', isError: true };
+  if ((Date.parse(end) - Date.parse(start)) / 86400000 > MAX_PERIOD_DAYS) return { content: `period is longer than ${MAX_PERIOD_DAYS} days; ask for a shorter one`, isError: true };
+  try {
+    return { content: describePeriod(await periodTransits(natal, start, end), Boolean(natal.angles)), isError: false };
+  } catch (err) {
+    console.error('bird sky tool failed', err);
+    return { content: 'the chart engine could not compute this period right now; answer from the natal chart only and say the timing could not be checked', isError: true };
+  }
+}
 
 async function context() {
   const sb = await supabaseServer();
@@ -63,7 +83,7 @@ export async function POST(req: Request) {
   const lang = profile.locale === 'nl' ? 'nl' : 'en';
   const system = skyContext({
     name: profile.display_name, natal: describeChart(natal), transits: describeTransits(personalTransits(sky, natal, 8)),
-    moonPhase: moonPhase(sky).key, today: new Date().toISOString().slice(0, 10),
+    moonPhase: moonPhase(sky).key, today: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date()),
     card: { ...card.en, name: card.en.name, title: card.en.title },
   }) + (lang === 'nl' ? '\n\nTheir account language is Dutch.' : '');
 
@@ -79,17 +99,21 @@ export async function POST(req: Request) {
   if (past.length && past[past.length - 1].role === 'user') past.pop();
 
   const client = new Anthropic();
-  const stream = client.beta.messages.stream({
+  const messages: Anthropic.Beta.BetaMessageParam[] = [...past, { role: 'user', content: question }];
+  const ask = (tools: boolean) => client.beta.messages.stream({
     model: 'claude-sonnet-5-5',
     max_tokens: 4000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     output_config: { effort: 'low' },
     system: [
-      { type: 'text', text: BIRD_PERSONA, cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: `${BIRD_PERSONA}\n\n${BIRD_CHAT}`, cache_control: { type: 'ephemeral' } },
       { type: 'text', text: system },
     ],
-    messages: [...past, { role: 'user', content: question }],
+    tools: [SKY_TOOL],
+    // On the last round the tool stays defined (earlier turns use it) but may not be called again.
+    ...(tools ? {} : { tool_choice: { type: 'none' as const } }),
+    messages,
   });
 
   const encoder = new TextEncoder();
@@ -97,14 +121,26 @@ export async function POST(req: Request) {
     async start(controller) {
       let answer = '';
       try {
-        for await (const event of stream) {
-          if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
-            answer += event.delta.text;
-            controller.enqueue(encoder.encode(event.delta.text));
+        let final: Anthropic.Beta.BetaMessage | null = null;
+        for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
+          const stream = ask(round < MAX_TOOL_ROUNDS - 1);
+          for await (const event of stream) {
+            if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
+              answer += event.delta.text;
+              controller.enqueue(encoder.encode(event.delta.text));
+            }
           }
+          final = await stream.finalMessage();
+          if (final.stop_reason !== 'tool_use') break;
+          const calls = final.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === 'tool_use');
+          const results = await Promise.all(calls.map(async (call) => {
+            const r = call.name === SKY_TOOL.name ? await runSkyTool(natal, call.input) : { content: 'unknown tool', isError: true };
+            return { type: 'tool_result' as const, tool_use_id: call.id, content: r.content, is_error: r.isError };
+          }));
+          messages.push({ role: 'assistant', content: final.content }, { role: 'user', content: results });
+          if (answer && !/\s$/.test(answer)) { answer += '\n\n'; controller.enqueue(encoder.encode('\n\n')); }
         }
-        const final = await stream.finalMessage();
-        if (final.stop_reason === 'refusal') {
+        if (final?.stop_reason === 'refusal') {
           answer = lang === 'nl'
             ? 'Daar kan ik je helaas niet mee helpen. Stel je vraag gerust op een andere manier.'
             : "That's one I can't help with. Feel free to ask it another way.";
