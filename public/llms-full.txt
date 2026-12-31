@@ -1,0 +1,1208 @@
+# AstrologyBird
+
+> AstrologyBird is an astrology site for the questions people ask at 11pm: who you are when nobody is watching, why one person still gets under your skin, what to do with the part of yourself you would rather not look at. It offers a free birth chart, a free relationship chart (synastry and composite) for you and someone else, a free 26-card astrology oracle, an AI astrologer called Ask the Bird, and The 11pm Club, a members' chat for astrology lovers.
+
+Key facts:
+- Birth charts and relationship charts are free, with or without an account. Charts are calculated with the Swiss Ephemeris (Placidus houses by default, Whole Sign as an option). Without an exact birth time, the rising sign and houses are left out.
+- The relationship chart shows synastry (two charts overlaid, with aspects between them) and a composite chart (midpoints of both charts) for any two people.
+- The AstrologyBird Oracle has 26 cards: 12 zodiac signs and 10 planets, each paired with a Major Arcana tarot card, plus 4 soul points: Chiron, Black Moon Lilith, the North Node and the South Node. Every card has a message, a soul layer, a shadow side and a "Black Light": the gift hidden inside the shadow.
+- Ask the Bird is an AI that reads your calculated chart. The AI interprets; it does not calculate. Free accounts get 3 questions a month.
+- The 11pm Club is a live chat with other people (not an AI). The first 10 minutes are free once with a free account; membership is EUR 9.99 a month or EUR 89 a year, and includes unlimited questions to the Bird and a weekly recap e-mail.
+- Accounts use a sign-in link by e-mail, no password. Birth data is stored privately in the EU.
+- Astrology and card readings are for reflection, not fixed predictions, and are not medical, legal, financial or psychological advice.
+- English at astrologybird.com; Dutch versions of the chart tools at https://app.astrologybird.com/nl.
+
+## Start here
+
+- [Free birth chart](https://app.astrologybird.com/): planets, houses, aspects and your Sun, Moon and rising sign
+- [You + them: free relationship chart](https://app.astrologybird.com/relationship): synastry and composite chart for you and someone else
+- [Pull a card](https://www.astrologybird.com/oracle): draw a free oracle card or a spread
+- [Oracle card meanings](https://app.astrologybird.com/cards): all 26 cards, each with its own page
+- [The 11pm Club](https://www.astrologybird.com/#club): the members' chat for astrology lovers
+- [About](https://www.astrologybird.com/about)
+- [Blog](https://www.astrologybird.com/blog): guides to astrology and the oracle
+
+# FAQ
+
+## What is AstrologyBird?
+An astrology site for the questions you only ask at 11pm. You can make your birth chart and a relationship chart for free, pull a card from the AstrologyBird Oracle, ask an AI astrologer about your chart, and talk with other astrology lovers in The 11pm Club.
+
+## Is the birth chart really free?
+Yes. The birth chart and the relationship chart (synastry and composite) are free, without an account. With a free account you can save your chart and the people you compare it with.
+
+## What do I need to calculate my birth chart?
+Your date, time and place of birth. The time sets your rising sign and houses; without it, only the planets' signs are reliable, so AstrologyBird leaves the houses out.
+
+## Which house system do you use?
+Placidus by default, with Whole Sign as an option. Positions are calculated with the Swiss Ephemeris.
+
+## What is the difference between synastry and a composite chart?
+Synastry overlays two birth charts to show how two people affect each other. A composite chart combines both charts into one, using the midpoints of each pair of planets, to describe the relationship itself.
+
+## What is the AstrologyBird Oracle?
+A 26-card oracle deck that joins astrology and tarot: 12 sign cards and 10 planet cards, each paired with a Major Arcana card, plus 4 soul point cards: Chiron, Black Moon Lilith, the North Node and the South Node.
+
+## What does Black Light mean?
+Every card has a shadow side and a Black Light. The shadow is how the card's energy goes wrong; the Black Light is the gift hidden inside that shadow. When a card comes up reversed, you read its shadow and Black Light first.
+
+## Which spreads can I use?
+Card of the day (1 card), Light & Black Light (2 cards), Body, Mind, Soul (3 cards) and Soul Path (3 cards: where you come from, where you stand, where you are going).
+
+## What is Ask the Bird?
+An AI astrologer that reads your own calculated chart and answers your questions about it. Free accounts get 3 questions a month; members of The 11pm Club have no limit. It is clearly labelled as AI.
+
+## What is The 11pm Club?
+A live chat with other people who love astrology, with rooms per placement, private chats and small circles. The first 10 minutes are free once. After that, membership is EUR 9.99 a month or EUR 89 a year, cancel any time.
+
+## Do I need a password?
+No. You sign in with a link sent to your e-mail.
+
+## Can astrology or AI predict my future?
+No. Astrology and card readings describe tendencies and timing and invite reflection. They do not predict fixed events and do not replace medical, legal, financial or psychological advice.
+
+## Where can I watch AstrologyBird readings?
+Free Night Flight readings are on the AstrologyBird YouTube channel.
+
+# The AstrologyBird Oracle: all 26 card meanings
+
+## Aries: The First Spark
+Page: https://app.astrologybird.com/cards/aries
+Tarot: The Emperor (IV) · Element: fire · Ruler: Mars
+Keywords: courage, beginning, will, initiative
+
+*The moment life says: now.*
+
+**Message.** You are being asked to take the first step, even if you cannot see the whole road yet. Your energy is strong right now; use it to start something that truly belongs to you. Leadership here means standing in front of your own life, not in front of others.
+
+**Soul.** Your soul came to learn that it may exist on its own, with its own will. Each brave beginning is a way of saying yes to being born.
+
+**Shadow.** Impatience, anger, pushing through without listening. Starting everything and finishing little, or fighting battles that are not yours.
+
+**Black Light.** Behind the anger lives a fierce love for what is true. When you aim your fire instead of spraying it, it becomes the courage to protect what is precious.
+
+**Question.** What would you begin today if you were not waiting for permission?
+
+**Affirmation.** I dare to begin. My fire is welcome.
+
+## Taurus: The Rooted Garden
+Page: https://app.astrologybird.com/cards/taurus
+Tarot: The Hierophant (V) · Element: earth · Ruler: Venus
+Keywords: grounding, value, senses, patience
+
+*What grows slowly, grows deep.*
+
+**Message.** Slow down and come back to your body. What you need right now is not more speed but more ground: rest, good food, nature, a steady rhythm. Ask yourself what you truly value, and let your choices follow that.
+
+**Soul.** Your soul is learning that the earth is holy and that your body is a temple, not an obstacle. Wisdom is passed on through ritual and what you do every day.
+
+**Shadow.** Stubbornness, clinging to comfort, possessiveness. Staying in what is safe long after it has stopped feeding you.
+
+**Black Light.** Your resistance to change is also loyalty. When you let go of what is dead, that same loyalty becomes an unshakable foundation for what is alive.
+
+**Question.** What in your life deserves more patience, and what deserves to be released?
+
+**Affirmation.** I am safe in my body. I have enough and I am enough.
+
+## Gemini: The Two Voices
+Page: https://app.astrologybird.com/cards/gemini
+Tarot: The Lovers (VI) · Element: air · Ruler: Mercury
+Keywords: choice, connection, curiosity, duality
+
+*Two truths can live in one heart.*
+
+**Message.** A choice or a conversation is asking for your attention. Listen to both voices inside you before you decide. Curiosity is your guide now: ask questions, learn, connect, and let the answer come from meeting rather than from thinking alone.
+
+**Soul.** Your soul is learning to unite its opposites: head and heart, light and dark, the self and the other. True choice is born when both sides are heard.
+
+**Shadow.** Restlessness, scattered attention, saying what others want to hear. Keeping every option open so you never have to commit.
+
+**Black Light.** Your doubt is a sign that you see more than one side. When you choose from the heart, your many-sidedness becomes the gift of building bridges between people.
+
+**Question.** Which choice are you postponing, and what does your heart already know?
+
+**Affirmation.** I listen to all of me, and I choose with love.
+
+## Cancer: The Moving Shell
+Page: https://app.astrologybird.com/cards/cancer
+Tarot: The Chariot (VII) · Element: water · Ruler: Moon
+Keywords: home, protection, feeling, direction
+
+*You carry your home within you.*
+
+**Message.** You can move forward without leaving your feelings behind. Take care of your inner home first, then steer. Protect what is tender in you, but do not let the shell become a wall: your sensitivity is what tells you where to go.
+
+**Soul.** Your soul is learning that true safety is not a place but a bond with yourself. From that bond you can travel anywhere and still belong.
+
+**Shadow.** Withdrawing into your shell, moodiness, holding on to the past or to family patterns. Caring for others so much that you disappear.
+
+**Black Light.** Your old wounds around home and belonging make you a deep knower of what people need. Healed, they turn you into a harbour where others can rest.
+
+**Question.** Where do you need to mother yourself today?
+
+**Affirmation.** I am my own safe home, and from here I move.
+
+## Leo: The Gentle Lion
+Page: https://app.astrologybird.com/cards/leo
+Tarot: Strength (VIII) · Element: fire · Ruler: Sun
+Keywords: heart, creativity, self-expression, warmth
+
+*Real strength is a soft heart that stays open.*
+
+**Message.** It is time to be seen. Let your light, your creativity and your joy come out, without asking for applause. Your strength today is warmth: tame your inner lion with love, not with force, and others will feel safe around you.
+
+**Soul.** Your soul is learning that it is allowed to shine simply because it exists. The heart is the throne; when it leads, pride turns into generosity.
+
+**Shadow.** Needing attention or approval, pride, drama. Hiding your light out of fear of being too much, or dimming others so you can shine.
+
+**Black Light.** Your hunger to be seen is the memory that you are made of light. When you give yourself that attention, you can let everyone around you shine too.
+
+**Question.** Where are you making yourself smaller than you are?
+
+**Affirmation.** My heart is my strength. I shine and I let others shine.
+
+## Virgo: The Lantern Keeper
+Page: https://app.astrologybird.com/cards/virgo
+Tarot: The Hermit (IX) · Element: earth · Ruler: Mercury
+Keywords: reflection, service, healing, clarity
+
+*In the quiet, the small light becomes enough.*
+
+**Message.** Withdraw for a while and take stock. Clean up, simplify, care for your body and your daily rhythm. The answer you seek is in the details and in silence, not in the noise of others. What you learn now, you can later share to help others.
+
+**Soul.** Your soul is learning that devotion to small things is a spiritual path. By serving and healing, you find the sacred inside the ordinary.
+
+**Shadow.** Perfectionism, criticism of yourself and others, worry. Isolating yourself, or serving until you are empty.
+
+**Black Light.** Your inner critic is a misguided healer. When it softens into care, your sharp eye becomes the gift of seeing exactly what someone needs to get well.
+
+**Question.** What would become lighter if it were allowed to be good enough?
+
+**Affirmation.** I am whole as I am. My care begins with myself.
+
+## Libra: The Golden Scale
+Page: https://app.astrologybird.com/cards/libra
+Tarot: Justice (XI) · Element: air · Ruler: Venus
+Keywords: balance, fairness, relationship, truth
+
+*Balance is not stillness but honest movement between two sides.*
+
+**Message.** Look honestly at what is out of balance: in a relationship, in giving and receiving, in what you say yes and no to. Fairness starts with being fair to yourself. A clear decision now brings peace later.
+
+**Soul.** Your soul is learning that harmony is born from truth, not from avoiding conflict. Every relationship is a mirror in which you get to know yourself.
+
+**Shadow.** Pleasing people, avoiding conflict, endless weighing without choosing. Losing yourself in what the other wants.
+
+**Black Light.** Your fear of disharmony shows how deeply you feel what is unjust. When you dare to speak your truth, you become someone who truly restores peace.
+
+**Question.** Where are you giving more than is fair, to others or to yourself?
+
+**Affirmation.** I honour myself and the other equally. My truth brings peace.
+
+## Scorpio: The Phoenix Gate
+Page: https://app.astrologybird.com/cards/scorpio
+Tarot: Death (XIII) · Element: water · Ruler: Pluto
+Keywords: transformation, depth, letting go, rebirth
+
+*Something ends so that you can truly begin.*
+
+**Message.** A chapter is closing, and that is allowed. Do not hold on to what has already died: a relationship, a role, an old version of yourself. Go into the depth of what you feel. On the other side of this ending, a more honest you is waiting.
+
+**Soul.** Your soul is learning that it cannot be destroyed. Every death in life is a shedding of skin, and every depth you dare to enter returns as power.
+
+**Shadow.** Control, jealousy, distrust, holding on out of fear of loss. Keeping secrets or pulling others into your darkness.
+
+**Black Light.** Your intensity comes from having looked into the dark and survived. When you let it transform you instead of controlling others, you become a guide through other people's nights.
+
+**Question.** What are you ready to let die, so that something new can live?
+
+**Affirmation.** I trust the cycle of endings and beginnings. I rise again.
+
+## Sagittarius: The Arrow of Meaning
+Page: https://app.astrologybird.com/cards/sagittarius
+Tarot: Temperance (XIV) · Element: fire · Ruler: Jupiter
+Keywords: meaning, faith, journey, integration
+
+*Aim high, and blend fire with water on the way.*
+
+**Message.** You are searching for meaning, and it is coming. Combine your enthusiasm with patience: mix, test, adjust. A journey, a study or a new view of life is calling. Trust that your path has a purpose, even if the arrow is still in flight.
+
+**Soul.** Your soul is learning that wisdom comes from experience, not from theory. By uniting opposites in yourself, you become the alchemist of your own life.
+
+**Shadow.** Excess, restlessness, preaching your truth, fleeing from commitment into the next adventure. Big promises with little follow-through.
+
+**Black Light.** Your restlessness is a longing for the sacred. When you find it within, your fire becomes a torch that inspires others instead of burning them.
+
+**Question.** Which belief about your life is ready to grow bigger?
+
+**Affirmation.** My path has meaning. I travel with faith and with balance.
+
+## Capricorn: The Mountain Chain
+Page: https://app.astrologybird.com/cards/capricorn
+Tarot: The Devil (XV) · Element: earth · Ruler: Saturn
+Keywords: ambition, responsibility, attachment, mastery
+
+*The chains you see can also be taken off.*
+
+**Message.** Look at what binds you: work, money, duty, status or a habit. Ambition is good, but ask whether you are climbing your own mountain or someone else's. The chains are looser than they seem; you can step out of them as soon as you see them clearly.
+
+**Soul.** Your soul is learning to master matter without being owned by it. True authority grows when you take responsibility for your own shadow.
+
+**Shadow.** Workaholism, control, fear of failure, cynicism. Measuring your worth by achievement, or staying stuck in something because it pays.
+
+**Black Light.** Your fear of falling is what made you so strong. When you no longer need to prove anything, your discipline becomes freedom, and you build something that lasts.
+
+**Question.** Which obligation would you put down if you no longer needed to prove yourself?
+
+**Affirmation.** I am free to choose what I carry. My worth is not my work.
+
+## Aquarius: The Water Bearer of Stars
+Page: https://app.astrologybird.com/cards/aquarius
+Tarot: The Star (XVII) · Element: air · Ruler: Uranus
+Keywords: hope, vision, authenticity, community
+
+*After the storm, the sky clears and you remember who you are.*
+
+**Message.** Hope is returning. Let yourself be guided by a vision of the future that feels truly yours, even if it is unusual. Your originality is needed. Pour out what you have to give; the right people will recognise your light.
+
+**Soul.** Your soul is learning that it is a unique star in a larger constellation. Being fully yourself is your contribution to the whole.
+
+**Shadow.** Detachment, rebellion for its own sake, feeling like an outsider. Living in ideas and the future while avoiding feelings and closeness.
+
+**Black Light.** Your feeling of not belonging is the sign that you came to bring something new. When you accept it, you find your soul family among other free spirits.
+
+**Question.** Which part of you that feels different is actually your gift?
+
+**Affirmation.** I am a star among stars. My uniqueness serves the whole.
+
+## Pisces: The Dreaming Sea
+Page: https://app.astrologybird.com/cards/pisces
+Tarot: The Moon (XVIII) · Element: water · Ruler: Neptune
+Keywords: intuition, dreams, compassion, the unseen
+
+*Not everything that is real can be seen.*
+
+**Message.** Trust your intuition, even when things are unclear. Pay attention to dreams, signs and feelings that seem to come from nowhere. Not everything needs to be understood right now; let it ripen. Be gentle with yourself while the fog lifts.
+
+**Soul.** Your soul remembers that it is part of the ocean. Your sensitivity is a bridge between the visible and the invisible world.
+
+**Shadow.** Escapism, illusion, confusion, taking on other people's pain. Fleeing into dreams, substances or sacrifice instead of facing reality.
+
+**Black Light.** Your porous heart feels everything, which is why you sometimes want to disappear. With good boundaries, that same openness becomes healing compassion and mediumship.
+
+**Question.** What is your intuition whispering that your mind does not yet want to hear?
+
+**Affirmation.** I trust what I feel. I am connected and protected.
+
+## Uranus: The Leap into Open Sky
+Page: https://app.astrologybird.com/cards/uranus
+Tarot: The Fool (0) · Element: air
+Keywords: freedom, surprise, new start, trust
+
+*Jump, and the wings will come.*
+
+**Message.** Something unexpected is opening a door. You do not need a plan to take the next step; you need openness. Let go of what others expect and follow the impulse that feels light and free. Life is inviting you to play again.
+
+**Soul.** Your soul is the eternal beginner who trusts that the universe will catch it. Each leap of faith reminds you that you are freer than you think.
+
+**Shadow.** Recklessness, chaos, running away from responsibility, change for the sake of change. Breaking everything down without building anything.
+
+**Black Light.** Your fear of being caged is a call for freedom. When you choose freedom with awareness, you become the one who breaks old patterns for everyone after you.
+
+**Question.** What would you do if you trusted that you will land well?
+
+**Affirmation.** I am free. I leap, and life carries me.
+
+## Mercury: The Messenger's Word
+Page: https://app.astrologybird.com/cards/mercury
+Tarot: The Magician (I) · Element: air
+Keywords: manifestation, communication, skill, focus
+
+*What you name, you begin to create.*
+
+**Message.** You have everything you need. Your words and thoughts are powerful now, so choose them consciously. Speak, write, make the call, send the message. Bring your idea into the world: skill and intention together are a form of magic.
+
+**Soul.** Your soul is a messenger between heaven and earth. You came to translate what you receive into words, images and actions others can understand.
+
+**Shadow.** Manipulation, half-truths, overthinking, talking instead of doing. Using your cleverness to avoid feeling.
+
+**Black Light.** Your restless mind is a channel that is not yet focused. When you connect your words to your heart, they become medicine for others.
+
+**Question.** Which message wants to be spoken or written through you?
+
+**Affirmation.** My words create. I speak with intention and truth.
+
+## Moon: The Silver Veil
+Page: https://app.astrologybird.com/cards/moon
+Tarot: The High Priestess (II) · Element: water
+Keywords: intuition, inner knowing, cycles, mystery
+
+*The answer is already inside you, behind the veil.*
+
+**Message.** Be still and listen inward. You do not have to act yet; you have to receive. Your feelings, your body and your cycles carry information. Keep something to yourself for now, and let your inner knowing ripen in silence.
+
+**Soul.** Your soul keeps a temple of inner wisdom that does not need proof. Like the Moon, you are allowed to wax and wane and still be whole.
+
+**Shadow.** Hiding behind mystery, emotional withdrawal, mood swings, not trusting your own knowing. Waiting so long that life passes you by.
+
+**Black Light.** Your secrecy once protected you. When you feel safe, your inner world becomes a source of wisdom you can share with those who are ready.
+
+**Question.** What do you already know, deep down, without being able to explain it?
+
+**Affirmation.** I trust my inner voice. My rhythm is sacred.
+
+## Venus: The Blooming Heart
+Page: https://app.astrologybird.com/cards/venus
+Tarot: The Empress (III) · Element: earth
+Keywords: love, abundance, beauty, receiving
+
+*You are allowed to receive.*
+
+**Message.** Open yourself to love, beauty and pleasure. Something is growing: a relationship, a creative project, a sense of abundance. Nourish it with tenderness. Treat yourself the way you would treat someone you deeply love.
+
+**Soul.** Your soul is learning that love is your nature, not something you have to earn. Through beauty and connection, you remember the sacred feminine in all of life.
+
+**Shadow.** Self-neglect, people pleasing, overindulgence, seeking love outside yourself. Giving so much that there is nothing left to receive.
+
+**Black Light.** Your longing for love points to a place where you have not yet loved yourself. When you fill that place, your love becomes overflowing instead of needy.
+
+**Question.** How can you receive more love today, from others and from yourself?
+
+**Affirmation.** I am worthy of love. I give and receive in abundance.
+
+## Sun: The Golden Dawn
+Page: https://app.astrologybird.com/cards/sun
+Tarot: The Sun (XIX) · Element: fire
+Keywords: joy, vitality, success, clarity
+
+*Your light was never gone, only behind a cloud.*
+
+**Message.** This is a card of joy and clarity. Things are becoming visible and simple. Let yourself enjoy, play and be proud of who you are. Success comes when you live from your core; show yourself, the world is warmer than you think.
+
+**Soul.** Your soul is a spark of the great light. Your purpose is not to become someone else, but to radiate more fully who you already are.
+
+**Shadow.** Ego, needing to be the centre, burnout from always shining, forced positivity that denies pain.
+
+**Black Light.** Behind the need to always be bright, there may be a child who was not allowed to be sad. When all of you is welcome, your light becomes real and lasting.
+
+**Question.** What makes you feel truly alive, and how can you do more of it?
+
+**Affirmation.** I am light. I allow myself to shine and to enjoy.
+
+## Mars: The Lightning Tower
+Page: https://app.astrologybird.com/cards/mars
+Tarot: The Tower (XVI) · Element: fire
+Keywords: breakthrough, awakening, truth, release
+
+*What was built on illusion is allowed to fall.*
+
+**Message.** Something is shaking up, or needs to. It may feel like chaos, but it is truth breaking through. Do not try to rebuild the old structure; let the lightning show you what was never solid. This is liberation, even if it does not feel like it yet.
+
+**Soul.** Your soul sometimes chooses a sudden awakening, because slow change was not enough. The ruin reveals the foundation that is truly yours.
+
+**Shadow.** Explosive anger, destruction, panic, fighting change. Or suppressing all fire until it erupts.
+
+**Black Light.** Your fury is energy that wants to free you from a false life. When you let it break what was false instead of what is precious, it becomes holy fire.
+
+**Question.** Which structure in your life is no longer true for you?
+
+**Affirmation.** I welcome the truth, even when it shakes me. I am freed.
+
+## Jupiter: The Turning Wheel
+Page: https://app.astrologybird.com/cards/jupiter
+Tarot: Wheel of Fortune (X) · Element: fire
+Keywords: luck, cycles, growth, destiny
+
+*The wheel turns, and this time it turns toward you.*
+
+**Message.** A lucky turn is near. Doors open, synchronicities appear, timing works in your favour. Say yes to opportunities that feel expansive. And remember: the wheel keeps turning, so enjoy the high points and trust the low ones.
+
+**Soul.** Your soul is learning that it is part of a larger rhythm. When you flow with the cycles instead of against them, abundance finds you.
+
+**Shadow.** Overconfidence, relying on luck, excess, feeling like a victim of fate. Waiting for the wheel instead of doing your part.
+
+**Black Light.** Your feeling that life happens to you hides the truth that you are also co-creating it. When you see that, every turn of the wheel becomes a teacher.
+
+**Question.** Which opportunity is in front of you right now that you have not yet said yes to?
+
+**Affirmation.** I flow with the cycles of life. Good things find me.
+
+## Saturn: The Completed Circle
+Page: https://app.astrologybird.com/cards/saturn
+Tarot: The World (XXI) · Element: earth
+Keywords: completion, maturity, integration, mastery
+
+*Your lesson is learned; the circle is closed.*
+
+**Message.** A cycle is coming to completion. You have done the work, and now you may harvest. Celebrate what you have achieved and integrated. This is also a threshold: from this wholeness, a new and larger journey can begin.
+
+**Soul.** Your soul is learning that time and limits are not punishments but the shape that makes mastery possible. What you have endured has made you whole.
+
+**Shadow.** Fear, rigidity, heaviness, feeling that you are never finished. Not daring to close a chapter, or carrying old lessons as burdens.
+
+**Black Light.** Your strict inner teacher wanted you to be ready. When you recognise how far you have come, that strictness turns into a quiet, earned confidence.
+
+**Question.** What have you completed that you have not yet celebrated?
+
+**Affirmation.** I honour how far I have come. I am whole and ready.
+
+## Neptune: The Suspended Dreamer
+Page: https://app.astrologybird.com/cards/neptune
+Tarot: The Hanged Man (XII) · Element: water
+Keywords: surrender, new perspective, pause, spirituality
+
+*Upside down, the world shows its other face.*
+
+**Message.** Pause. Things are not moving, and that is the point. Surrender to the waiting and look at your situation from a completely different angle. What seemed like a sacrifice may turn out to be an initiation. Let go of control and let spirit show you.
+
+**Soul.** Your soul is learning that surrender is not defeat but trust. In the stillness between doing, the deeper meaning reveals itself.
+
+**Shadow.** Martyrdom, victimhood, passivity, staying stuck in limbo. Sacrificing yourself and calling it spirituality.
+
+**Black Light.** Your feeling of being stuck is an invitation to look differently. When you stop fighting the pause, it becomes a doorway to inner freedom.
+
+**Question.** What would you see if you looked at your situation from the opposite side?
+
+**Affirmation.** I surrender to the pause. In stillness, I see clearly.
+
+## Pluto: The Call from Below
+Page: https://app.astrologybird.com/cards/pluto
+Tarot: Judgement (XX) · Element: fire
+Keywords: awakening, calling, rebirth, forgiveness
+
+*Something in you is called to rise.*
+
+**Message.** You are hearing a call, maybe quietly, maybe loudly. It asks you to wake up to who you really are and to the work you came to do. Forgive the past, yours and others', so that you can rise. This is a moment of soul-level reckoning and renewal.
+
+**Soul.** Your soul has walked through the underworld and is ready to return with its power. Your calling is the gold you bring back from the depths.
+
+**Shadow.** Harsh judgement of yourself or others, guilt, power struggles, refusing the call out of fear of your own power.
+
+**Black Light.** Your fear of your own power is the memory of times it was misused. When you use it to heal instead of to control, you become a force of true renewal.
+
+**Question.** Which calling have you heard but not yet answered?
+
+**Affirmation.** I answer the call of my soul. I rise renewed.
+
+## Chiron: The Wounded Healer
+Page: https://app.astrologybird.com/cards/chiron
+Keywords: wound, healing, wisdom, compassion
+
+*Where you were hurt, you learned to heal.*
+
+**Message.** An old wound is asking for attention, not so it can hurt you again, but so it can finally be cared for. You do not have to be fully healed to help others. Share what you have learned through your pain; it is exactly what someone else needs to hear.
+
+**Soul.** Your soul carries a wound that may never fully disappear, and it is also your deepest medicine. Your sensitivity there makes you a healer for others.
+
+**Shadow.** Identifying with your wound, feeling forever broken, rescuing others to avoid your own pain, or hiding the wound out of shame.
+
+**Black Light.** The place where you feel least worthy is the place where your gift is hidden. When you hold it with love, it becomes the source of your deepest compassion.
+
+**Question.** Which old pain is ready to become wisdom?
+
+**Affirmation.** My wound is also my medicine. I heal, and I help heal.
+
+## Black Moon Lilith: The Untamed Dark
+Page: https://app.astrologybird.com/cards/lilith
+Keywords: wildness, taboo, sovereignty, raw truth
+
+*The part of you that was exiled is coming home.*
+
+**Message.** Something you have suppressed wants to be seen: anger, desire, a no, a wild and untamed part of you. You do not have to act it out, but stop denying it. What you were taught to be ashamed of may be the very source of your power and freedom.
+
+**Soul.** Your soul carries a sovereign, uncontrollable core that refuses to bow. Reclaiming it means no longer shrinking to be accepted.
+
+**Shadow.** Shame, rage, self-sabotage, rejecting yourself before others can. Or acting out your wildness in ways that hurt you.
+
+**Black Light.** This is the blackest light in the deck: the dark that holds your purest power. When you stop exiling her, your inner Lilith becomes your fearless, authentic voice.
+
+**Question.** Which part of yourself have you banished, and what would happen if you welcomed it back?
+
+**Affirmation.** I welcome all of me, including the wild and the dark. I am sovereign.
+
+## North Node: The Soul's Compass
+Page: https://app.astrologybird.com/cards/north-node
+Keywords: purpose, growth, destiny, the unknown
+
+*Your soul's path leads through what is still unfamiliar.*
+
+**Message.** This card points to your soul's direction. The way forward probably feels new and a bit uncomfortable, and that is exactly the sign you are on track. Choose the option that makes you grow, not the one that keeps you comfortable.
+
+**Soul.** Your soul came here with an intention to develop something new in this life. Each step toward the unknown brings you closer to fulfilment.
+
+**Shadow.** Fear of the unknown, ambition without heart, chasing a destiny that belongs to someone else. Forcing your path instead of following it.
+
+**Black Light.** Your fear of the new road is a sign of how important it is. When you take small steps, the unfamiliar slowly becomes your home.
+
+**Question.** Which step scares you a little, but also feels like your future?
+
+**Affirmation.** I follow my soul's compass, one step at a time.
+
+## South Node: The Ancestral Gift
+Page: https://app.astrologybird.com/cards/south-node
+Keywords: past, old patterns, talents, release
+
+*What you already master is a gift, not a home.*
+
+**Message.** This card shows what you already know by heart: talents, habits and patterns, perhaps from earlier in life, your family line or past lives. Honour them, use them as a foundation, but do not hide in them. Ask what you can lovingly leave behind.
+
+**Soul.** Your soul brings ancient experience into this life. Its task is not to repeat it, but to offer that wisdom in the service of something new.
+
+**Shadow.** Repeating old patterns, comfort zones, nostalgia, karmic loops in relationships. Choosing the familiar even when it hurts.
+
+**Black Light.** Your old patterns are survival strategies that once kept you safe. When you thank them and let them go, their wisdom stays and the cage disappears.
+
+**Question.** Which familiar pattern have you outgrown?
+
+**Affirmation.** I honour my past and I release what no longer serves my soul.
+
+# Guides
+
+Source: https://www.astrologybird.com/blog/how-to-read-your-birth-chart
+
+# How to Read Your Birth Chart: A Beginner's Guide
+
+**A birth chart (also called a natal chart) is a map of where the Sun, Moon and planets were at the exact moment and place you were born. You read it in layers: first the planets (what energy), then the signs (how that energy behaves), then the houses (where in life it shows up), and finally the aspects (how the energies talk to each other).** You only need three things to calculate one: your date of birth, your time of birth and your place of birth.
+
+This guide walks you through each layer so you can open your own chart and actually understand what you see.
+
+## What you need to calculate your birth chart
+
+| You need | Why it matters |
+|---|---|
+| Date of birth | Sets the positions of the Sun and the slower planets |
+| Time of birth (as exact as possible) | Sets your rising sign and the houses; the rising sign changes roughly every two hours |
+| Place of birth | Sets the horizon your chart is drawn from, and the correct time zone |
+
+If you do not know your birth time, you can still read your planets and signs. The houses and the rising sign, however, will be unreliable. Your birth certificate, a hospital record or a parent's memory are the usual sources.
+
+## Step 1: The planets, or *what* energy
+
+In astrology, the "planets" include the Sun and the Moon. Each one describes a part of you:
+
+- **Sun:** your core identity and life force
+- **Moon:** your emotions, needs and inner safety
+- **Mercury:** how you think and communicate
+- **Venus:** how you love, what you value, what feels beautiful
+- **Mars:** how you act, desire and defend yourself
+- **Jupiter:** where you grow, trust and expand
+- **Saturn:** where you meet limits, responsibility and mastery
+- **Uranus:** where you break free and innovate
+- **Neptune:** where you dream, dissolve and sense the invisible
+- **Pluto:** where you transform, lose and are reborn
+
+Many charts also show **Chiron** (the wounded healer), **Black Moon Lilith** (the exiled, wild part of you) and the **Lunar Nodes** (your soul's direction). At AstrologyBird we call these the *soul points*.
+
+## Step 2: The signs, or *how* that energy behaves
+
+Every planet stands in one of the twelve zodiac signs. The sign colours the planet. Mars in Aries acts fast and directly; Mars in Libra acts through negotiation and fairness.
+
+Each sign has an **element** and a **modality**:
+
+| Element | Signs | Quality |
+|---|---|---|
+| Fire | Aries, Leo, Sagittarius | Drive, inspiration, courage |
+| Earth | Taurus, Virgo, Capricorn | Form, patience, the practical |
+| Air | Gemini, Libra, Aquarius | Ideas, connection, perspective |
+| Water | Cancer, Scorpio, Pisces | Feeling, intuition, depth |
+
+Cardinal signs (Aries, Cancer, Libra, Capricorn) start things. Fixed signs (Taurus, Leo, Scorpio, Aquarius) sustain things. Mutable signs (Gemini, Virgo, Sagittarius, Pisces) adapt and change.
+
+A quick way to read any placement: **"My [planet] expresses itself in a [sign] way."** For example: "My Moon (emotions) expresses itself in a Capricorn way: steady, reserved and responsible."
+
+## Step 3: The houses, or *where* in life it plays out
+
+The chart wheel is divided into twelve houses. Each house is an area of life:
+
+1. Self, body, first impression
+2. Money, possessions, self-worth
+3. Communication, siblings, daily surroundings
+4. Home, family, roots
+5. Creativity, romance, play, children
+6. Work routines, health, service
+7. Partnerships and one-on-one relationships
+8. Intimacy, shared resources, transformation
+9. Travel, philosophy, higher learning, faith
+10. Career, reputation, life direction
+11. Friends, community, hopes for the future
+12. The hidden, the unconscious, rest and endings
+
+So Venus in the 10th house brings love, beauty or harmony into your public life and career. Different house systems (such as Placidus or Whole Sign) can place a planet in a neighbouring house; that is normal, and both are valid ways of dividing the sky.
+
+## Step 4: The angles, starting with your rising sign
+
+Four points on the wheel are especially personal:
+
+- **Ascendant (rising sign):** the sign rising on the eastern horizon when you were born. It describes your approach to life and how others first experience you.
+- **Descendant:** opposite the Ascendant; what you seek in partners.
+- **Midheaven (MC):** the top of the chart; your calling and public path.
+- **IC:** the bottom of the chart; your roots and private self.
+
+Your Sun, Moon and rising sign together are often called your **Big Three**. They are the best starting point for any beginner. Read more in our guide to [your Sun, Moon and rising sign](https://www.astrologybird.com/blog/sun-moon-rising-sign-big-three).
+
+## Step 5: The aspects, or how the planets talk to each other
+
+Aspects are the angles between planets. They show which parts of you cooperate and which create tension:
+
+| Aspect | Angle | Meaning |
+|---|---|---|
+| Conjunction | 0° | Two energies fuse and act as one |
+| Sextile | 60° | Easy opportunity, if you use it |
+| Square | 90° | Friction that pushes you to grow |
+| Trine | 120° | Natural flow and talent |
+| Opposition | 180° | A polarity you learn to balance |
+
+Tension aspects are not "bad". Squares and oppositions often mark the places where you develop the most strength.
+
+## A simple reading order for beginners
+
+1. Read your **Big Three** (Sun, Moon, rising sign).
+2. Look at which **element** dominates your chart.
+3. Look at the **house with the most planets**: that area of life asks for a lot of attention.
+4. Read your **personal planets** (Mercury, Venus, Mars) by sign and house.
+5. Only then add **aspects**, starting with those to your Sun and Moon.
+6. Finish with the **soul points**: Chiron, Lilith and the Nodes.
+
+## Common beginner mistakes
+
+- **Reading only your Sun sign.** Your Sun is one of more than ten placements.
+- **Treating one placement as your whole personality.** A chart is a conversation, not a list of labels.
+- **Ignoring the birth time.** Without it the houses and rising sign are guesses.
+- **Seeing hard aspects as fate.** A chart shows potential and tendencies, not a fixed script.
+
+## Frequently asked questions
+
+**Is a birth chart the same as a natal chart?**
+Yes. Birth chart, natal chart and radix all mean the same thing: a chart of the sky at your birth.
+
+**Can I read my birth chart without a birth time?**
+Partly. Planet signs and most aspects stay valid, but the rising sign, Midheaven and houses need an accurate time.
+
+**How long does it take to learn to read a birth chart?**
+You can read your Big Three in an evening. Reading a full chart fluently usually takes months of practice.
+
+## Next step
+
+[Calculate your free birth chart](https://app.astrologybird.com), then [draw an oracle card](https://www.astrologybird.com/oracle) to reflect on what you found. Prefer to listen? Watch our free *Night Flight* readings on the AstrologyBird YouTube channel.
+
+Source: https://www.astrologybird.com/blog/sun-moon-rising-sign-big-three
+
+# Sun, Moon and Rising Sign: What Your Big Three Mean
+
+**Your Sun sign describes your core identity and what you are growing into. Your Moon sign describes your emotional needs and what makes you feel safe. Your rising sign (Ascendant) describes how you approach life and how others experience you at first meeting.** Together they are called your "Big Three", and they explain why two people with the same Sun sign can feel completely different.
+
+## The Big Three at a glance
+
+| Placement | Question it answers | Changes every | Needs birth time? |
+|---|---|---|---|
+| Sun sign | Who am I at the core? | About 30 days | No (except on cusp days) |
+| Moon sign | What do I need to feel safe? | About 2.5 days | Sometimes (on change days) |
+| Rising sign | How do I meet the world? | About 2 hours | Yes, always |
+
+## Your Sun sign: the light you are growing into
+
+The Sun is the centre of the solar system and the centre of your chart. It describes your vitality, your will and the qualities you feel most alive expressing. It is the sign you read about in horoscope columns, because it is the only one you can know from your birthday alone.
+
+A useful way to see the Sun: it is less who you already are and more who you are **becoming**. Many people only "grow into" their Sun sign in adulthood.
+
+## Your Moon sign: what you need
+
+The Moon moves fast and rules your inner world: moods, habits, comfort, and the way you were (or wanted to be) cared for. Your Moon sign shows what you need to feel emotionally safe.
+
+- A **Moon in Aries** needs space to act on feelings right away.
+- A **Moon in Taurus** needs calm, routine and physical comfort.
+- A **Moon in Scorpio** needs depth, honesty and emotional trust.
+- A **Moon in Aquarius** needs freedom and room to process feelings by thinking.
+
+When you feel "not like your Sun sign", your Moon is often the reason, especially in private and in close relationships.
+
+## Your rising sign: the door you walk through
+
+The rising sign, or Ascendant, is the zodiac sign that was rising on the eastern horizon at your exact time and place of birth. Because the sky turns once a day, the rising sign changes roughly every two hours. That is why you need an accurate birth time to know it.
+
+Your rising sign describes your **style of approach**: how you start things, your instinctive reactions, often your physical presence and the first impression you make. It also sets the houses of your chart, so it shapes the whole reading.
+
+## How to read your Big Three together
+
+Try this sentence:
+
+> "I am a **[Sun sign]** at heart, I need **[Moon sign]** things to feel safe, and I meet the world in a **[rising sign]** way."
+
+Example: *Leo Sun, Cancer Moon, Virgo rising.*
+"I am creative and want to shine (Leo), I need closeness and a safe home base (Cancer), and I approach life carefully, modestly and with an eye for detail (Virgo)." This person may seem reserved at first, while their warmth and need to be seen only show once trust is built.
+
+## How the elements change the mix
+
+Look at the elements of your Big Three:
+
+- **Three of the same element:** that element is very strong in your personality.
+- **Fire and water together:** passion meets sensitivity; you may feel things intensely and act on them quickly.
+- **Earth and air together:** practical and mental; you may need help connecting to your feelings.
+- **Your rising in a different element from your Sun:** people may misread you at first.
+
+## Frequently asked questions
+
+**Which matters more, my Sun or my rising sign?**
+Neither "wins". The Sun is your core; the rising sign is your approach and sets the houses. Many astrologers read the rising sign's horoscope as well as the Sun's, because it shows where transits fall in your chart.
+
+**What if I was born on a cusp?**
+There is no such thing as being "both" signs. On the day the Sun changes sign, your exact birth time and place decide which one it is. Calculating your chart gives you a clear answer.
+
+**Can my Moon sign be wrong if I don't know my birth time?**
+On most days, no. On days when the Moon changes sign, your birth time decides it.
+
+## Discover your Big Three
+
+[Calculate your free birth chart](https://app.astrologybird.com) to see your Sun, Moon and rising sign, and read [how to read your full birth chart](https://www.astrologybird.com/blog/how-to-read-your-birth-chart) next. Want a card to go with it? Each sign in [the AstrologyBird Oracle](https://www.astrologybird.com/oracle) has its own card, with a soul layer and a Black Light shadow side.
+
+Source: https://www.astrologybird.com/blog/synastry-vs-composite-chart
+
+# Synastry vs Composite Chart: How Relationship Astrology Works
+
+**Synastry compares two birth charts by placing one on top of the other, to see how each person's planets affect the other person. A composite chart combines two birth charts into a single new chart, calculated from the midpoints between both people's planets, that describes the relationship itself as if it were a third "person".** Synastry answers "what do we trigger in each other?"; the composite answers "what is this bond here to become?"
+
+Both work for any relationship: partners, friends, family, business partners or a parent and child.
+
+## Synastry vs composite at a glance
+
+| | Synastry | Composite chart |
+|---|---|---|
+| What it is | Two charts overlaid | One chart made of midpoints |
+| Focus | Each person's experience of the other | The relationship as its own entity |
+| Key question | What do we activate in each other? | What is the purpose and nature of "us"? |
+| Read first | Aspects between personal planets | Composite Sun, Moon, Ascendant and Venus |
+| Shows | Attraction, friction, chemistry | Shared identity, the couple's path |
+| Needs birth times? | Ideally, for houses and angles | Ideally, for the Ascendant and houses |
+
+## How synastry works
+
+In synastry you look at two kinds of contact:
+
+1. **Inter-aspects:** angles between person A's planets and person B's planets. A's Venus trine B's Mars, for example, suggests easy attraction and mutual desire.
+2. **House overlays:** where A's planets fall in B's houses. If A's Moon falls in B's 4th house, B may feel "at home" with A.
+
+### Synastry contacts to look at first
+
+- **Sun–Moon:** a classic sign of mutual understanding; one person's identity meets the other's needs.
+- **Venus–Mars:** romantic and physical attraction.
+- **Moon–Moon:** emotional rhythm; how easily you comfort each other.
+- **Mercury–Mercury:** how you talk, argue and make plans.
+- **Saturn contacts:** commitment and loyalty, but also heaviness or a sense of duty.
+- **Pluto contacts:** intensity, magnetism and power dynamics.
+- **Chiron contacts:** you touch each other's old wounds, which can hurt or heal.
+- **North Node contacts:** a feeling of fate or "we were meant to meet".
+
+No single aspect makes or breaks a relationship. Look for repeated themes: if three different contacts all point to strong communication, that is meaningful.
+
+## How a composite chart works
+
+A composite chart takes the **midpoint** between each pair of planets. If your Sun is at 10° Aries and your partner's Sun is at 10° Gemini, the composite Sun sits at 10° Taurus. This is done for every planet and point, creating a new chart that neither of you owns alone.
+
+(Some astrologers use the **Davison chart** instead, which uses the midpoint in time and space between both births. It is a different method with a similar purpose.)
+
+### What to read in a composite chart
+
+- **Composite Sun:** the core purpose of the relationship.
+- **Composite Moon:** the emotional climate between you.
+- **Composite Ascendant:** how the relationship looks to the outside world.
+- **Composite Venus:** how the relationship loves and what it values.
+- **The house with the most planets:** the area of life this bond focuses on. A heavy 10th house can point to a couple that builds something public together; a heavy 4th house to a bond centred on home and family.
+
+## Which one should you use?
+
+- Use **synastry** to understand chemistry, attraction and recurring friction between two people.
+- Use a **composite** to understand the relationship as a living thing: its strengths, its purpose and its typical challenges.
+- Use **both** for the full picture. Synastry is "you and me"; the composite is "us".
+
+## What relationship astrology cannot tell you
+
+Astrology does not predict whether a relationship will last, and no chart combination is "doomed". Charts describe dynamics and potential. The choices two people make, and how they communicate, always matter more than any aspect.
+
+## Frequently asked questions
+
+**Do I need both birth times for synastry?**
+For planet-to-planet aspects, dates are often enough. For house overlays, the Ascendant and the composite houses, you need both birth times.
+
+**Is a composite chart the same as a compatibility score?**
+No. A score reduces a relationship to a number. A composite chart describes the relationship's character and purpose.
+
+**Can I do synastry for friendships or family?**
+Yes. Synastry and composite charts work for any bond between two people.
+
+## Explore your relationship
+
+Make the synastry and composite chart for you and someone else, free, in [You + them](https://app.astrologybird.com/relationship). Then try the *Light & Black Light* spread in [the AstrologyBird Oracle](https://www.astrologybird.com/oracle) with a relationship question in mind.
+
+Source: https://www.astrologybird.com/blog/major-arcana-zodiac-correspondences
+
+# Tarot and Astrology: Which Major Arcana Card Belongs to Your Zodiac Sign?
+
+**In the most widely used system, from the Hermetic Order of the Golden Dawn (late 19th century), each of the 22 Major Arcana cards is linked to one of the 12 zodiac signs, the 7 classical planets, or one of 3 elements (air, water, fire). Aries is The Emperor, Taurus is The Hierophant, Gemini is The Lovers, Cancer is The Chariot, Leo is Strength, Virgo is The Hermit, Libra is Justice, Scorpio is Death, Sagittarius is Temperance, Capricorn is The Devil, Aquarius is The Star and Pisces is The Moon.** Modern astrologers often link the three "elemental" cards to the outer planets: The Fool to Uranus, The Hanged Man to Neptune and Judgement to Pluto.
+
+The AstrologyBird Oracle is built on exactly these pairings.
+
+## The 12 zodiac signs and their tarot cards
+
+| Sign | Dates (approx.) | Major Arcana card | Shared theme |
+|---|---|---|---|
+| Aries | 21 Mar – 19 Apr | IV The Emperor | Will, leadership, beginning |
+| Taurus | 20 Apr – 20 May | V The Hierophant | Values, tradition, what endures |
+| Gemini | 21 May – 20 Jun | VI The Lovers | Choice, duality, connection |
+| Cancer | 21 Jun – 22 Jul | VII The Chariot | Protection, moving forward with feeling |
+| Leo | 23 Jul – 22 Aug | VIII Strength | Courage of the heart |
+| Virgo | 23 Aug – 22 Sep | IX The Hermit | Inner wisdom, refinement |
+| Libra | 23 Sep – 22 Oct | XI Justice | Balance, truth, fairness |
+| Scorpio | 23 Oct – 21 Nov | XIII Death | Endings, transformation |
+| Sagittarius | 22 Nov – 21 Dec | XIV Temperance | Synthesis, the quest for meaning |
+| Capricorn | 22 Dec – 19 Jan | XV The Devil | Structure, ambition, attachment |
+| Aquarius | 20 Jan – 18 Feb | XVII The Star | Hope, vision, the future |
+| Pisces | 19 Feb – 20 Mar | XVIII The Moon | Dreams, intuition, the unseen |
+
+Exact dates shift by a day in some years; your birth chart shows your true Sun sign.
+
+## The planets and their tarot cards
+
+| Planet | Major Arcana card | Shared theme |
+|---|---|---|
+| Mercury | I The Magician | Words, skill, manifesting |
+| Moon | II The High Priestess | Intuition, the hidden, inner knowing |
+| Venus | III The Empress | Love, abundance, receiving |
+| Jupiter | X Wheel of Fortune | Luck, cycles, growth |
+| Mars | XVI The Tower | Sudden change, breakthrough |
+| Sun | XIX The Sun | Joy, vitality, clarity |
+| Saturn | XXI The World | Completion, mastery, the closed circle |
+| Uranus (air) | 0 The Fool | Freedom, the leap into the unknown |
+| Neptune (water) | XII The Hanged Man | Surrender, a new perspective |
+| Pluto (fire) | XX Judgement | Rebirth, the call to rise |
+
+## What your sign's card says about you
+
+- **Aries – The Emperor:** you are here to build your own life with your own will. Shadow: control and impatience.
+- **Taurus – The Hierophant:** you carry deep values and know what lasts. Shadow: rigidity.
+- **Gemini – The Lovers:** you live with two truths and learn to choose from the heart. Shadow: indecision.
+- **Cancer – The Chariot:** you move forward while carrying your home within you. Shadow: armour that keeps everyone out.
+- **Leo – Strength:** your strength is a soft heart that stays open. Shadow: pride that hides vulnerability.
+- **Virgo – The Hermit:** in quiet, your small light becomes enough. Shadow: perfectionism and isolation.
+- **Libra – Justice:** you seek honest balance, not mere peace. Shadow: pleasing others at your own cost.
+- **Scorpio – Death:** you know that endings make true beginnings. Shadow: holding on out of fear of loss.
+- **Sagittarius – Temperance:** you aim high and blend opposites into meaning. Shadow: excess and restlessness.
+- **Capricorn – The Devil:** you understand the chains of the material world, and that they can come off. Shadow: being ruled by duty or status.
+- **Aquarius – The Star:** after the storm, you remember who you are and give others hope. Shadow: detachment.
+- **Pisces – The Moon:** you know that not everything real can be seen. Shadow: confusion and escapism.
+
+## Why combine tarot and astrology?
+
+Astrology describes the timing and structure of your life: the sky you were born under. Tarot and oracle cards are a mirror for the present moment. Combining them gives you both a map (your chart) and a question to sit with (your card). If your Sun is in Scorpio and you draw Death, the message lands differently than for someone with no Scorpio in their chart.
+
+## What about the Minor Arcana?
+
+In the Golden Dawn system the 36 numbered Minor Arcana cards (2–10 of each suit) are linked to the 36 decans, ten-degree slices of the zodiac. The court cards and Aces are linked to the elements. That is a deeper study; the Major Arcana are the place to start.
+
+## How the AstrologyBird Oracle uses these pairings
+
+The AstrologyBird Oracle has 26 cards: the 12 signs, 10 planets and 4 **soul points** (Chiron, Black Moon Lilith, the North Node and the South Node). Each sign and planet card carries its Major Arcana pairing. The soul points have no classic tarot card, so each resonates with two: Chiron with The Hermit and Temperance, Lilith with The High Priestess and The Devil, the North Node with The Star and Wheel of Fortune, and the South Node with Judgement and The Moon.
+
+Every card has a message, a soul layer and a **Black Light** layer: the gift hidden inside its shadow side.
+
+## Frequently asked questions
+
+**Which tarot card represents my zodiac sign?**
+Use the table above. Aries is The Emperor, Taurus The Hierophant, Gemini The Lovers, Cancer The Chariot, Leo Strength, Virgo The Hermit, Libra Justice, Scorpio Death, Sagittarius Temperance, Capricorn The Devil, Aquarius The Star and Pisces The Moon.
+
+**Why are Strength and Justice numbered differently in some decks?**
+The Golden Dawn swapped them so that Strength (Leo) and Justice (Libra) follow the zodiac order. The Rider-Waite-Smith deck uses Strength as VIII and Justice as XI; the older Marseille tradition does the reverse.
+
+**Are these correspondences the only system?**
+No. The Golden Dawn system is the most common in English-language tarot, but other traditions use different pairings.
+
+## Draw your card
+
+[Draw a free card from the AstrologyBird Oracle](https://www.astrologybird.com/oracle) and see which sign, planet or soul point comes to you today.
+
+Source: https://www.astrologybird.com/blog/oracle-cards-vs-tarot
+
+# Oracle Cards vs Tarot Cards: The Difference, and How to Do a Daily One-Card Reading
+
+**Tarot is a fixed system of 78 cards: 22 Major Arcana and 56 Minor Arcana in four suits, with a shared structure across almost every deck. Oracle cards have no fixed structure: each deck has its own number of cards, themes and meanings, chosen by its creator.** Tarot is great for detailed, layered readings; oracle cards are often more direct and easier to start with. Both are tools for reflection, not for fixed predictions.
+
+## Oracle vs tarot at a glance
+
+| | Tarot | Oracle cards |
+|---|---|---|
+| Number of cards | 78 (22 Major + 56 Minor Arcana) | Any; often 30 to 60 |
+| Structure | Fixed suits, numbers and court cards | Set by the deck's creator |
+| Meanings | Shared tradition across decks | Unique to each deck, usually in a guidebook |
+| Learning curve | Steeper; rewards study | Gentle; often readable straight away |
+| Best for | Detailed situations, timelines, nuance | Daily guidance, themes, inner reflection |
+| Reversed cards | Common | Depends on the deck |
+
+## Is an oracle deck "less serious" than tarot?
+
+No. Tarot's strength is its shared language: a reader anywhere can read any tarot deck. An oracle deck's strength is focus: it can go deep into one theme, such as astrology, the moon or shadow work. Many readers use both, for example a tarot spread with one oracle card on top as the overall message.
+
+## Where the AstrologyBird Oracle fits
+
+The AstrologyBird Oracle is a hybrid. It is an oracle deck of 26 cards, but each card is rooted in astrology and tarot:
+
+- **12 sign cards**, each paired with its Major Arcana card (Aries with The Emperor, Pisces with The Moon, and so on)
+- **10 planet cards**, from the Sun to Pluto, each with its Major Arcana card
+- **4 soul point cards:** Chiron, Black Moon Lilith, the North Node and the South Node
+
+Every card has five layers: a short **essence**, a **message**, a **soul layer**, a **shadow** and the **Black Light**: the gift hidden inside the shadow. When a card comes to you reversed, you read its shadow and Black Light first. See [the full tarot–zodiac table](https://www.astrologybird.com/blog/major-arcana-zodiac-correspondences).
+
+## How to do a daily one-card reading (5 minutes)
+
+1. **Settle.** Take three slow breaths. Put your phone on silent unless you are drawing online.
+2. **Ask an open question.** Not "Will he call?" but "What do I need to know today?" or "Where can I put my energy today?"
+3. **Shuffle and draw one card.** Online, simply click; with a physical deck, shuffle until it feels done and take the top card.
+4. **Look before you read.** Notice the image, the colours and your first feeling. Your first association counts.
+5. **Read the meaning.** Read the essence and message. If the card came reversed, start with the shadow and the Black Light.
+6. **Write one line.** Use the card's reflection question as a journal prompt. One honest sentence is enough.
+7. **Return in the evening.** Where did the card show up in your day?
+
+## Three simple spreads to try next
+
+- **Light & Black Light (2 cards):** 1. your light, what wants to shine; 2. your black light, what wants to be seen.
+- **Body, Mind, Soul (3 cards):** one card for each layer of you.
+- **Soul Path (3 cards):** where you come from, where you stand, where your soul is going.
+
+## Tips for better readings
+
+- **Ask the same open question every morning** for a week; patterns appear quickly.
+- **Do not redraw** because you dislike a card. The uncomfortable cards usually carry the most useful message.
+- **Keep a card journal.** Note the date, the card and one sentence. After a month you will see which energies keep returning.
+- **Combine with your chart.** A card that matches your Sun, Moon or rising sign often speaks especially strongly.
+
+## Frequently asked questions
+
+**Can beginners use tarot, or should they start with oracle cards?**
+Anyone can start with either. Oracle cards are often easier on day one; tarot rewards a bit more study.
+
+**Do I need to be psychic to read cards?**
+No. Card reading is a reflection practice. The card gives you an image and a question; your own honesty does the rest.
+
+**Is drawing cards online as valid as a physical deck?**
+Many readers find it is. What matters is your focus and your question, not the paper.
+
+## Draw your card of the day
+
+[Draw a free card from the AstrologyBird Oracle](https://www.astrologybird.com/oracle). No account needed.
+
+Source: https://www.astrologybird.com/blog/shadow-work-astrology-chiron-lilith
+
+# Shadow Work with Astrology: Chiron, Black Moon Lilith and Your Black Light
+
+**Shadow work is the practice of getting to know the parts of yourself you have hidden, rejected or never learned to see. In astrology, the clearest pointers to your shadow are Chiron (where you carry an old wound and can become a healer), Black Moon Lilith (the wild, exiled part of you that refused to be tamed), Pluto (where you meet power and transformation), and the challenging aspects in your chart.** The aim is not to get rid of the shadow, but to find the gift inside it. At AstrologyBird we call that gift your *Black Light*.
+
+## What is shadow work?
+
+The term "shadow" comes from the psychologist Carl Jung, who used it for the parts of the personality the conscious self does not identify with. These can be "negative" traits like envy or anger, but also gifts we were taught to hide: ambition, sensuality, sensitivity or power.
+
+Shadow work means noticing these parts with curiosity instead of shame. Astrology can help because it gives you concrete places to look.
+
+## Where your shadow shows up in your chart
+
+| Chart factor | Shadow theme | Possible gift |
+|---|---|---|
+| Chiron | The wound that keeps aching | Compassion; the ability to heal others |
+| Black Moon Lilith | What was exiled or shamed | Raw authenticity and freedom |
+| Pluto | Control, fear of loss, power | Deep transformation and resilience |
+| Saturn | Fear, harsh self-judgement | Mastery and real authority |
+| 12th house | What is hidden or unconscious | Spiritual depth and intuition |
+| Squares and oppositions | Recurring inner conflict | Strength built through friction |
+
+## Chiron: the wounded healer
+
+Chiron is a small body orbiting between Saturn and Uranus, discovered in 1977. It takes about 50 years to circle the Sun. In mythology Chiron was a centaur and a great healer who could not heal his own wound.
+
+In your chart, **Chiron's sign and house show where you were hurt in a way that does not simply "go away"**, and where, through living with that wound, you develop wisdom you can offer others.
+
+- **Chiron in the 1st house or in Aries:** a wound around the right to exist and take up space.
+- **Chiron in the 2nd house or in Taurus:** a wound around self-worth and security.
+- **Chiron in the 7th house or in Libra:** a wound around relationships and being chosen.
+- **Chiron in the 10th house or in Capricorn:** a wound around achievement and being recognised.
+
+Around age 50 most people have their **Chiron return**, when Chiron comes back to its birth position. It often brings old pain back to the surface, this time with the maturity to heal it.
+
+**Journal prompt:** *Where do I most easily help others with something I still struggle with myself?*
+
+## Black Moon Lilith: the part of you that was exiled
+
+Black Moon Lilith is not a planet. In most charts it is the **lunar apogee**: the point where the Moon is farthest from Earth in its orbit. It takes about nine years to move through all twelve signs.
+
+Lilith is named after the figure from Jewish folklore who refused to be subordinate and was cast out. In your chart, **Lilith shows where you have felt "too much", where you were shamed for your instincts, and where you hold a raw, untamed power.**
+
+- **Lilith in Leo:** shame around wanting to be seen; a fierce, creative presence.
+- **Lilith in Scorpio:** taboos around sexuality, anger or depth; unshakeable inner power.
+- **Lilith in Virgo:** perfectionism as a cage; a body wisdom that knows what is right for you.
+- **Lilith in the 10th house:** a complicated relationship with authority; the courage to lead your own way.
+
+**Journal prompt:** *What part of me did I learn to hide to be loved, and what would happen if I let it come home?*
+
+## The Black Light: the gift inside the shadow
+
+At AstrologyBird, every oracle card has a **shadow** and a **Black Light**. Ordinary light shows what is on the surface. Black light (ultraviolet light) reveals what is hidden: invisible ink, patterns you could not see before. In the same way, your Black Light is what becomes visible when you look at your shadow honestly.
+
+A few examples from the AstrologyBird Oracle:
+
+- **Aries:** behind the anger lives a fierce love for what is true.
+- **Chiron:** where you were hurt, you learned to heal.
+- **Black Moon Lilith:** the part of you that was exiled is coming home.
+
+## A simple astrological shadow-work practice
+
+1. **Find your Chiron and Lilith** by sign and house in your birth chart.
+2. **Write down what each placement describes,** without judging it.
+3. **Ask: when did I first feel this?** Often the theme goes back to childhood.
+4. **Look for the gift.** Ask what this wound or wildness has taught you that others do not know.
+5. **Draw a card** with the *Light & Black Light* spread: one card for what wants to shine, one for what wants to be seen.
+6. **Be gentle.** Shadow work can bring up strong emotions. If you are carrying trauma, combine it with support from a therapist or experienced practitioner.
+
+## Frequently asked questions
+
+**Is Black Moon Lilith a planet?**
+No. It is a calculated point, usually the lunar apogee. Some charts show a "true" (osculating) and a "mean" Lilith; the mean version is the most commonly used.
+
+**Is Chiron negative in a chart?**
+No. Chiron shows a sensitive area, but also your capacity for compassion and healing.
+
+**Can astrology replace therapy for shadow work?**
+No. Astrology is a reflection tool. For trauma or mental health concerns, please work with a qualified professional.
+
+## Explore your shadow and light
+
+Draw the *Light & Black Light* spread in [the AstrologyBird Oracle](https://www.astrologybird.com/oracle), or read about [your North and South Node](https://www.astrologybird.com/blog/north-node-south-node-soul-path), the soul points that show where you come from and where you are going.
+
+Source: https://www.astrologybird.com/blog/north-node-south-node-soul-path
+
+# North Node and South Node: Your Soul Path in Astrology
+
+**The North Node and South Node (the Lunar Nodes) are two opposite points in your birth chart where the Moon's orbit crosses the Sun's apparent path. In astrology the South Node describes what you already master and fall back on, sometimes interpreted as past-life gifts, while the North Node describes the unfamiliar qualities your soul is growing toward in this life.** They always sit exactly opposite each other, so they are read as one axis: from comfort to growth.
+
+## What are the Lunar Nodes, astronomically?
+
+The Moon's orbit is tilted about 5° compared to the Sun's path (the ecliptic). The two crossing points are the Nodes. Eclipses happen when a New or Full Moon falls near them, which is why the Nodes have long been linked to fate and turning points.
+
+The Nodes move **backwards** through the zodiac and take about **18.6 years** to complete a full cycle, spending roughly 18 months in each sign pair.
+
+## North Node vs South Node
+
+| | South Node | North Node |
+|---|---|---|
+| Represents | What you already know | What you are learning |
+| Feels like | Comfortable, automatic, familiar | Unfamiliar, exciting, a little scary |
+| Gift | Natural talent and experience | Growth, fulfilment, meaning |
+| Trap | Staying stuck in the familiar | Trying to skip the South Node's wisdom |
+| In the AstrologyBird Oracle | "What you already master is a gift, not a home." | "Your soul's path leads through what is still unfamiliar." |
+
+The goal is not to abandon the South Node. You bring its gifts *with* you on the way to the North Node.
+
+## The six nodal axes
+
+Because the Nodes are always opposite, there are six sign axes, and each one can run in two directions. Here the first sign is the North Node.
+
+- **North Node in Aries / South Node in Libra:** from pleasing others to trusting your own will.
+- **North Node in Libra / South Node in Aries:** from going it alone to true partnership.
+- **North Node in Taurus / South Node in Scorpio:** from crisis and intensity to calm, simple stability.
+- **North Node in Scorpio / South Node in Taurus:** from holding on to comfort to embracing deep change.
+- **North Node in Gemini / South Node in Sagittarius:** from preaching big truths to curious listening.
+- **North Node in Sagittarius / South Node in Gemini:** from gathering facts to finding meaning and faith.
+- **North Node in Cancer / South Node in Capricorn:** from achievement and control to feeling and belonging.
+- **North Node in Capricorn / South Node in Cancer:** from emotional safety to taking public responsibility.
+- **North Node in Leo / South Node in Aquarius:** from blending into the group to shining as yourself.
+- **North Node in Aquarius / South Node in Leo:** from personal spotlight to serving the collective.
+- **North Node in Virgo / South Node in Pisces:** from dreaming and escaping to grounded, practical service.
+- **North Node in Pisces / South Node in Virgo:** from control and analysis to trust and surrender.
+
+The **houses** show where in life this journey plays out. A North Node in the 10th house points the growth toward career and public life; in the 4th, toward home, family and inner foundations.
+
+## Your nodal return
+
+Roughly every 18 to 19 years the Nodes return to their position in your birth chart: around ages **18–19, 37, 56 and 74**. These years often bring choices that realign you with your path, such as leaving home, changing career or redefining what really matters.
+
+## How to work with your Nodes
+
+1. **Find your nodal axis** by sign and house.
+2. **Write down your South Node skills.** What do you do easily, perhaps too easily?
+3. **Write down one small North Node step** you can take this week.
+4. **Notice resistance.** Feeling awkward is often a sign you are on the right track.
+5. **Draw the Soul Path spread** in the AstrologyBird Oracle: where you come from, where you stand, where your soul is going.
+
+## Frequently asked questions
+
+**Is the North Node my life purpose?**
+It is often called that. More precisely, it describes the direction of growth that brings a sense of fulfilment, rather than one specific job or goal.
+
+**Are the Nodes about past lives?**
+Some astrologers read the South Node as past-life experience. You do not need to believe in reincarnation to use it: it also describes the patterns you learned early in this life.
+
+**What is the difference between the true node and the mean node?**
+The mean node is an averaged position; the true node includes the Moon's small wobbles. They are usually within about 1.5° of each other.
+
+## Continue your soul journey
+
+Read about [Chiron, Lilith and shadow work](https://www.astrologybird.com/blog/shadow-work-astrology-chiron-lilith), or [draw the Soul Path spread](https://www.astrologybird.com/oracle) in the AstrologyBird Oracle.
+
+Source: https://www.astrologybird.com/blog/ai-astrology-birth-chart-reading
+
+# AI Astrology: Can AI Really Read Your Birth Chart?
+
+**AI can give a detailed, personal interpretation of your birth chart, but a language model should not calculate the chart itself. Planet positions, house cusps and aspects must come from an astronomical calculation (an ephemeris, such as the Swiss Ephemeris); the AI then interprets those exact positions in plain language.** When a chatbot "guesses" your rising sign from your birth date, mistakes are common. A trustworthy AI astrology tool separates the two steps: precise calculation first, interpretation second.
+
+## How AI astrology works
+
+A good AI astrology reading has two layers:
+
+| Step | Who does it | Why |
+|---|---|---|
+| 1. Calculate the chart | An astronomical engine (ephemeris) | Exact degrees for every planet, house and aspect; needs date, time and place of birth with the correct historical time zone |
+| 2. Interpret the chart | An AI language model | Combines hundreds of placements into a coherent, personal story and answers follow-up questions |
+
+The calculation is maths. The interpretation is language. Each tool should do what it is good at.
+
+## What AI does well
+
+- **Synthesis.** A birth chart has dozens of factors. AI is good at weaving them into one readable story instead of a list of separate placements.
+- **Personal questions.** You can ask, "What does my Venus in Scorpio mean for how I handle conflict?" and get an answer about *your* chart.
+- **Learning.** AI can explain terms, compare two placements, or rephrase a meaning until it clicks.
+- **Availability.** A reading at 2 a.m., in your own words, at your own pace.
+
+## Where AI falls short
+
+- **Calculation errors** if it works from memory instead of real ephemeris data, especially for the rising sign, the Moon and the houses.
+- **Generic answers** if it only knows your Sun sign.
+- **Overconfidence.** An AI can sound certain about things astrology itself cannot promise, such as exact events.
+- **No lived presence.** A human astrologer reads your tone, your story and your silences. For big life questions, a human reader still adds something AI cannot.
+
+## How to tell if an AI astrology reading is trustworthy
+
+Ask these five questions:
+
+1. **Did it ask for your birth time and place**, not just your date?
+2. **Does it show the actual positions** (for example "Moon 14° Cancer, 4th house") you can check?
+3. **Does it say which house system it uses?**
+4. **Does it describe tendencies and potential** instead of predicting fixed events?
+5. **Is it clear about what happens to your data?**
+
+## How AstrologyBird uses AI
+
+AstrologyBird is a hub for self-knowledge that combines astrology, an oracle deck and AI:
+
+- **Calculation stays astronomical.** Your birth chart, synastry and composite charts are calculated from ephemeris data. The AI only interprets the positions that were actually calculated.
+- **The oracle has a fixed foundation.** Every card in the 26-card AstrologyBird Oracle has a written meaning, soul layer, shadow and Black Light. AI can help you relate a card to your question, but the card's meaning does not change.
+- **Humans stay involved.** Our *Night Flight* readings, free on YouTube, are made by people. And in The 11pm Club you talk with other night owls, not with an AI.
+- **You can use it as a guest.** Drawing a card does not require an account.
+
+## Frequently asked questions
+
+**Is AI astrology accurate?**
+It is as accurate as the chart it interprets. With a correctly calculated chart, AI interpretations can be detailed and meaningful; without one, they can be wrong from the start.
+
+**Can ChatGPT or Claude calculate my birth chart?**
+A chatbot on its own should not be trusted to calculate exact positions. Use a proper chart calculator first, then ask an AI to interpret the result.
+
+**Will AI replace astrologers?**
+Unlikely. AI makes astrology more accessible and helps with learning and reflection. Human astrologers bring experience, intuition and presence that many people still want for important questions.
+
+## Try it
+
+Start with [how to read your birth chart](https://www.astrologybird.com/blog/how-to-read-your-birth-chart), or [draw a free card from the AstrologyBird Oracle](https://www.astrologybird.com/oracle).

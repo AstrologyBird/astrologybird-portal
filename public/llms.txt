@@ -1,0 +1,71 @@
+# AstrologyBird
+
+> AstrologyBird is an astrology site for the questions people ask at 11pm: who you are when nobody is watching, why one person still gets under your skin, what to do with the part of yourself you would rather not look at. It offers a free birth chart, a free relationship chart (synastry and composite) for you and someone else, a free 26-card astrology oracle, an AI astrologer called Ask the Bird, and The 11pm Club, a members' chat for astrology lovers.
+
+Key facts:
+- Birth charts and relationship charts are free, with or without an account. Charts are calculated with the Swiss Ephemeris (Placidus houses by default, Whole Sign as an option). Without an exact birth time, the rising sign and houses are left out.
+- The relationship chart shows synastry (two charts overlaid, with aspects between them) and a composite chart (midpoints of both charts) for any two people.
+- The AstrologyBird Oracle has 26 cards: 12 zodiac signs and 10 planets, each paired with a Major Arcana tarot card, plus 4 soul points: Chiron, Black Moon Lilith, the North Node and the South Node. Every card has a message, a soul layer, a shadow side and a "Black Light": the gift hidden inside the shadow.
+- Ask the Bird is an AI that reads your calculated chart. The AI interprets; it does not calculate. Free accounts get 3 questions a month.
+- The 11pm Club is a live chat with other people (not an AI). The first 10 minutes are free once with a free account; membership is EUR 9.99 a month or EUR 89 a year, and includes unlimited questions to the Bird and a weekly recap e-mail.
+- Accounts use a sign-in link by e-mail, no password. Birth data is stored privately in the EU.
+- Astrology and card readings are for reflection, not fixed predictions, and are not medical, legal, financial or psychological advice.
+- English at astrologybird.com; Dutch versions of the chart tools at https://app.astrologybird.com/nl.
+
+## Start here
+
+- [Free birth chart](https://app.astrologybird.com/): planets, houses, aspects and your Sun, Moon and rising sign
+- [You + them: free relationship chart](https://app.astrologybird.com/relationship): synastry and composite chart for you and someone else
+- [Pull a card](https://www.astrologybird.com/oracle): draw a free oracle card or a spread
+- [Oracle card meanings](https://app.astrologybird.com/cards): all 26 cards, each with its own page
+- [The 11pm Club](https://www.astrologybird.com/#club): the members' chat for astrology lovers
+- [About](https://www.astrologybird.com/about)
+- [Blog](https://www.astrologybird.com/blog): guides to astrology and the oracle
+
+## Guides
+
+- [How to Read Your Birth Chart: A Beginner's Guide](https://www.astrologybird.com/blog/how-to-read-your-birth-chart): Your birth chart is a map of the sky at the moment you were born. Here is how to read it in five steps, without needing to be an astrologer.
+- [Sun, Moon and Rising Sign: What Your Big Three Mean](https://www.astrologybird.com/blog/sun-moon-rising-sign-big-three): Your Sun is who you are becoming, your Moon is what you need, and your rising sign is how you meet the world. Here is how the Big Three work together.
+- [Synastry vs Composite Chart: How Relationship Astrology Works](https://www.astrologybird.com/blog/synastry-vs-composite-chart): Synastry shows how two people affect each other. A composite chart shows what the relationship itself is. Here is when to use which.
+- [Tarot and Astrology: Which Major Arcana Card Belongs to Your Zodiac Sign?](https://www.astrologybird.com/blog/major-arcana-zodiac-correspondences): Every Major Arcana card is linked to a zodiac sign, a planet or an element. Here is the full table, and what your sign's card says about you.
+- [Oracle Cards vs Tarot Cards: The Difference, and How to Do a Daily One-Card Reading](https://www.astrologybird.com/blog/oracle-cards-vs-tarot): Tarot has a fixed structure of 78 cards; oracle decks are free in form. Here is what that means in practice, plus a five-minute daily card ritual.
+- [Shadow Work with Astrology: Chiron, Black Moon Lilith and Your Black Light](https://www.astrologybird.com/blog/shadow-work-astrology-chiron-lilith): Your chart doesn't only show your light. Chiron, Lilith and your hard aspects show where your shadow lives, and where its hidden gift is waiting.
+- [North Node and South Node: Your Soul Path in Astrology](https://www.astrologybird.com/blog/north-node-south-node-soul-path): The South Node is what you already master. The North Node is where your soul is growing. Here is how to read the Lunar Nodes in your chart.
+- [AI Astrology: Can AI Really Read Your Birth Chart?](https://www.astrologybird.com/blog/ai-astrology-birth-chart-reading): AI can write a rich, personal reading, but only if the chart underneath is calculated correctly. Here is what to look for in an AI astrology tool.
+
+## Oracle cards
+
+- [Aries: The First Spark](https://app.astrologybird.com/cards/aries): The moment life says: now. Tarot: The Emperor.
+- [Taurus: The Rooted Garden](https://app.astrologybird.com/cards/taurus): What grows slowly, grows deep. Tarot: The Hierophant.
+- [Gemini: The Two Voices](https://app.astrologybird.com/cards/gemini): Two truths can live in one heart. Tarot: The Lovers.
+- [Cancer: The Moving Shell](https://app.astrologybird.com/cards/cancer): You carry your home within you. Tarot: The Chariot.
+- [Leo: The Gentle Lion](https://app.astrologybird.com/cards/leo): Real strength is a soft heart that stays open. Tarot: Strength.
+- [Virgo: The Lantern Keeper](https://app.astrologybird.com/cards/virgo): In the quiet, the small light becomes enough. Tarot: The Hermit.
+- [Libra: The Golden Scale](https://app.astrologybird.com/cards/libra): Balance is not stillness but honest movement between two sides. Tarot: Justice.
+- [Scorpio: The Phoenix Gate](https://app.astrologybird.com/cards/scorpio): Something ends so that you can truly begin. Tarot: Death.
+- [Sagittarius: The Arrow of Meaning](https://app.astrologybird.com/cards/sagittarius): Aim high, and blend fire with water on the way. Tarot: Temperance.
+- [Capricorn: The Mountain Chain](https://app.astrologybird.com/cards/capricorn): The chains you see can also be taken off. Tarot: The Devil.
+- [Aquarius: The Water Bearer of Stars](https://app.astrologybird.com/cards/aquarius): After the storm, the sky clears and you remember who you are. Tarot: The Star.
+- [Pisces: The Dreaming Sea](https://app.astrologybird.com/cards/pisces): Not everything that is real can be seen. Tarot: The Moon.
+- [Uranus: The Leap into Open Sky](https://app.astrologybird.com/cards/uranus): Jump, and the wings will come. Tarot: The Fool.
+- [Mercury: The Messenger's Word](https://app.astrologybird.com/cards/mercury): What you name, you begin to create. Tarot: The Magician.
+- [Moon: The Silver Veil](https://app.astrologybird.com/cards/moon): The answer is already inside you, behind the veil. Tarot: The High Priestess.
+- [Venus: The Blooming Heart](https://app.astrologybird.com/cards/venus): You are allowed to receive. Tarot: The Empress.
+- [Sun: The Golden Dawn](https://app.astrologybird.com/cards/sun): Your light was never gone, only behind a cloud. Tarot: The Sun.
+- [Mars: The Lightning Tower](https://app.astrologybird.com/cards/mars): What was built on illusion is allowed to fall. Tarot: The Tower.
+- [Jupiter: The Turning Wheel](https://app.astrologybird.com/cards/jupiter): The wheel turns, and this time it turns toward you. Tarot: Wheel of Fortune.
+- [Saturn: The Completed Circle](https://app.astrologybird.com/cards/saturn): Your lesson is learned; the circle is closed. Tarot: The World.
+- [Neptune: The Suspended Dreamer](https://app.astrologybird.com/cards/neptune): Upside down, the world shows its other face. Tarot: The Hanged Man.
+- [Pluto: The Call from Below](https://app.astrologybird.com/cards/pluto): Something in you is called to rise. Tarot: Judgement.
+- [Chiron: The Wounded Healer](https://app.astrologybird.com/cards/chiron): Where you were hurt, you learned to heal.
+- [Black Moon Lilith: The Untamed Dark](https://app.astrologybird.com/cards/lilith): The part of you that was exiled is coming home.
+- [North Node: The Soul's Compass](https://app.astrologybird.com/cards/north-node): Your soul's path leads through what is still unfamiliar.
+- [South Node: The Ancestral Gift](https://app.astrologybird.com/cards/south-node): What you already master is a gift, not a home.
+
+## Video
+
+- [AstrologyBird on YouTube](https://www.youtube.com/channel/UCJf69RULXqKPlEy5c_3P-lg): free Night Flight readings
+
+## Optional
+
+- [Full text](https://app.astrologybird.com/llms-full.txt): this summary, the FAQ, all 26 card meanings and all guides in one file

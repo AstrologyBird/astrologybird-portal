@@ -1,0 +1,376 @@
+{
+ "aries": {
+  "tarot": {
+   "roman": "IV",
+   "en": "The Emperor",
+   "nl": "De Keizer"
+  },
+  "element": "fire",
+  "modality": "cardinal",
+  "ruler": "mars",
+  "dates": "21-03 / 19-04",
+  "soul": {
+   "en": "Your soul came to learn that it may exist on its own, with its own will. Each brave beginning is a way of saying yes to being born.",
+   "nl": "Je ziel kwam leren dat zij mag bestaan als zichzelf, met een eigen wil. Elk moedig begin is een manier om ja te zeggen tegen geboren worden."
+  }
+ },
+ "taurus": {
+  "tarot": {
+   "roman": "V",
+   "en": "The Hierophant",
+   "nl": "De Hogepriester"
+  },
+  "element": "earth",
+  "modality": "fixed",
+  "ruler": "venus",
+  "dates": "20-04 / 20-05",
+  "soul": {
+   "en": "Your soul is learning that the earth is holy and that your body is a temple, not an obstacle. Wisdom is passed on through ritual and what you do every day.",
+   "nl": "Je ziel leert dat de aarde heilig is en dat je lichaam een tempel is, geen obstakel. Wijsheid wordt doorgegeven via ritueel en via wat je elke dag doet."
+  }
+ },
+ "gemini": {
+  "tarot": {
+   "roman": "VI",
+   "en": "The Lovers",
+   "nl": "De Geliefden"
+  },
+  "element": "air",
+  "modality": "mutable",
+  "ruler": "mercury",
+  "dates": "21-05 / 20-06",
+  "soul": {
+   "en": "Your soul is learning to unite its opposites: head and heart, light and dark, the self and the other. True choice is born when both sides are heard.",
+   "nl": "Je ziel leert haar tegenpolen te verenigen: hoofd en hart, licht en donker, jezelf en de ander. Een echte keuze ontstaat als beide kanten gehoord zijn."
+  }
+ },
+ "cancer": {
+  "tarot": {
+   "roman": "VII",
+   "en": "The Chariot",
+   "nl": "De Zegewagen"
+  },
+  "element": "water",
+  "modality": "cardinal",
+  "ruler": "moon",
+  "dates": "21-06 / 22-07",
+  "soul": {
+   "en": "Your soul is learning that true safety is not a place but a bond with yourself. From that bond you can travel anywhere and still belong.",
+   "nl": "Je ziel leert dat echte veiligheid geen plek is maar een band met jezelf. Vanuit die band kun je overal heen reizen en toch ergens bij horen."
+  }
+ },
+ "leo": {
+  "tarot": {
+   "roman": "VIII",
+   "en": "Strength",
+   "nl": "Kracht"
+  },
+  "element": "fire",
+  "modality": "fixed",
+  "ruler": "sun",
+  "dates": "23-07 / 22-08",
+  "soul": {
+   "en": "Your soul is learning that it is allowed to shine simply because it exists. The heart is the throne; when it leads, pride turns into generosity.",
+   "nl": "Je ziel leert dat ze mag stralen, gewoon omdat ze bestaat. Het hart is de troon; als het hart leidt, wordt trots vrijgevigheid."
+  }
+ },
+ "virgo": {
+  "tarot": {
+   "roman": "IX",
+   "en": "The Hermit",
+   "nl": "De Kluizenaar"
+  },
+  "element": "earth",
+  "modality": "mutable",
+  "ruler": "mercury",
+  "dates": "23-08 / 22-09",
+  "soul": {
+   "en": "Your soul is learning that devotion to small things is a spiritual path. By serving and healing, you find the sacred inside the ordinary.",
+   "nl": "Je ziel leert dat toewijding aan kleine dingen een spiritueel pad is. Door te dienen en te helen vind je het heilige in het gewone."
+  }
+ },
+ "libra": {
+  "tarot": {
+   "roman": "XI",
+   "en": "Justice",
+   "nl": "Gerechtigheid"
+  },
+  "element": "air",
+  "modality": "cardinal",
+  "ruler": "venus",
+  "dates": "23-09 / 22-10",
+  "soul": {
+   "en": "Your soul is learning that harmony is born from truth, not from avoiding conflict. Every relationship is a mirror in which you get to know yourself.",
+   "nl": "Je ziel leert dat harmonie ontstaat uit waarheid, niet uit het vermijden van conflict. Elke relatie is een spiegel waarin je jezelf leert kennen."
+  }
+ },
+ "scorpio": {
+  "tarot": {
+   "roman": "XIII",
+   "en": "Death",
+   "nl": "De Dood"
+  },
+  "element": "water",
+  "modality": "fixed",
+  "ruler": "pluto",
+  "dates": "23-10 / 21-11",
+  "soul": {
+   "en": "Your soul is learning that it cannot be destroyed. Every death in life is a shedding of skin, and every depth you dare to enter returns as power.",
+   "nl": "Je ziel leert dat zij niet vernietigd kan worden. Elke dood in het leven is een vervelling, en elke diepte die je durft te betreden komt terug als kracht."
+  }
+ },
+ "sagittarius": {
+  "tarot": {
+   "roman": "XIV",
+   "en": "Temperance",
+   "nl": "Matigheid"
+  },
+  "element": "fire",
+  "modality": "mutable",
+  "ruler": "jupiter",
+  "dates": "22-11 / 21-12",
+  "soul": {
+   "en": "Your soul is learning that wisdom comes from experience, not from theory. By uniting opposites in yourself, you become the alchemist of your own life.",
+   "nl": "Je ziel leert dat wijsheid voortkomt uit ervaring, niet uit theorie. Door tegenpolen in jezelf te verenigen, word je de alchemist van je eigen leven."
+  }
+ },
+ "capricorn": {
+  "tarot": {
+   "roman": "XV",
+   "en": "The Devil",
+   "nl": "De Duivel"
+  },
+  "element": "earth",
+  "modality": "cardinal",
+  "ruler": "saturn",
+  "dates": "22-12 / 19-01",
+  "soul": {
+   "en": "Your soul is learning to master matter without being owned by it. True authority grows when you take responsibility for your own shadow.",
+   "nl": "Je ziel leert de materie te beheersen zonder erdoor bezeten te worden. Echte autoriteit groeit als je verantwoordelijkheid neemt voor je eigen schaduw."
+  }
+ },
+ "aquarius": {
+  "tarot": {
+   "roman": "XVII",
+   "en": "The Star",
+   "nl": "De Ster"
+  },
+  "element": "air",
+  "modality": "fixed",
+  "ruler": "uranus",
+  "dates": "20-01 / 18-02",
+  "soul": {
+   "en": "Your soul is learning that it is a unique star in a larger constellation. Being fully yourself is your contribution to the whole.",
+   "nl": "Je ziel leert dat zij een unieke ster is in een groter sterrenbeeld. Volledig jezelf zijn is jouw bijdrage aan het geheel."
+  }
+ },
+ "pisces": {
+  "tarot": {
+   "roman": "XVIII",
+   "en": "The Moon",
+   "nl": "De Maan"
+  },
+  "element": "water",
+  "modality": "mutable",
+  "ruler": "neptune",
+  "dates": "19-02 / 20-03",
+  "soul": {
+   "en": "Your soul remembers that it is part of the ocean. Your sensitivity is a bridge between the visible and the invisible world.",
+   "nl": "Je ziel herinnert zich dat zij deel is van de oceaan. Je gevoeligheid is een brug tussen de zichtbare en de onzichtbare wereld."
+  }
+ },
+ "uranus": {
+  "tarot": {
+   "roman": "0",
+   "en": "The Fool",
+   "nl": "De Dwaas"
+  },
+  "element": "air",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul is the eternal beginner who trusts that the universe will catch it. Each leap of faith reminds you that you are freer than you think.",
+   "nl": "Je ziel is de eeuwige beginner die vertrouwt dat het universum haar opvangt. Elke sprong in vertrouwen herinnert je eraan dat je vrijer bent dan je denkt."
+  }
+ },
+ "mercury": {
+  "tarot": {
+   "roman": "I",
+   "en": "The Magician",
+   "nl": "De Magiër"
+  },
+  "element": "air",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul is a messenger between heaven and earth. You came to translate what you receive into words, images and actions others can understand.",
+   "nl": "Je ziel is een boodschapper tussen hemel en aarde. Je kwam om wat je ontvangt te vertalen in woorden, beelden en daden die anderen kunnen begrijpen."
+  }
+ },
+ "moon": {
+  "tarot": {
+   "roman": "II",
+   "en": "The High Priestess",
+   "nl": "De Hogepriesteres"
+  },
+  "element": "water",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul keeps a temple of inner wisdom that does not need proof. Like the Moon, you are allowed to wax and wane and still be whole.",
+   "nl": "Je ziel bewaart een tempel van innerlijke wijsheid die geen bewijs nodig heeft. Net als de Maan mag je wassen en afnemen en toch heel zijn."
+  }
+ },
+ "venus": {
+  "tarot": {
+   "roman": "III",
+   "en": "The Empress",
+   "nl": "De Keizerin"
+  },
+  "element": "earth",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul is learning that love is your nature, not something you have to earn. Through beauty and connection, you remember the sacred feminine in all of life.",
+   "nl": "Je ziel leert dat liefde je aard is, niet iets wat je moet verdienen. Via schoonheid en verbinding herinner je je het heilig vrouwelijke in al het leven."
+  }
+ },
+ "sun": {
+  "tarot": {
+   "roman": "XIX",
+   "en": "The Sun",
+   "nl": "De Zon"
+  },
+  "element": "fire",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul is a spark of the great light. Your purpose is not to become someone else, but to radiate more fully who you already are.",
+   "nl": "Je ziel is een vonk van het grote licht. Je doel is niet iemand anders worden, maar voller uitstralen wie je al bent."
+  }
+ },
+ "mars": {
+  "tarot": {
+   "roman": "XVI",
+   "en": "The Tower",
+   "nl": "De Toren"
+  },
+  "element": "fire",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul sometimes chooses a sudden awakening, because slow change was not enough. The ruin reveals the foundation that is truly yours.",
+   "nl": "Je ziel kiest soms voor een plots ontwaken, omdat langzame verandering niet genoeg was. De ruïne laat het fundament zien dat echt van jou is."
+  }
+ },
+ "jupiter": {
+  "tarot": {
+   "roman": "X",
+   "en": "Wheel of Fortune",
+   "nl": "Het Rad van Fortuin"
+  },
+  "element": "fire",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul is learning that it is part of a larger rhythm. When you flow with the cycles instead of against them, abundance finds you.",
+   "nl": "Je ziel leert dat zij deel is van een groter ritme. Als je meebeweegt met de cycli in plaats van ertegenin, vindt overvloed jou."
+  }
+ },
+ "saturn": {
+  "tarot": {
+   "roman": "XXI",
+   "en": "The World",
+   "nl": "De Wereld"
+  },
+  "element": "earth",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul is learning that time and limits are not punishments but the shape that makes mastery possible. What you have endured has made you whole.",
+   "nl": "Je ziel leert dat tijd en grenzen geen straf zijn maar de vorm die meesterschap mogelijk maakt. Wat je hebt doorstaan, heeft je heel gemaakt."
+  }
+ },
+ "neptune": {
+  "tarot": {
+   "roman": "XII",
+   "en": "The Hanged Man",
+   "nl": "De Gehangene"
+  },
+  "element": "water",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul is learning that surrender is not defeat but trust. In the stillness between doing, the deeper meaning reveals itself.",
+   "nl": "Je ziel leert dat overgave geen nederlaag is maar vertrouwen. In de stilte tussen het doen, toont de diepere betekenis zich."
+  }
+ },
+ "pluto": {
+  "tarot": {
+   "roman": "XX",
+   "en": "Judgement",
+   "nl": "Het Oordeel"
+  },
+  "element": "fire",
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul has walked through the underworld and is ready to return with its power. Your calling is the gold you bring back from the depths.",
+   "nl": "Je ziel is door de onderwereld gegaan en is klaar om met haar kracht terug te keren. Je roeping is het goud dat je uit de diepte meeneemt."
+  }
+ },
+ "chiron": {
+  "tarot": null,
+  "element": null,
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul carries a wound that may never fully disappear, and it is also your deepest medicine. Your sensitivity there makes you a healer for others.",
+   "nl": "Je ziel draagt een wond die misschien nooit helemaal verdwijnt, en die is ook je diepste medicijn. Je gevoeligheid daar maakt je tot heler voor anderen."
+  }
+ },
+ "lilith": {
+  "tarot": null,
+  "element": null,
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul carries a sovereign, uncontrollable core that refuses to bow. Reclaiming it means no longer shrinking to be accepted.",
+   "nl": "Je ziel draagt een soevereine, onbeheersbare kern die weigert te buigen. Haar terugclaimen betekent: niet langer krimpen om geaccepteerd te worden."
+  }
+ },
+ "north-node": {
+  "tarot": null,
+  "element": null,
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul came here with an intention to develop something new in this life. Each step toward the unknown brings you closer to fulfilment.",
+   "nl": "Je ziel kwam hier met de intentie om in dit leven iets nieuws te ontwikkelen. Elke stap richting het onbekende brengt je dichter bij vervulling."
+  }
+ },
+ "south-node": {
+  "tarot": null,
+  "element": null,
+  "modality": null,
+  "ruler": null,
+  "dates": null,
+  "soul": {
+   "en": "Your soul brings ancient experience into this life. Its task is not to repeat it, but to offer that wisdom in the service of something new.",
+   "nl": "Je ziel brengt oude ervaring mee in dit leven. Haar taak is niet die te herhalen, maar die wijsheid in te zetten voor iets nieuws."
+  }
+ }
+}
