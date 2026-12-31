@@ -396,3 +396,39 @@ td.sym { font-family: var(--symbol); color: var(--gold); width: 28px; font-size:
 .club-rules-box { max-width: 620px; margin: 0 auto; font-size: 14px; color: var(--muted); }
 .club-rules-box summary { cursor: pointer; text-align: center; color: var(--gold); }
 .club-rules-box .club-rules { margin-top: 10px; }
+
+/* Readers: own profile, public profile, review */
+textarea { width: 100%; background: var(--night-deep); color: var(--ivory); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 16px/1.5 var(--sans); resize: vertical; }
+textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.reader-page { max-width: 760px; margin: 24px auto 0; display: grid; gap: 16px; }
+.reader-profile { display: grid; gap: 18px; }
+.reader-head { display: flex; gap: 20px; align-items: center; }
+.reader-photo { width: 120px; height: 120px; border-radius: 18px; object-fit: cover; border: 1px solid var(--line); flex: none; }
+.reader-photo-empty { display: grid; place-items: center; color: var(--gold); font-size: 34px; background: var(--night-deep); }
+.reader-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.reader-name { font-size: clamp(30px, 5vw, 44px); margin: 8px 0 6px; }
+.reader-tagline { margin: 0; text-align: left; }
+.reader-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; margin: 0; }
+.reader-facts dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--quiet); }
+.reader-facts dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.reader-bio { white-space: pre-wrap; margin: 0; line-height: 1.7; }
+.reader-book { display: grid; gap: 10px; justify-items: start; }
+.reader-book .hint { margin: 0; }
+.reader-small { text-align: center; max-width: 620px; margin: 0 auto 24px; }
+.reader-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 40px; }
+.reader-form { margin: 0; max-width: none; }
+.reader-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 16px; min-width: 0; }
+.reader-photo-row { display: flex; gap: 16px; align-items: center; }
+.reader-photo-row .reader-photo { width: 96px; height: 96px; }
+.reader-legend { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.reader-chips { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.reader-preview { position: sticky; top: 16px; }
+.review { max-width: 760px; margin: 0 auto 40px; display: grid; gap: 16px; }
+.review-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.review-done { max-width: 520px; margin: 14px auto 0; }
+.review-list ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+@media (max-width: 760px) {
+  .reader-edit { grid-template-columns: 1fr; }
+  .reader-preview { position: static; }
+  .reader-head { flex-direction: column; align-items: flex-start; }
+}

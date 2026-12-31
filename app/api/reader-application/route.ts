@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { supabaseAdmin } from '../../../lib/supabase/admin';
+import { CRAFTS, LANGUAGES, editUrl, freeSlug, hashToken, mailWelcome, newToken, sendMail } from '../../../lib/readers';
 
 // Founding reader application form on www.astrologybird.com/read-with-us.
 // Framer's own form endpoint let spam bots straight through, so the Framer page
@@ -11,21 +12,18 @@ import { supabaseAdmin } from '../../../lib/supabase/admin';
 //   4. passes Cloudflare Turnstile, when TURNSTILE_SECRET_KEY is set,
 //   5. looks like a real application (valid email, no links in the name, etc).
 // Rejected posts get a fake "ok" so bots don't learn what tripped them.
+// A real application creates a draft reader profile and e-mails the applicant a private
+// link to set it up (lib/readers.ts). AstrologyBird is only e-mailed once it is sent for review.
 
 export const dynamic = 'force-dynamic';
 
 const ALLOWED_ORIGINS = (process.env.FORM_ALLOWED_ORIGINS || 'https://www.astrologybird.com,https://astrologybird.com')
   .split(',').map((s) => s.trim()).filter(Boolean);
-const TO = (process.env.READER_APPLICATION_TO || 'info@astrologybird.com,daphnedatema@gmail.com')
-  .split(',').map((s) => s.trim()).filter(Boolean);
-const FROM = process.env.FORM_FROM || 'AstrologyBird <info@astrologybird.com>';
 const MIN_SECONDS = 8;
 const MAX_SECONDS = 6 * 60 * 60;
 // Spam services seen so far. Extra domains can be added in Vercel as BLOCKED_EMAIL_DOMAINS (comma separated).
 const BLOCKED_DOMAINS = ['thereisnomoat.fyi', ...(process.env.BLOCKED_EMAIL_DOMAINS || '').split(',')]
   .map((s) => s.trim().toLowerCase()).filter(Boolean);
-const CRAFTS = ['Astrology', 'Tarot', 'Oracle', 'Coaching', 'Shadow work', 'Other'];
-const LANGUAGES = ['EN', 'NL', 'ES', 'DE', 'FR', 'PT', 'Other'];
 
 function secret(): string | null {
   return process.env.FORM_SECRET || process.env.CRON_SECRET || process.env.SUPABASE_SECRET_KEY || null;
@@ -73,7 +71,6 @@ function tooMany(ip: string) {
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const list = (v: unknown, allowed: string[]) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && allowed.includes(x)) : []);
 const urlCount = (s: string) => (s.match(/https?:\/\/|www\./gi) ?? []).length;
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 function looksLikeUrl(s: string) {
   if (!s) return true;
@@ -149,38 +146,44 @@ export async function POST(req: Request) {
   if (spammy) return fake();
 
   const admin = supabaseAdmin();
-  if (admin) {
-    const { error } = await admin.from('reader_applications').insert({
-      name: a.name, email: a.email, website: a.website || null, instagram: a.social || null,
-      modalities: a.crafts, languages: a.languages,
-      about: (a.timezone ? `Time zone: ${a.timezone}\n\n` : '') + a.about,
-      sample_reading_url: a.sample || null, agreed_to_code: a.agreed,
-    });
-    if (error) console.error('reader_applications insert failed', error.message);
+  if (!admin) return json(req, { error: 'unavailable' }, 503);
+  const { data: app, error } = await admin.from('reader_applications').insert({
+    name: a.name, email: a.email, website: a.website || null, instagram: a.social || null,
+    modalities: a.crafts, languages: a.languages,
+    about: (a.timezone ? `Time zone: ${a.timezone}\n\n` : '') + a.about,
+    sample_reading_url: a.sample || null, agreed_to_code: a.agreed,
+  }).select('id').single();
+  if (error || !app) {
+    console.error('reader_applications insert failed', error?.message, 'origin', origin);
+    return json(req, { error: 'unavailable' }, 503);
   }
 
-  if (!process.env.RESEND_API_KEY) {
-    console.error('reader application received but RESEND_API_KEY is missing', a.email);
-    return admin ? json(req, { ok: true }) : json(req, { error: 'unavailable' }, 503);
+  // The reader can set up the profile straight away. Applying again with the same address
+  // reuses the profile and sends a fresh private link (the old one stops working).
+  const token = newToken();
+  const { data: known } = await admin.from('reader_private').select('reader_id').eq('email', a.email).maybeSingle();
+  if (known) {
+    await admin.from('reader_private').update({ edit_token_hash: hashToken(token), application_id: app.id }).eq('reader_id', known.reader_id);
+  } else {
+    const { data: reader, error: rErr } = await admin.from('readers').insert({
+      slug: await freeSlug(admin, a.name), display_name: a.name.slice(0, 60),
+      modalities: a.crafts, languages: a.languages.filter((l) => l !== 'Other'), timezone: a.timezone.slice(0, 64) || null,
+      booking_url: a.website ? (/^https?:\/\//i.test(a.website) ? a.website : `https://${a.website}`) : null,
+      founding: true, status: 'draft',
+    }).select('id').single();
+    if (rErr || !reader) {
+      console.error('reader draft insert failed', rErr?.message);
+      return json(req, { error: 'unavailable' }, 503);
+    }
+    const { error: pErr } = await admin.from('reader_private').insert({ reader_id: reader.id, application_id: app.id, email: a.email, edit_token_hash: hashToken(token) });
+    if (pErr) {
+      console.error('reader_private insert failed', pErr.message);
+      await admin.from('readers').delete().eq('id', reader.id);
+      return json(req, { error: 'unavailable' }, 503);
+    }
   }
 
-  const rows: [string, string][] = [
-    ['Name', a.name], ['Email', a.email], ['Website or booking page', a.website], ['Instagram or TikTok', a.social],
-    ['Crafts', a.crafts.join(', ')], ['Languages', a.languages.join(', ')], ['Time zone', a.timezone],
-    ['How you read', a.about], ['Sample reading', a.sample], ['Agrees to The Bird Code', a.agreed ? 'Yes' : 'No'],
-  ];
-  const html = `<h2 style="font-family:Georgia,serif">New founding reader application</h2><table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px">${rows
-    .map(([k, v]) => `<tr><td style="vertical-align:top;color:#666">${esc(k)}</td><td style="white-space:pre-wrap">${esc(v || '-')}</td></tr>`).join('')}</table>`;
-  const text = rows.map(([k, v]) => `${k}: ${v || '-'}`).join('\n');
-
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM, to: TO, reply_to: a.email, subject: `Founding reader application: ${a.name}`, html, text }),
-  });
-  if (!res.ok) {
-    console.error('reader application mail failed', res.status, await res.text(), 'origin', origin);
-    return admin ? json(req, { ok: true }) : json(req, { error: 'unavailable' }, 503);
-  }
-  return json(req, { ok: true });
+  const mail = mailWelcome(a.name, token);
+  await sendMail({ to: a.email, ...mail });
+  return json(req, { ok: true, profileUrl: editUrl(token) });
 }
