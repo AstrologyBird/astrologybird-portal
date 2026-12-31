@@ -49,7 +49,7 @@ export default function MembershipClient({ lang, t, row, open, welcome, canceled
         {row?.status === 'past_due' && <p className="error">{m.pastDue}</p>}
         <p className="mem-home-lead">{h.lead}</p>
         <div className="mem-home-ctas">
-          <a className="card mem-home-cta" href={localePath(lang, '/club')}>
+          <a className="card mem-home-cta" href={localePath(lang, '/club?chat=1')}>
             <span className="mem-home-clock" aria-hidden="true">11:00<small>PM</small></span>
             <h2>{h.club.title}</h2>
             <p>{h.club.text}</p>
