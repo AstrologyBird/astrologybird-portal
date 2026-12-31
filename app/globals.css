@@ -444,3 +444,79 @@ textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .account-welcome p { margin: 0; color: var(--muted); }
 .done-hero { padding-bottom: 40px; }
 .done-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+
+/* Club: chat (people) vs the Bird (AI) */
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; margin: 40px auto 28px; }
+.way { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 20px; border: 1px solid rgba(240,211,138,.22); background: rgba(26,37,71,.55); text-align: left; }
+.way-bird { background: radial-gradient(120% 140% at 0% 0%, rgba(240,211,138,.14), rgba(26,37,71,.6) 60%); }
+.way-on { border-color: #F0D38A; box-shadow: 0 0 0 1px rgba(240,211,138,.35) inset; }
+.way-art { flex: 0 0 96px; display: flex; justify-content: center; }
+.way-people { width: 92px; }
+.bird-mark { width: 104px; height: auto; overflow: visible; }
+.bird-star { animation: birdtwinkle 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes birdtwinkle { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+.way-body h2 { font-size: 22px; margin: 6px 0 4px; }
+.way-body p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; opacity: .85; }
+.way-tag { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; }
+.way-tag-chat { border: 1px solid rgba(246,240,228,.5); color: #F6F0E4; }
+.way-tag-bird { background: #F0D38A; color: #0E1630; font-weight: 600; }
+.way-here { font-size: 13px; color: #F0D38A; }
+@media (max-width: 720px) { .ways { grid-template-columns: 1fr; } .way-art { flex-basis: 72px; } .bird-mark { width: 80px; } .way-people { width: 70px; } }
+@media (prefers-reduced-motion: reduce) { .bird-star { animation: none; } }
+
+/* Ask the Bird: visual */
+.bird-hero { padding-top: 24px; }
+.bird-halo { width: 220px; margin: 0 auto 8px; padding: 18px; border-radius: 50%; background: radial-gradient(circle, rgba(240,211,138,.16), rgba(240,211,138,0) 68%); }
+.bird-halo .bird-mark { width: 100%; }
+.bird-setup { max-width: 560px; margin: 0 auto; display: grid; gap: 14px; text-align: left; }
+.bird-setup h2 { margin: 0; font-size: 26px; text-align: center; }
+.bird-setup > .hint { margin: 0; text-align: center; }
+.bird-setup .btn { justify-self: center; min-width: 220px; }
+.bird-msg.bird-assistant { grid-template-columns: 40px 1fr; align-items: start; gap: 10px; }
+.bird-bubble { display: grid; gap: 4px; }
+.bird-avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #0B1026; border: 1px solid rgba(240,211,138,.35); }
+.bird-avatar .bird-mark { width: 30px; }
+.bird-user .bird-text { background: rgba(240,211,138,.14); border: 1px solid rgba(240,211,138,.3); }
+.bird-chip { background: rgba(26,37,71,.6); color: var(--ink, #F6F0E4); border: 1px solid rgba(240,211,138,.35); border-radius: 99px; padding: 9px 16px; font: inherit; font-size: 14px; cursor: pointer; }
+.bird-chip::before { content: '✦ '; color: #F0D38A; }
+.bird-chip:hover:not(:disabled) { background: rgba(240,211,138,.12); }
+.bird-chip:disabled { opacity: .5; cursor: default; }
+.bird-form { background: rgba(26,37,71,.7); border: 1px solid rgba(240,211,138,.3); border-radius: 22px; padding: 8px; }
+.bird-form textarea { background: transparent !important; border: 0 !important; }
+.bird-dots { display: inline-flex; gap: 5px; }
+.bird-dots i { width: 6px; height: 6px; border-radius: 50%; background: #F0D38A; animation: birdtwinkle 1.2s infinite; }
+.bird-dots i:nth-child(2) { animation-delay: .2s; } .bird-dots i:nth-child(3) { animation-delay: .4s; }
+
+/* Inline field errors + disabled fields */
+.field-error { display: block; margin-top: 6px; color: var(--tension); font-size: 14px; }
+.field-error::before { content: '↑ '; }
+input[aria-invalid='true'] { border-color: var(--tension) !important; box-shadow: 0 0 0 1px var(--tension); }
+input:disabled { opacity: .4; cursor: not-allowed; }
+
+/* App feel: clear hierarchy, short leads, chat panel leads */
+h1 { font-size: clamp(40px, 5.6vw, 66px); line-height: 1.04; margin: 8px 0 10px; text-wrap: balance; }
+.lead { font-size: 15px; max-width: 440px; color: var(--quiet); }
+.hero { padding: 28px 0 20px; }
+.bird-hero { padding: 8px 0 18px; }
+.bird-halo { width: 150px; margin-bottom: 0; }
+main:has(.bird-log .bird-msg) .bird-hero { display: none; }
+.bird { max-width: 760px; margin: 8px auto 0; gap: 0; background: rgba(11,16,38,.82); border: 1px solid rgba(240,211,138,.28); border-radius: 26px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.bird-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(240,211,138,.15); background: rgba(26,37,71,.6); }
+.bird-head-text { display: grid; line-height: 1.25; flex: 1; min-width: 0; }
+.bird-head-text strong { font-family: var(--serif); font-size: 20px; }
+.bird-head-text span { font-size: 12px; color: var(--quiet); }
+.bird-card-chip { font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1px solid rgba(240,211,138,.35); color: var(--gold); white-space: nowrap; }
+.bird-card-q { margin: 0; padding: 16px 20px 0; text-align: center; font-style: italic; color: var(--muted); font-size: 15px; }
+.bird-card-q .eyebrow { display: block; font-style: normal; font-size: 10px; margin-bottom: 4px; }
+.bird-log { padding: 18px 20px; min-height: 220px; max-height: calc(100vh - 330px); overflow-y: auto; }
+.bird-form { margin: 0 14px 6px; }
+.bird > .error { padding: 0 20px; }
+.bird-meta { padding: 0 18px 14px; font-size: 12px; }
+.bird-text { font-size: 16px; }
+.way-body h2 { font-size: 20px; }
+.way-body p { margin-bottom: 10px; }
+.ways { margin-top: 32px; }
+@media (max-width: 720px) { .bird-card-chip { display: none; } .bird-log { max-height: calc(100vh - 290px); } h1 { font-size: clamp(38px, 11vw, 52px); } }
+/* keep the cookie choice off the chat */
+body:has(.bird, .club-rooms) #ab-cookie { max-width: 240px !important; font-size: 13px !important; }
+body:has(#ab-cookie) { padding-bottom: 220px; }
