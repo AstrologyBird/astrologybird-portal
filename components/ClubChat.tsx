@@ -19,12 +19,13 @@ const FULL_REFRESH_EVERY = 15; // polls: also drops messages that were hidden in
 interface Msg { id: number; handle: string; sign: SignKey | null; placements: Placement[]; body: string; at: string; mine: boolean }
 interface Dm { id: number; handle: string; placements: Placement[]; status: 'accepted' | 'sent' | 'incoming'; unread: boolean }
 interface Circle { id: number; name: string; owner: boolean; status: 'joined' | 'invited'; unread: boolean; members: { handle: string; joined: boolean; you: boolean }[] }
+interface Match { handle: string; placements: Placement[]; shared: Placement[] }
 interface Sky { key: string; p: PlacementPoint; s: SignKey; people: number }
-interface Me { handle: string; sign: SignKey | null; placements: Placement[] }
+interface Me { handle: string; sign: SignKey | null; placements: Placement[]; dmEmail?: boolean }
 interface Poll {
   me: Me | null; member: boolean; freeMinutes: number; freeReset: 'once' | 'daily';
   rooms: Room[]; banned?: boolean; left?: number | null; locked?: boolean; messages?: Msg[]; cursor?: number; online?: number; blocked?: string[];
-  dms?: Dm[]; groups?: Circle[]; sky?: Sky[]; gone?: boolean;
+  dms?: Dm[]; groups?: Circle[]; sky?: Sky[]; gone?: boolean; matches?: Match[];
 }
 
 export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t: Dictionary; membershipOpen: boolean }) {
@@ -48,6 +49,8 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
   const [circles, setCircles] = useState<Circle[]>([]);
   const [sky, setSky] = useState<Sky[]>([]);
   const [making, setMaking] = useState(false);
+  const [matches, setMatches] = useState<Match[]>([]);
+  const [hideMatches, setHideMatches] = useState(false);
   const cursor = useRef(0);
   const polls = useRef(0);
   const logRef = useRef<HTMLDivElement>(null);
@@ -65,6 +68,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     if (data.dms) setDms(data.dms);
     if (data.groups) setCircles(data.groups);
     if (data.sky) setSky(data.sky);
+    if (data.matches) setMatches(data.matches);
     if (data.gone) { setView(HOME); setNotice(c.errors.gone); return; }
     if (!data.me || data.banned || data.locked) return;
     const incoming = data.messages ?? [];
@@ -171,6 +175,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     if (!res?.ok) { setError(c.errors[data.error as keyof typeof c.errors] ?? c.errors.error); return; }
     if (data.status === 'accepted') { setView({ kind: 'dm', id: data.id }); return; }
     setNotice(c.requestSent);
+    setMatches((prev) => prev.filter((m) => m.handle !== handle));
     await fetchPoll(key, false).catch(() => undefined);
   };
   const answer = async (d: Dm, action: 'accept' | 'decline') => {
@@ -310,6 +315,22 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
         </div>
       ) : (
         <>
+          {view.kind === 'room' && !hideMatches && matches.length > 0 && (
+            <div className="club-matches">
+              <span className="club-private-title">{c.matchesTitle}</span>
+              {matches.map((m) => (
+                <span key={m.handle} className="club-match">
+                  <Chips placements={m.placements} t={t} max={3} /><strong>{m.handle}</strong>
+                  <em>{m.shared.length
+                    ? c.matchShared.replace('{x}', m.shared.slice(0, 2).map((x) => c.inSign.replace('{p}', t.points[x.p]).replace('{s}', t.signs[x.s])).join(', '))
+                    : c.matchElements}</em>
+                  <button type="button" className="linkish" onClick={() => askPrivate(m.handle)}>{c.askPrivate}</button>
+                </span>
+              ))}
+              <button type="button" className="linkish club-match-hide" onClick={() => setHideMatches(true)}>{c.hide}</button>
+            </div>
+          )}
+          {view.kind === 'room' && view.room === 'awake' && <NightQuestion t={t} />}
           {openCircle && (
             <div className="club-dm-head">
               <strong>{openCircle.name}</strong>
@@ -435,6 +456,24 @@ function Stamp({ lang }: { lang: Locale }) {
   return <span className="club-stamp" aria-hidden="true"><i />{txt}</span>;
 }
 
+/** One question a night, the same for everyone that day, pinned in the first room. */
+function NightQuestion({ t }: { t: Dictionary }) {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => { setNow(new Date()); const id = setInterval(() => setNow(new Date()), 60_000); return () => clearInterval(id); }, []);
+  if (!now) return null;
+  const qs = t.lounge.nightQuestions;
+  // Before 4am the night still belongs to yesterday's question.
+  const night = new Date(now.getTime() - 4 * 3_600_000);
+  const day = Math.floor(Date.UTC(night.getFullYear(), night.getMonth(), night.getDate()) / 86_400_000);
+  const live = now.getHours() >= 23 || now.getHours() < 4;
+  return (
+    <div className="club-night">
+      <span className="club-private-title">{live ? t.lounge.nightLabelNow : t.lounge.nightLabel}</span>
+      <p>{qs[day % qs.length]}</p>
+    </div>
+  );
+}
+
 const splitHandles = (x: string) => x.split(/[\s,;]+/).map((h) => h.trim().replace(/^@/, '')).filter(Boolean);
 
 /** Make a circle: a name and the club names of the people to invite. */
@@ -496,6 +535,7 @@ function JoinForm({ t, current, freeNote, onDone, onCancel }: {
   const [rows, setRows] = useState<{ p: PlacementPoint | ''; s: SignKey | '' }[]>(
     current?.placements?.length ? current.placements : current?.sign ? [{ p: 'sun', s: current.sign }] : [],
   );
+  const [dmEmail, setDmEmail] = useState(current?.dmEmail !== false);
   const [adult, setAdult] = useState(false);
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -536,7 +576,7 @@ function JoinForm({ t, current, freeNote, onDone, onCancel }: {
       const placements = rows.filter((r) => r.p && r.s);
       const res = await fetch('/api/lounge', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ handle: handle.trim(), placements, rules: agree, adult }),
+        body: JSON.stringify({ handle: handle.trim(), placements, dmEmail, rules: agree, adult }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) { onDone(); return; }
@@ -585,6 +625,7 @@ function JoinForm({ t, current, freeNote, onDone, onCancel }: {
         {note && <p className="hint" role="status">{note}</p>}
       </fieldset>
 
+      <label className="check"><input type="checkbox" checked={dmEmail} onChange={(e) => setDmEmail(e.target.checked)} />{c.dmEmail}</label>
       {!current && (
         <>
           <div>

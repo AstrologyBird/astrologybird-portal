@@ -1,6 +1,8 @@
 import { supabaseServer } from '../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
 import { FREE_SECONDS, blockedIds, bodyProblem, loungeContext, resolveTarget, targetColumns, usedSeconds } from '../../../../lib/lounge';
+import { mailPrivate } from '../../../../lib/lounge-mail';
+import { otherOf } from '../../../../lib/lounge';
 import { STRIKES_TO_REMOVE, addStrike, checkMessage, mailModeration, stopLink } from '../../../../lib/moderation';
 
 export const dynamic = 'force-dynamic';
@@ -66,6 +68,7 @@ export async function POST(req: Request) {
 
   const { data, error } = await admin.from('lounge_messages').insert({ ...cols, author_id: user.id, body: text }).select('id,created_at').single();
   if (error || !data) return json({ error: 'save' }, 500);
+  if (dm) await mailPrivate(admin, otherOf(dm, user.id), me.handle, 'message');
   if (dm) await admin.from('lounge_dms').update({ last_at: data.created_at, last_by: user.id, ...(dm.a_id === user.id ? { a_read_at: data.created_at } : { b_read_at: data.created_at }) }).eq('id', dm.id);
   if (verdict === 'distress') await mailModeration({ kind: 'distress', handle: me.handle, room, body: text });
   return json({ id: data.id, at: data.created_at, handle: me.handle, sign: me.sign, placements: me.placements ?? [], support: verdict === 'distress' });

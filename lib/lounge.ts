@@ -45,7 +45,7 @@ export function placementsFromChart(chart: Chart): Placement[] {
 }
 
 export interface LoungeMember {
-  user_id: string; handle: string; sign: SignKey | null; placements: Placement[]; free_seconds_used: number; free_period: string | null;
+  user_id: string; handle: string; sign: SignKey | null; placements: Placement[]; dm_email: boolean; free_seconds_used: number; free_period: string | null;
   last_seen_at: string | null; banned_at: string | null;
 }
 
@@ -123,7 +123,7 @@ export function bodyProblem(body: string): 'length' | 'contact' | null {
 /** The signed-in person's room record plus whether they are a member. */
 export async function loungeContext(sb: SupabaseClient, admin: SupabaseClient, userId: string) {
   const [{ data }, member] = await Promise.all([
-    admin.from('lounge_members').select('user_id,handle,sign,placements,free_seconds_used,free_period,last_seen_at,banned_at').eq('user_id', userId).maybeSingle<LoungeMember>(),
+    admin.from('lounge_members').select('user_id,handle,sign,placements,dm_email,free_seconds_used,free_period,last_seen_at,banned_at').eq('user_id', userId).maybeSingle<LoungeMember>(),
     isMember(sb, userId),
   ]);
   return { me: data ?? null, member };
@@ -231,4 +231,36 @@ export async function maySee(admin: SupabaseClient, userId: string, msg: { dm_id
   if (msg.dm_id !== null) return Boolean(await dmFor(admin, userId, msg.dm_id));
   if (msg.group_id !== null) return Boolean(await groupFor(admin, userId, msg.group_id));
   return true;
+}
+
+/* ---------- People whose chart clicks with yours ---------- */
+
+const ELEMENT = (s: SignKey) => ['fire', 'earth', 'air', 'water'][(SIGNS as string[]).indexOf(s) % 4];
+const FRIENDLY: Record<string, string> = { fire: 'air', air: 'fire', earth: 'water', water: 'earth' };
+const PERSONAL: PlacementPoint[] = ['sun', 'moon', 'venus', 'mars', 'asc'];
+
+/**
+ * Up to three people who were in the club in the last 30 days and whose shown placements
+ * click with yours: the same placement counts most, then personal points in the same or a
+ * friendly element. Only uses what people chose to show; never anyone blocked or already
+ * in a private chat with you.
+ */
+export async function matchesFor(admin: SupabaseClient, userId: string, mine: Placement[], skip: Set<string>) {
+  if (!mine.length) return [];
+  const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  const { data } = await admin.from('lounge_members').select('user_id,handle,placements')
+    .is('banned_at', null).gte('last_seen_at', since).neq('placements', '[]').neq('user_id', userId).limit(2000);
+  const by = new Map(mine.map((x) => [x.p, x.s]));
+  return (data ?? []).filter((r) => !skip.has(r.user_id as string)).map((r) => {
+    const theirs = (r.placements ?? []) as Placement[];
+    const shared = theirs.filter((x) => by.get(x.p) === x.s);
+    let score = shared.length * 3;
+    for (const p of PERSONAL) {
+      const a = by.get(p); const b = theirs.find((x) => x.p === p)?.s;
+      if (!a || !b || a === b) continue;
+      if (ELEMENT(a) === ELEMENT(b)) score += 1; else if (FRIENDLY[ELEMENT(a)] === ELEMENT(b)) score += 0.5;
+    }
+    return { handle: r.handle as string, placements: theirs, shared, score };
+  }).filter((m) => m.score >= 2).sort((a, b) => b.score - a.score).slice(0, 3)
+    .map(({ handle, placements, shared }) => ({ handle, placements, shared }));
 }

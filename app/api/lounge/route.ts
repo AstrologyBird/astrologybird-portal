@@ -3,7 +3,7 @@ import { supabaseServer } from '../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../lib/supabase/admin';
 import {
   FREE_MINUTES, FREE_RESET, HANDLE_RE, ONLINE_WINDOW_S, ROOMS, blockedIds, cleanPlacements, loungeContext,
-  otherOf, requestOpen, resolveTarget, skyGroups, tick, DM_COLUMNS, type DmRow, type LoungeMember, type Placement,
+  matchesFor, otherOf, requestOpen, resolveTarget, skyGroups, tick, DM_COLUMNS, type DmRow, type LoungeMember, type Placement,
 } from '../../../lib/lounge';
 
 export const dynamic = 'force-dynamic';
@@ -20,7 +20,7 @@ async function session() {
   return { sb, admin, user } as const;
 }
 
-const meOf = (m: LoungeMember) => ({ handle: m.handle, sign: m.sign, placements: m.placements ?? [] });
+const meOf = (m: LoungeMember) => ({ handle: m.handle, sign: m.sign, placements: m.placements ?? [], dmEmail: m.dm_email !== false });
 
 /**
  * The private chats someone sees: accepted ones, requests to them that wait for an answer,
@@ -44,6 +44,12 @@ async function dmList(admin: SupabaseClient, userId: string, hidden: Set<string>
       unread: d.status === 'accepted' && !!d.last_at && d.last_by !== userId && (!read || read < d.last_at),
     }];
   });
+}
+
+/** Everyone this person has a private chat or request with, in any state. */
+async function dmPartners(admin: SupabaseClient, userId: string): Promise<string[]> {
+  const { data } = await admin.from('lounge_dms').select('a_id,b_id').or(`a_id.eq.${userId},b_id.eq.${userId}`).limit(500);
+  return (data ?? []).map((d) => otherOf(d as { a_id: string; b_id: string }, userId));
 }
 
 /**
@@ -123,6 +129,11 @@ export async function GET(req: Request) {
     target.kind === 'group' ? admin.from('lounge_group_members').update({ read_at: now }).eq('group_id', target.group.id).eq('user_id', user.id) : null,
   ]);
 
+  // Suggestions on the first poll of a room: not people you already talk with privately.
+  const matches = after === 0 && target.kind === 'room'
+    ? await matchesFor(admin, user.id, me.placements ?? [], new Set([...hidden, ...(await dmPartners(admin, user.id))]))
+    : undefined;
+
   // Only the handle and the placements someone chose to show ever leave the server: never
   // their name, e-mail or birth details, and never anyone's user id but your own.
   const messages = (rows ?? []).reverse().filter((r) => !hidden.has(r.author_id as string)).map((r) => {
@@ -133,7 +144,7 @@ export async function GET(req: Request) {
   const cursor = rows?.length ? Math.max(...rows.map((r) => r.id as number)) : after;
   return json({
     ...base, me: meOf(me), left, locked: false, messages, cursor, online: online ?? 0,
-    blocked: (blockedRows ?? []).map((b) => b.handle), dms, groups, ...(sky ? { sky } : {}),
+    blocked: (blockedRows ?? []).map((b) => b.handle), dms, groups, ...(sky ? { sky } : {}), ...(matches ? { matches } : {}),
   });
 }
 
@@ -145,7 +156,7 @@ export async function POST(req: Request) {
   const s = await session();
   if ('error' in s) return s.error;
   const { admin, user } = s;
-  const body = await req.json().catch(() => null) as { handle?: unknown; placements?: unknown; rules?: unknown; adult?: unknown } | null;
+  const body = await req.json().catch(() => null) as { handle?: unknown; placements?: unknown; dmEmail?: unknown; rules?: unknown; adult?: unknown } | null;
   const handle = typeof body?.handle === 'string' ? body.handle.trim() : '';
   if (!HANDLE_RE.test(handle)) return json({ error: 'handle' }, 400);
   const placements = cleanPlacements(body?.placements ?? []);
@@ -157,7 +168,7 @@ export async function POST(req: Request) {
   if (existing?.banned_at) return json({ error: 'banned' }, 403);
   if (!existing && (body?.rules !== true || body?.adult !== true)) return json({ error: 'rules' }, 400);
 
-  const row = { handle, sign, placements };
+  const row = { handle, sign, placements, ...(typeof body?.dmEmail === 'boolean' ? { dm_email: body.dmEmail } : {}) };
   const { error } = existing
     ? await admin.from('lounge_members').update(row).eq('user_id', user.id)
     : await admin.from('lounge_members').insert({ user_id: user.id, ...row });
