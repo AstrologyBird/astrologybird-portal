@@ -6,6 +6,8 @@ import { LangSwitch, NavLinks } from '../../components/SiteNav';
 import { ACCOUNTS_OPEN } from '../../lib/supabase/config';
 import '../globals.css';
 
+const SITE = 'https://www.astrologybird.com';
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -53,7 +55,9 @@ export default async function LangLayout({ children, params }: { children: React
               items={[
                 { path: '/', label: t.nav.chart },
                 { path: '/relationship', label: t.nav.relationship },
-                ...(ACCOUNTS_OPEN ? [{ path: '/club', label: t.lounge.nav }] : []),
+                { path: 'card', label: t.nav.card, href: `${SITE}/oracle` },
+                ACCOUNTS_OPEN ? { path: '/club', label: t.lounge.nav } : { path: 'club', label: t.lounge.nav, href: `${SITE}/#club` },
+                { path: 'blog', label: t.nav.blog, href: `${SITE}/blog` },
               ]}
             />
             {ACCOUNTS_OPEN && <AccountLink lang={lang} t={t} />}

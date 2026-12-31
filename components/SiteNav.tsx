@@ -13,7 +13,8 @@ function basePath(pathname: string | null): string {
   return m ? m[2] || '/' : p;
 }
 
-export type NavItem = { path: string; label: string };
+/** `path` is a portal page; `href` is a page on the main site (astrologybird.com). */
+export type NavItem = { path: string; label: string; href?: string };
 
 /** Main navigation: the tools, with the current one marked. */
 export function NavLinks({ lang, items, label }: { lang: Locale; items: NavItem[]; label: string }) {
@@ -21,9 +22,9 @@ export function NavLinks({ lang, items, label }: { lang: Locale; items: NavItem[
   return (
     <nav className="mainnav" aria-label={label}>
       {items.map((item) => {
-        const active = item.path === '/' ? current === '/' : current === item.path || current.startsWith(`${item.path}/`);
+        const active = !item.href && (item.path === '/' ? current === '/' : current === item.path || current.startsWith(`${item.path}/`));
         return (
-          <a key={item.path} className="navlink" href={localePath(lang, item.path)} aria-current={active ? 'page' : undefined}>
+          <a key={item.path} className="navlink" href={item.href ?? localePath(lang, item.path)} aria-current={active ? 'page' : undefined}>
             {item.label}
           </a>
         );
