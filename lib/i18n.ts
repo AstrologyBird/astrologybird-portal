@@ -14,7 +14,7 @@ const en = {
     title: 'Free birth chart · AstrologyBird',
     description: 'Calculate your birth chart with Swiss Ephemeris precision: planets, houses, aspects and your Sun, Moon and Rising sign.',
   },
-  nav: { home: 'astrologybird.com', account: 'Create your free account', chart: 'Your chart', relationship: 'You + them', label: 'Main menu', language: 'Language' },
+  nav: { home: 'astrologybird.com', account: 'Create your free account', chart: 'Your chart', relationship: 'You + them', card: 'Pull a card', blog: 'Blog', label: 'Main menu', language: 'Language' },
   acct: {
     myAccount: 'My account',
     loginTitle: 'Sign in or create your account',
@@ -382,7 +382,7 @@ const nl: Dictionary = {
     title: 'Gratis geboortehoroscoop · AstrologyBird',
     description: 'Bereken je geboortehoroscoop met de precisie van de Swiss Ephemeris: planeten, huizen, aspecten en je zon, maan en ascendant.',
   },
-  nav: { home: 'astrologybird.com', account: 'Maak je gratis account', chart: 'Jouw horoscoop', relationship: 'Jij + die ander', label: 'Hoofdmenu', language: 'Taal' },
+  nav: { home: 'astrologybird.com', account: 'Maak je gratis account', chart: 'Jouw horoscoop', relationship: 'Jij + die ander', card: 'Trek een kaart', blog: 'Blog', label: 'Hoofdmenu', language: 'Taal' },
   acct: {
     myAccount: 'Mijn account',
     loginTitle: 'Log in of maak je account',

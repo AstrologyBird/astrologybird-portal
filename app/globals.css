@@ -190,8 +190,8 @@ td.sym { font-family: var(--symbol); color: var(--gold); width: 28px; font-size:
 @media (max-width: 720px) {
   .person-grid { grid-template-columns: 1fr; }
   .topbar { flex-wrap: wrap; row-gap: 12px; }
-  .mainnav { order: 3; width: 100%; justify-content: center; overflow-x: auto; }
-  .mainnav .navlink { padding: 7px 12px; font-size: 13px; }
+  .mainnav { order: 3; width: 100%; justify-content: safe center; overflow-x: auto; scrollbar-width: none; gap: 0; }
+  .mainnav .navlink { padding: 7px 7px; font-size: 12px; }
   .overlay-list { columns: 1; }
 }
 
