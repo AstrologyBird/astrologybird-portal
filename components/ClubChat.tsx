@@ -7,8 +7,10 @@ import type { SignKey } from '../lib/chart-types';
 import { PLACEMENT_POINTS, MAX_PLACEMENTS, type Placement, type PlacementPoint } from '../lib/lounge-shared';
 
 type Room = 'awake' | 'love' | 'shadow' | 'charts';
-type View = { kind: 'room'; room: Room } | { kind: 'dm'; id: number };
-const viewKey = (v: View) => (v.kind === 'room' ? `room=${v.room}` : `dm=${v.id}`);
+type View = { kind: 'room'; room: Room } | { kind: 'dm'; id: number } | { kind: 'group'; id: number } | { kind: 'sky'; key: string };
+const viewKey = (v: View) => (v.kind === 'room' ? `room=${v.room}` : v.kind === 'dm' ? `dm=${v.id}` : v.kind === 'group' ? `group=${v.id}` : `sky=${v.key}`);
+const sameView = (a: View, b: View) => viewKey(a) === viewKey(b);
+const HOME: View = { kind: 'room', room: 'awake' };
 type Reason = 'harassment' | 'sexual' | 'spam' | 'scam' | 'minor' | 'selfharm' | 'other';
 const REASONS: Reason[] = ['harassment', 'sexual', 'spam', 'scam', 'minor', 'selfharm', 'other'];
 const POLL_MS = 4000;
@@ -16,11 +18,14 @@ const FULL_REFRESH_EVERY = 15; // polls: also drops messages that were hidden in
 
 interface Msg { id: number; handle: string; sign: SignKey | null; placements: Placement[]; body: string; at: string; mine: boolean }
 interface Dm { id: number; handle: string; placements: Placement[]; status: 'accepted' | 'sent' | 'incoming'; unread: boolean }
-interface Me { handle: string; sign: SignKey | null; placements: Placement[] }
+interface Circle { id: number; name: string; owner: boolean; status: 'joined' | 'invited'; unread: boolean; members: { handle: string; joined: boolean; you: boolean }[] }
+interface Match { handle: string; placements: Placement[]; shared: Placement[] }
+interface Sky { key: string; p: PlacementPoint; s: SignKey; people: number }
+interface Me { handle: string; sign: SignKey | null; placements: Placement[]; dmEmail?: boolean }
 interface Poll {
   me: Me | null; member: boolean; freeMinutes: number; freeReset: 'once' | 'daily';
   rooms: Room[]; banned?: boolean; left?: number | null; locked?: boolean; messages?: Msg[]; cursor?: number; online?: number; blocked?: string[];
-  dms?: Dm[]; gone?: boolean;
+  dms?: Dm[]; groups?: Circle[]; sky?: Sky[]; gone?: boolean; matches?: Match[];
 }
 
 export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t: Dictionary; membershipOpen: boolean }) {
@@ -41,6 +46,11 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
   const [support, setSupport] = useState(false);
   const [profile, setProfile] = useState<number | null>(null);
   const [dms, setDms] = useState<Dm[]>([]);
+  const [circles, setCircles] = useState<Circle[]>([]);
+  const [sky, setSky] = useState<Sky[]>([]);
+  const [making, setMaking] = useState(false);
+  const [matches, setMatches] = useState<Match[]>([]);
+  const [hideMatches, setHideMatches] = useState(false);
   const cursor = useRef(0);
   const polls = useRef(0);
   const logRef = useRef<HTMLDivElement>(null);
@@ -56,7 +66,10 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     setPoll(data);
     setLeft(data.left ?? null);
     if (data.dms) setDms(data.dms);
-    if (data.gone) { setView({ kind: 'room', room: 'awake' }); setNotice(c.errors.gone); return; }
+    if (data.groups) setCircles(data.groups);
+    if (data.sky) setSky(data.sky);
+    if (data.matches) setMatches(data.matches);
+    if (data.gone) { setView(HOME); setNotice(c.errors.gone); return; }
     if (!data.me || data.banned || data.locked) return;
     const incoming = data.messages ?? [];
     setMessages((prev) => {
@@ -110,14 +123,14 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     setSending(true);
     setError(null);
     try {
-      const target = view.kind === 'room' ? { room: view.room } : { dm: view.id };
+      const target = view.kind === 'room' ? { room: view.room } : view.kind === 'dm' ? { dm: view.id } : view.kind === 'group' ? { group: view.id } : { sky: view.key };
       const res = await fetch('/api/lounge/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...target, body }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (data.error === 'locked') { setLeft(0); setPoll((p) => p && { ...p, locked: true }); return; }
         if (data.error === 'warning') { setWarning(c.categories[data.category as keyof typeof c.categories] ?? data.category); return; }
         if (data.error === 'removed' || data.error === 'banned') { setPoll((p) => p && { ...p, banned: true }); return; }
-        if (data.error === 'gone') { setView({ kind: 'room', room: 'awake' }); setNotice(c.errors.gone); return; }
+        if (data.error === 'gone') { setView(HOME); setNotice(c.errors.gone); return; }
         setError(c.errors[data.error as keyof typeof c.errors] ?? c.errors.error);
         return;
       }
@@ -150,7 +163,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     if (!res?.ok) { setError(c.errors.error); return; }
     setMessages((prev) => prev.filter((x) => x.handle !== handle));
     setDms((prev) => prev.filter((d) => d.handle !== handle));
-    if (view.kind === 'dm') setView({ kind: 'room', room: 'awake' });
+    if (view.kind === 'dm') setView(HOME);
     setPoll((p) => p && { ...p, blocked: [...new Set([...(p.blocked ?? []), handle])] });
   };
 
@@ -162,6 +175,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     if (!res?.ok) { setError(c.errors[data.error as keyof typeof c.errors] ?? c.errors.error); return; }
     if (data.status === 'accepted') { setView({ kind: 'dm', id: data.id }); return; }
     setNotice(c.requestSent);
+    setMatches((prev) => prev.filter((m) => m.handle !== handle));
     await fetchPoll(key, false).catch(() => undefined);
   };
   const answer = async (d: Dm, action: 'accept' | 'decline') => {
@@ -170,7 +184,27 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     if (!res?.ok) { setError(c.errors.error); return; }
     if (action === 'accept') { setView({ kind: 'dm', id: d.id }); return; }
     setDms((prev) => prev.filter((x) => x.id !== d.id));
-    if (view.kind === 'dm' && view.id === d.id) setView({ kind: 'room', room: 'awake' });
+    if (view.kind === 'dm' && view.id === d.id) setView(HOME);
+  };
+
+  // Circles: small invite-only groups.
+  const circleAction = async (g: Circle, action: 'accept' | 'leave') => {
+    if (action === 'leave' && g.status === 'joined' && !window.confirm(c.confirmLeaveCircle.replace('{name}', g.name))) return;
+    const res = await post('/api/lounge/groups', { id: g.id, action }).catch(() => null);
+    if (!res?.ok) { setError(c.errors.error); return; }
+    if (action === 'accept') { setView({ kind: 'group', id: g.id }); return; }
+    setCircles((prev) => prev.filter((x) => x.id !== g.id));
+    if (view.kind === 'group' && view.id === g.id) setView(HOME);
+  };
+  const circleSave = async (body: { name?: string; id?: number; handles: string[] }) => {
+    const res = await post('/api/lounge/groups', body).catch(() => null);
+    const data = await res?.json().catch(() => ({})) ?? {};
+    if (!res?.ok) return c.errors[data.error as keyof typeof c.errors] ?? c.errors.error;
+    setMaking(false);
+    if (body.handles.length) setNotice(c.invitedN.replace('{n}', String(data.invited ?? 0)));
+    if (data.id && !body.id) setView({ kind: 'group', id: data.id });
+    else await fetchPoll(key, false).catch(() => undefined);
+    return null;
   };
 
   const unblock = async (handle: string) => {
@@ -204,6 +238,8 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
   }
 
   const openDm = view.kind === 'dm' ? dms.find((d) => d.id === view.id && d.status === 'accepted') ?? null : null;
+  const openCircle = view.kind === 'group' ? circles.find((g) => g.id === view.id && g.status === 'joined') ?? null : null;
+  const openSky = view.kind === 'sky' ? sky.find((g) => g.key === view.key) ?? null : null;
   const time = (iso: string) => new Date(iso).toLocaleTimeString(lang === 'nl' ? 'nl-NL' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
   const minutesLeft = left === null ? null : Math.ceil(left / 60);
   const clock = poll.member ? c.memberNote : minutesLeft !== null && minutesLeft > 0 ? (minutesLeft <= 1 ? c.freeLeftOne : c.freeLeft.replace('{m}', String(minutesLeft))) : null;
@@ -220,24 +256,41 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
         ))}
       </nav>
 
-      {dms.length > 0 && (
-        <div className="club-private" aria-label={c.privateTitle}>
-          <span className="club-private-title">{c.privateTitle}</span>
-          {dms.map((d) => d.status === 'incoming' ? (
-            <span key={d.id} className="club-dm club-dm-ask">
-              {c.incoming.replace('{name}', d.handle)}<Chips placements={d.placements} t={t} max={3} />
-              <button type="button" className="btn btn-small" onClick={() => answer(d, 'accept')}>{c.accept}</button>
-              <button type="button" className="linkish" onClick={() => answer(d, 'decline')}>{c.decline}</button>
-            </span>
-          ) : d.status === 'sent' ? (
-            <span key={d.id} className="club-dm club-dm-sent">{d.handle} <em>{c.waiting}</em></span>
-          ) : (
-            <button key={d.id} type="button" className="club-dm" aria-pressed={view.kind === 'dm' && view.id === d.id} onClick={() => setView({ kind: 'dm', id: d.id })}>
-              {d.unread && <i className="club-dot" aria-hidden="true" />}{d.handle}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="club-private" aria-label={c.yours}>
+        <span className="club-private-title">{c.yours}</span>
+        {sky.map((g) => (
+          <button key={g.key} type="button" className="club-dm club-dm-sky" aria-pressed={sameView(view, { kind: 'sky', key: g.key })} onClick={() => setView({ kind: 'sky', key: g.key })}>
+            <span className="club-sign" aria-hidden="true">{POINT_GLYPH[g.p]}{SIGN_GLYPH[g.s]}</span>
+            {c.inSign.replace('{p}', t.points[g.p]).replace('{s}', t.signs[g.s])}<em>{c.skyPeople.replace('{n}', String(g.people))}</em>
+          </button>
+        ))}
+        {circles.map((g) => g.status === 'invited' ? (
+          <span key={`g${g.id}`} className="club-dm club-dm-ask">
+            {c.circleIncoming.replace('{name}', g.name)}
+            <button type="button" className="btn btn-small" onClick={() => circleAction(g, 'accept')}>{c.join}</button>
+            <button type="button" className="linkish" onClick={() => circleAction(g, 'leave')}>{c.decline}</button>
+          </span>
+        ) : (
+          <button key={`g${g.id}`} type="button" className="club-dm club-dm-circle" aria-pressed={sameView(view, { kind: 'group', id: g.id })} onClick={() => setView({ kind: 'group', id: g.id })}>
+            {g.unread && <i className="club-dot" aria-hidden="true" />}{g.name}
+          </button>
+        ))}
+        {dms.map((d) => d.status === 'incoming' ? (
+          <span key={d.id} className="club-dm club-dm-ask">
+            {c.incoming.replace('{name}', d.handle)}<Chips placements={d.placements} t={t} max={3} />
+            <button type="button" className="btn btn-small" onClick={() => answer(d, 'accept')}>{c.accept}</button>
+            <button type="button" className="linkish" onClick={() => answer(d, 'decline')}>{c.decline}</button>
+          </span>
+        ) : d.status === 'sent' ? (
+          <span key={d.id} className="club-dm club-dm-sent">{d.handle} <em>{c.waiting}</em></span>
+        ) : (
+          <button key={d.id} type="button" className="club-dm" aria-pressed={sameView(view, { kind: 'dm', id: d.id })} onClick={() => setView({ kind: 'dm', id: d.id })}>
+            {d.unread && <i className="club-dot" aria-hidden="true" />}{d.handle}
+          </button>
+        ))}
+        {!making && <button type="button" className="linkish" onClick={() => setMaking(true)}>{c.newCircle}</button>}
+      </div>
+      {making && <CircleForm t={t} onSave={circleSave} onCancel={() => setMaking(false)} />}
 
       <div className="club-status">
         <span><Stamp lang={lang} />{poll.online !== undefined && <><i className="club-dot" aria-hidden="true" />{poll.online === 1 ? c.onlineOne : c.online.replace('{n}', String(poll.online))}</>}</span>
@@ -262,6 +315,41 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
         </div>
       ) : (
         <>
+          {view.kind === 'room' && !hideMatches && matches.length > 0 && (
+            <div className="club-matches">
+              <span className="club-private-title">{c.matchesTitle}</span>
+              {matches.map((m) => (
+                <span key={m.handle} className="club-match">
+                  <Chips placements={m.placements} t={t} max={3} /><strong>{m.handle}</strong>
+                  <em>{m.shared.length
+                    ? c.matchShared.replace('{x}', m.shared.slice(0, 2).map((x) => c.inSign.replace('{p}', t.points[x.p]).replace('{s}', t.signs[x.s])).join(', '))
+                    : c.matchElements}</em>
+                  <button type="button" className="linkish" onClick={() => askPrivate(m.handle)}>{c.askPrivate}</button>
+                </span>
+              ))}
+              <button type="button" className="linkish club-match-hide" onClick={() => setHideMatches(true)}>{c.hide}</button>
+            </div>
+          )}
+          {view.kind === 'room' && view.room === 'awake' && <NightQuestion t={t} />}
+          {openCircle && (
+            <div className="club-dm-head">
+              <strong>{openCircle.name}</strong>
+              <span className="club-circle-people">
+                {openCircle.members.map((m, i) => <span key={m.handle}>{i > 0 && ', '}{m.handle}{m.you && ` (${c.you})`}{!m.joined && <em> {c.invitedTag}</em>}</span>)}
+              </span>
+              <span className="club-actions">
+                {openCircle.owner && openCircle.members.length < 12 && <InviteInline t={t} onInvite={(handles) => circleSave({ id: openCircle.id, handles })} />}
+                <button type="button" className="linkish" onClick={() => circleAction(openCircle, 'leave')}>{c.leaveCircle}</button>
+              </span>
+            </div>
+          )}
+          {openSky && (
+            <div className="club-dm-head">
+              <span className="club-sign" aria-hidden="true">{POINT_GLYPH[openSky.p]}{SIGN_GLYPH[openSky.s]}</span>
+              <strong>{c.skyHeader.replace('{x}', c.inSign.replace('{p}', t.points[openSky.p]).replace('{s}', t.signs[openSky.s]))}</strong>
+              <span className="hint">{c.skyPeople.replace('{n}', String(openSky.people))}</span>
+            </div>
+          )}
           {openDm && (
             <div className="club-dm-head">
               <strong>{c.privateWith.replace('{name}', openDm.handle)}</strong><Chips placements={openDm.placements} t={t} max={MAX_PLACEMENTS} />
@@ -273,7 +361,7 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
           )}
           <div className="club-log" ref={logRef} aria-live="polite"
             onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60; }}>
-            {messages.length === 0 && <p className="club-empty"><span>{openDm ? c.privateEmpty : c.empty}</span></p>}
+            {messages.length === 0 && <p className="club-empty"><span>{openDm ? c.privateEmpty : openCircle ? c.circleEmpty : openSky ? c.skyEmpty : c.empty}</span></p>}
             {messages.map((m) => (
               <div key={m.id} className={`club-msg${m.mine ? ' club-mine' : ''}`}>
                 <div className="club-meta">
@@ -368,6 +456,62 @@ function Stamp({ lang }: { lang: Locale }) {
   return <span className="club-stamp" aria-hidden="true"><i />{txt}</span>;
 }
 
+/** One question a night, the same for everyone that day, pinned in the first room. */
+function NightQuestion({ t }: { t: Dictionary }) {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => { setNow(new Date()); const id = setInterval(() => setNow(new Date()), 60_000); return () => clearInterval(id); }, []);
+  if (!now) return null;
+  const qs = t.lounge.nightQuestions;
+  // Before 4am the night still belongs to yesterday's question.
+  const night = new Date(now.getTime() - 4 * 3_600_000);
+  const day = Math.floor(Date.UTC(night.getFullYear(), night.getMonth(), night.getDate()) / 86_400_000);
+  const live = now.getHours() >= 23 || now.getHours() < 4;
+  return (
+    <div className="club-night">
+      <span className="club-private-title">{live ? t.lounge.nightLabelNow : t.lounge.nightLabel}</span>
+      <p>{qs[day % qs.length]}</p>
+    </div>
+  );
+}
+
+const splitHandles = (x: string) => x.split(/[\s,;]+/).map((h) => h.trim().replace(/^@/, '')).filter(Boolean);
+
+/** Make a circle: a name and the club names of the people to invite. */
+function CircleForm({ t, onSave, onCancel }: { t: Dictionary; onSave: (b: { name: string; handles: string[] }) => Promise<string | null>; onCancel: () => void }) {
+  const c = t.lounge;
+  const [name, setName] = useState('');
+  const [people, setPeople] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <form className="card club-circle-form" onSubmit={async (e) => {
+      e.preventDefault(); setBusy(true);
+      setError(await onSave({ name: name.trim(), handles: splitHandles(people) }));
+      setBusy(false);
+    }}>
+      <label>{c.circleName}<input value={name} maxLength={40} required minLength={3} onChange={(e) => setName(e.target.value)} /></label>
+      <label>{c.circleInvite}<input value={people} autoComplete="off" spellCheck={false} onChange={(e) => setPeople(e.target.value)} /></label>
+      {error && <p className="error" role="alert">{error}</p>}
+      <div className="save-actions">
+        <button className="btn btn-small" type="submit" disabled={busy}>{c.circleCreate}</button>
+        <button type="button" className="linkish" onClick={onCancel}>{c.cancel}</button>
+      </div>
+    </form>
+  );
+}
+
+function InviteInline({ t, onInvite }: { t: Dictionary; onInvite: (handles: string[]) => Promise<string | null> }) {
+  const [open, setOpen] = useState(false);
+  const [v, setV] = useState('');
+  if (!open) return <button type="button" className="linkish" onClick={() => setOpen(true)}>{t.lounge.invite}</button>;
+  return (
+    <form className="club-invite" onSubmit={async (e) => { e.preventDefault(); await onInvite(splitHandles(v)); setV(''); setOpen(false); }}>
+      <input value={v} aria-label={t.lounge.circleInvite} placeholder={t.lounge.circleInvite} onChange={(e) => setV(e.target.value)} />
+      <button type="submit" className="btn btn-small">{t.lounge.invite}</button>
+    </form>
+  );
+}
+
 /** Placements as small glyph pairs, e.g. ♀♎ for Venus in Libra; the full words are in the title. */
 function Chips({ placements, t, max }: { placements: Placement[]; t: Dictionary; max: number }) {
   if (!placements?.length) return null;
@@ -391,6 +535,7 @@ function JoinForm({ t, current, freeNote, onDone, onCancel }: {
   const [rows, setRows] = useState<{ p: PlacementPoint | ''; s: SignKey | '' }[]>(
     current?.placements?.length ? current.placements : current?.sign ? [{ p: 'sun', s: current.sign }] : [],
   );
+  const [dmEmail, setDmEmail] = useState(current?.dmEmail !== false);
   const [adult, setAdult] = useState(false);
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -431,7 +576,7 @@ function JoinForm({ t, current, freeNote, onDone, onCancel }: {
       const placements = rows.filter((r) => r.p && r.s);
       const res = await fetch('/api/lounge', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ handle: handle.trim(), placements, rules: agree, adult }),
+        body: JSON.stringify({ handle: handle.trim(), placements, dmEmail, rules: agree, adult }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) { onDone(); return; }
@@ -480,6 +625,7 @@ function JoinForm({ t, current, freeNote, onDone, onCancel }: {
         {note && <p className="hint" role="status">{note}</p>}
       </fieldset>
 
+      <label className="check"><input type="checkbox" checked={dmEmail} onChange={(e) => setDmEmail(e.target.checked)} />{c.dmEmail}</label>
       {!current && (
         <>
           <div>

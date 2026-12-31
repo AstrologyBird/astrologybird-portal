@@ -1,5 +1,6 @@
 import { supabaseServer } from '../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
+import { mailPrivate } from '../../../../lib/lounge-mail';
 import { DM_COLUMNS, DM_REQUESTS_PER_DAY, blockedIds, dmFor, loungeContext, pair, requestOpen, type DmRow } from '../../../../lib/lounge';
 
 export const dynamic = 'force-dynamic';
@@ -66,5 +67,6 @@ export async function POST(req: Request) {
     ? await admin.from('lounge_dms').update(row).eq('id', existing.id).select('id').single()
     : await admin.from('lounge_dms').insert(row).select('id').single();
   if (error || !data) return json({ error: 'save' }, 500);
+  await mailPrivate(admin, other.user_id, me.handle, 'request');
   return json({ ok: true, id: data.id, status: 'sent' });
 }

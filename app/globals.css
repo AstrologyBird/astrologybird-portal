@@ -371,6 +371,19 @@ td.sym { font-family: var(--symbol); color: var(--gold); width: 28px; font-size:
 .club-placements .hint { margin: 0; }
 .club-placement-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); }
 .club-placement-row select { flex: 1 1 140px; }
+.club-dm em { color: var(--quiet); font-size: 12px; font-style: normal; }
+.club-dm-sky .club-sign { margin-right: 2px; }
+.club-circle-people { color: var(--muted); font-size: 13px; }
+.club-circle-people em { color: var(--quiet); font-style: normal; font-size: 12px; }
+.club-circle-form { display: grid; gap: 10px; margin: 10px 0; padding: 16px; }
+.club-invite { display: inline-flex; gap: 6px; align-items: center; }
+.club-invite input { width: 200px; padding: 6px 10px; font-size: 13px; }
+.club-matches { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 2px; font-size: 14px; border-bottom: 1px solid var(--line); }
+.club-match { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.club-match em { color: var(--muted); font-style: normal; font-size: 13px; }
+.club-match-hide { margin-left: auto; font-size: 12px; }
+.club-night { margin: 12px 0 0; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(240, 211, 138, 0.45); background: linear-gradient(120deg, rgba(240, 211, 138, 0.1), rgba(26, 37, 71, 0.6)); }
+.club-night p { margin: 6px 0 0; font-family: var(--serif); font-size: 22px; line-height: 1.25; color: var(--ivory); }
 .club-locked { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 36px 24px; }
 .club-locked h2 { margin: 0; }
 .club-locked p { margin: 0; color: var(--muted); max-width: 520px; }
