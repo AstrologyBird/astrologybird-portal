@@ -8,6 +8,7 @@ import { listSaved } from '../lib/saved';
 import { inputFromPerson, type BirthInput } from '../lib/people';
 import PlaceSearch from './PlaceSearch';
 import ChartWheel from './ChartWheel';
+import ClubCta from './ClubCta';
 
 const STORAGE_KEY = 'astrologybird:last-relationship-input';
 const HARMONY = new Set(['trine', 'sextile']);
@@ -190,6 +191,8 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
                   <div><strong>{counts.fusion}</strong><span>{t.rel.fusion}</span></div>
                 </div>
               </section>
+
+              <ClubCta lang={lang} t={t} waitlistUrl={waitlistUrl} />
 
               <section className="card">
                 <h3 style={{ marginBottom: 10 }}>{t.rel.crossAspects}</h3>

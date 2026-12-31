@@ -363,3 +363,12 @@ td.sym { font-family: var(--symbol); color: var(--gold); width: 28px; font-size:
   .club-room { padding: 34px 12px 26px; }
   .club-log { height: 56vh; padding: 8px; }
 }
+
+/* 11pm Club break between chart parts */
+.club-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-color:rgba(240,211,138,.35);background:linear-gradient(120deg,rgba(240,211,138,.10),rgba(11,16,38,.6) 55%)}
+.club-cta-clock{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:.06em;color:#f3c84b;border:1px solid rgba(243,200,75,.4);border-radius:8px;padding:8px 12px;line-height:1;text-shadow:0 0 12px rgba(243,200,75,.45)}
+.club-cta-clock span{font-size:11px;margin-left:4px}
+.club-cta-copy{flex:1 1 260px}
+.club-cta-copy h3{margin:0 0 4px}
+.club-cta-copy p{margin:0;color:var(--muted)}
+@media (max-width:640px){.club-cta .btn{width:100%;text-align:center}}

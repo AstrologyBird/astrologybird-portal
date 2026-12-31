@@ -257,6 +257,12 @@ const en = {
     chart: 'Calculate your birth chart',
     relationship: 'Compare two charts',
   },
+  clubCta: {
+    title: `Up with this chart? Join ${CLUB}.`,
+    text: 'Talk live with other birds who are awake right now. Same sky, different night.',
+    cta: 'Come in, first 10 minutes free',
+    ctaSoon: 'Save me a seat',
+  },
   lounge: {
     nav: CLUB_SHORT,
     metaTitle: `${CLUB} · AstrologyBird`,
@@ -610,6 +616,12 @@ const nl: Dictionary = {
     lead: 'De pagina die je zocht is er (nog) niet. Je horoscoop wel.',
     chart: 'Bereken je geboortehoroscoop',
     relationship: 'Vergelijk twee horoscopen',
+  },
+  clubCta: {
+    title: `Wakker met deze horoscoop? Kom bij ${CLUB}.`,
+    text: 'Praat live met andere birds die nu ook nog op zijn. Zelfde hemel, andere nacht.',
+    cta: 'Kom binnen, eerste 10 minuten gratis',
+    ctaSoon: 'Houd een plek vrij',
   },
   lounge: {
     nav: CLUB_SHORT,
