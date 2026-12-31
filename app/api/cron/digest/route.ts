@@ -1,8 +1,8 @@
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
 import type { ProfileRow } from '../../../../lib/people';
 import { isMember } from '../../../../lib/membership';
-import { natalChart, skyNow } from '../../../../lib/sky';
-import { buildDigest } from '../../../../lib/digest';
+import { natalChart, periodSky, skyNow, type PeriodSky } from '../../../../lib/sky';
+import { buildDigest, digestKind, periodDays, periodStart, type DigestKind } from '../../../../lib/digest';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -11,20 +11,38 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.astrologybird.co
 const FROM = process.env.DIGEST_FROM || 'AstrologyBird <info@astrologybird.com>';
 const BATCH = 5;
 
-/** Daily digest job. Vercel Cron calls it with "Authorization: Bearer $CRON_SECRET". */
+/**
+ * Runs every morning (Vercel Cron, "Authorization: Bearer $CRON_SECRET") and sends each opted-in
+ * person at most one mail per period: members a weekly recap (from Monday), everyone else the
+ * monthly mail (from the 1st). Someone who has not had this period's mail yet, because they just
+ * switched it on, became a member or a run failed, gets it on the next run.
+ */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) return new Response('unauthorized', { status: 401 });
   const admin = supabaseAdmin();
   if (!admin || !process.env.RESEND_API_KEY) return Response.json({ error: 'missing SUPABASE_SECRET_KEY or RESEND_API_KEY' }, { status: 503 });
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+  const start: Record<DigestKind, string> = { weekly: periodStart('weekly', today), monthly: periodStart('monthly', today) };
+  const earliest = start.weekly < start.monthly ? start.weekly : start.monthly;
   const [{ data: profiles }, { data: sent }] = await Promise.all([
     admin.from('profiles').select('*').eq('digest_opt_in', true),
-    admin.from('digest_sends').select('user_id').eq('sent_on', today),
+    admin.from('digest_sends').select('user_id,sent_on').gte('sent_on', earliest),
   ]);
-  const done = new Set((sent ?? []).map((r) => r.user_id as string));
-  const todo = ((profiles ?? []) as ProfileRow[]).filter((p) => !done.has(p.id));
+  const lastSent = new Map<string, string>();
+  for (const r of sent ?? []) {
+    const prev = lastSent.get(r.user_id as string);
+    if (!prev || (r.sent_on as string) > prev) lastSent.set(r.user_id as string, r.sent_on as string);
+  }
+  const candidates = ((profiles ?? []) as ProfileRow[]).filter((p) => (lastSent.get(p.id) ?? '') < start.monthly || (lastSent.get(p.id) ?? '') < start.weekly);
+  if (!candidates.length) return Response.json({ sent: 0 });
+
+  const todo: { profile: ProfileRow; member: boolean }[] = [];
+  for (let i = 0; i < candidates.length; i += BATCH) {
+    const rows = await Promise.all(candidates.slice(i, i + BATCH).map(async (profile) => ({ profile, member: await isMember(admin, profile.id) })));
+    for (const r of rows) if ((lastSent.get(r.profile.id) ?? '') < start[digestKind(r.member)]) todo.push(r);
+  }
   if (!todo.length) return Response.json({ sent: 0 });
 
   const emails = new Map<string, string>();
@@ -35,16 +53,24 @@ export async function GET(req: Request) {
     if (data.users.length < 1000) break;
   }
 
-  const sky = await skyNow();
+  // The sky is the same for everyone, so work it out once per kind of mail.
+  const skies = new Map<DigestKind, Promise<PeriodSky>>();
+  const skyFor = (kind: DigestKind) => {
+    if (!skies.has(kind)) skies.set(kind, periodSky(start[kind], periodDays(kind, start[kind])));
+    return skies.get(kind)!;
+  };
+  let lastWeek: Promise<Awaited<ReturnType<typeof skyNow>>> | null = null;
+  const lastWeekSky = () => (lastWeek ??= skyNow(new Date(new Date(`${start.weekly}T12:00:00Z`).getTime() - 3.5 * 86400000)));
+
   let ok = 0; const failed: string[] = [];
   for (let i = 0; i < todo.length; i += BATCH) {
-    await Promise.all(todo.slice(i, i + BATCH).map(async (profile) => {
+    await Promise.all(todo.slice(i, i + BATCH).map(async ({ profile, member }) => {
       const to = emails.get(profile.id);
       if (!to) return;
       try {
-        const member = await isMember(admin, profile.id);
-        const natal = member ? await natalChart(profile) : null;
-        const digest = await buildDigest({ profile, userId: profile.id, member, natal, sky, appUrl: APP_URL });
+        const kind = digestKind(member);
+        const [period, natal, last] = await Promise.all([skyFor(kind), member ? natalChart(profile) : null, member ? lastWeekSky() : null]);
+        const digest = await buildDigest({ profile, userId: profile.id, member, natal, period, lastWeek: last, appUrl: APP_URL });
         const manage = `${profile.locale === 'nl' ? `${APP_URL}/nl` : APP_URL}/account`;
         const res = await fetch('https://api.resend.com/emails', {
           method: 'POST',

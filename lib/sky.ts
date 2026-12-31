@@ -1,4 +1,4 @@
-// Server-side helpers shared by Ask the Bird and the daily digest:
+// Server-side helpers shared by Ask the Bird and the monthly digest:
 // a person's natal chart, today's sky, personal transits and the card of the day.
 import type { Chart, PointKey, Position } from './chart-types';
 import type { PersonRow, ProfileRow } from './people';
@@ -79,7 +79,43 @@ export function moonPhase(sky: Chart): { key: string; angle: number } {
   return { key: names[Math.round(angle / 45) % 8], angle };
 }
 
-/** The same card all day for one person, a different one tomorrow. */
+export interface MoonEvent { kind: 'new' | 'full'; date: string; sign: Position['sign'] }
+export interface PeriodSky { start: string; days: number; mid: Chart; moons: MoonEvent[] }
+
+const amsterdamDate = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(d);
+
+/**
+ * The sky for a stretch of days starting at "YYYY-MM-DD" (a week or a calendar month): the chart for
+ * its middle (for transits) and the dates and signs of its new and full Moons, found by sampling every
+ * day at noon UTC and interpolating where the Sun-Moon angle passes 0° and 180°.
+ */
+export async function periodSky(start: string, days: number): Promise<PeriodSky> {
+  const [y, m, d] = start.split('-').map(Number);
+  const end = new Date(Date.UTC(y, m - 1, d + days - 1)).toISOString().slice(0, 10);
+  const times = Array.from({ length: days + 2 }, (_, i) => new Date(Date.UTC(y, m - 1, d - 1 + i, 12)));
+  const charts = await Promise.all(times.map((t) => skyNow(t)));
+  const lon = (c: Chart, k: PointKey) => c.points.find((p) => p.key === k)!.longitude;
+  const signs = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'] as const;
+  const moons: MoonEvent[] = [];
+  for (let i = 0; i + 1 < charts.length; i++) {
+    const a0 = moonPhase(charts[i]).angle;
+    let a1 = moonPhase(charts[i + 1]).angle;
+    if (a1 < a0) a1 += 360;
+    for (const [kind, target] of [['new', 360], ['full', 180]] as const) {
+      if (!(a0 < target && a1 >= target)) continue;
+      const f = (target - a0) / (a1 - a0);
+      const date = amsterdamDate(new Date(times[i].getTime() + f * 86400000));
+      if (date < start || date > end) continue;
+      const m0 = lon(charts[i], 'moon');
+      let m1 = lon(charts[i + 1], 'moon');
+      if (m1 < m0) m1 += 360;
+      moons.push({ kind, date, sign: signs[Math.floor(((m0 + f * (m1 - m0)) % 360) / 30)] });
+    }
+  }
+  return { start, days, mid: charts[1 + Math.floor(days / 2)], moons };
+}
+
+/** The same card all day for one person, a different one tomorrow. Pass "YYYY-MM" for a card of the month. */
 export function cardOfTheDay(userId: string, day = new Date().toISOString().slice(0, 10)): Card {
   let h = 2166136261;
   for (const ch of `${userId}:${day}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
