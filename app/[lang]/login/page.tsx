@@ -17,7 +17,6 @@ export default async function LoginPage({ params, searchParams }: { params: Prom
   return (
     <main>
       <section className="hero">
-        <div className="eyebrow">{t.nav.account}</div>
         <h1>{ctx?.title ?? t.acct.loginTitle}</h1>
         <p className="lead">{ctx?.lead ?? t.acct.loginLead}</p>
       </section>

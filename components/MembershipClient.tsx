@@ -105,6 +105,7 @@ export default function MembershipClient({ lang, t, row, open, welcome, canceled
           </div>
         ))}
       </div>
+      {error && <p className="error mem-center">{error}</p>}
       {!open && <p className="hint mem-center">{m.unavailable}</p>}
       <p className="hint mem-center">
         {m.vatNote} {m.termsLine} <a href={localePath(lang, '/terms')}>{m.terms}</a> {m.and} <a href={localePath(lang, '/privacy')}>{m.privacy}</a>.
