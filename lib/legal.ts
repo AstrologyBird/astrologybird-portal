@@ -7,5 +7,5 @@ export const COMPANY = {
   kvk: process.env.NEXT_PUBLIC_COMPANY_KVK || '',
   vat: process.env.NEXT_PUBLIC_COMPANY_VAT || '',
   address: process.env.NEXT_PUBLIC_COMPANY_ADDRESS || '',
-  updated: '3 December 2026',
+  updated: '31 December 2026',
 };

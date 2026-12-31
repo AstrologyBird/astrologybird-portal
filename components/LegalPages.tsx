@@ -101,11 +101,13 @@ export function Privacy({ lang }: { lang: Locale }) {
         <li><strong>Anthropic</strong>: the AI model behind the Bird. Your question, your chart and today&apos;s sky are sent to it to write the answer. Club chat messages are also sent to it for the house-rules check. Under Anthropic&apos;s commercial terms this data is not used to train its models.</li>
         <li><strong>Stripe</strong>: payments and invoices.</li>
         <li><strong>Resend</strong>: sending sign-in links and the AstrologyBird e-mail.</li>
+        <li><strong>Google</strong> (Tag Manager and Analytics): visit statistics, only after you agree in the cookie notice.</li>
       </ul>
       <p>Some of these companies are based in the United States. Where data leaves the EU, it is protected by the EU-US Data Privacy Framework or the European Commission&apos;s standard contractual clauses. We never sell your data and we do not use advertising trackers.</p>
 
       <h2>Cookies</h2>
-      <p>We only use the cookies needed to keep you signed in. No tracking or advertising cookies, so there is no cookie banner.</p>
+      <p>We use the cookies needed to keep you signed in, and one cookie that remembers your cookie choice. Only if you say yes, we also load Google Tag Manager and Google Analytics to count visits and see which pages are used. Those set their own cookies (_ga) and send your IP address, browser and the page address to Google. We do not load Google on your account, the Bird, the club chat or sign-in pages, or on pages whose address contains a saved chart, so your birth details, chats and e-mail never go to Google. We use no advertising cookies.</p>
+      <p>You can change your choice at any time: <a href="?cookies=open">cookie settings</a>.</p>
 
       <h2>How long</h2>
       <p>Account data stays until you delete it or your account. Deleting your account removes your birth details, saved people, Bird conversations and club chat messages. Payment records are kept for 7 years.</p>
