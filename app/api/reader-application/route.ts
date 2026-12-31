@@ -21,6 +21,9 @@ const TO = (process.env.READER_APPLICATION_TO || 'info@astrologybird.com,daphned
 const FROM = process.env.FORM_FROM || 'AstrologyBird <info@astrologybird.com>';
 const MIN_SECONDS = 8;
 const MAX_SECONDS = 6 * 60 * 60;
+// Spam services seen so far. Extra domains can be added in Vercel as BLOCKED_EMAIL_DOMAINS (comma separated).
+const BLOCKED_DOMAINS = ['thereisnomoat.fyi', ...(process.env.BLOCKED_EMAIL_DOMAINS || '').split(',')]
+  .map((s) => s.trim().toLowerCase()).filter(Boolean);
 const CRAFTS = ['Astrology', 'Tarot', 'Oracle', 'Coaching', 'Shadow work', 'Other'];
 const LANGUAGES = ['EN', 'NL', 'ES', 'DE', 'FR', 'PT', 'Other'];
 
@@ -136,7 +139,11 @@ export async function POST(req: Request) {
   if (invalid) return json(req, { error: 'invalid' }, 400);
 
   // Spam patterns that a reader would never send.
+  const domain = a.email.split('@')[1] || '';
   const spammy =
+    BLOCKED_DOMAINS.some((d) => domain === d || domain.endsWith(`.${d}`)) ||
+    // Marketing bots paste tracked links; a reader typing their own site doesn't.
+    /[?&]utm_[a-z]+=/i.test(a.website + ' ' + a.sample) ||
     urlCount(a.name) > 0 || /[<>]/.test(a.name + a.timezone + a.social) || urlCount(a.about) > 3 ||
     /\b(viagra|casino|crypto|bitcoin|forex|loan|seo services|backlinks?|porn)\b/i.test(`${a.name} ${a.about}`);
   if (spammy) return fake();
