@@ -11,6 +11,7 @@ import { supabaseBrowser } from '../lib/supabase/browser';
 import { ACCOUNTS_OPEN } from '../lib/supabase/config';
 import PlaceSearch from './PlaceSearch';
 import ChartWheel from './ChartWheel';
+import ClubCta from './ClubCta';
 
 const STORAGE_KEY = 'astrologybird:last-chart-input';
 const HARMONY = new Set(['trine', 'sextile']);
@@ -175,6 +176,8 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
               ))}
             </div>
           )}
+
+          {!fromAccount && <ClubCta lang={lang} t={t} waitlistUrl={waitlistUrl} />}
 
           <div className="grid-2">
             <section className="card">

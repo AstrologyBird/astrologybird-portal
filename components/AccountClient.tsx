@@ -125,6 +125,7 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
           </button>
           {hasProfile && <a className="btn btn-ghost" href={`${localePath(lang)}?me=1`}>{t.acct.myChart}</a>}
           {hasProfile && <a className="btn btn-ghost" href={localePath(lang, '/bird')}>✦ {t.bird.nav}</a>}
+          {hasProfile && <a className="btn btn-ghost" href={localePath(lang, '/constellation')}>{t.con.nav}</a>}
           {profileState === 'error' && <span className="error">{t.form.errorGeneric}</span>}
         </div>
       </form>

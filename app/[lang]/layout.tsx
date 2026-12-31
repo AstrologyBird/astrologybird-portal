@@ -53,8 +53,7 @@ export default async function LangLayout({ children, params }: { children: React
               items={[
                 { path: '/', label: t.nav.chart },
                 { path: '/relationship', label: t.nav.relationship },
-                ...(ACCOUNTS_OPEN ? [{ path: '/constellation', label: t.con.nav }, { path: '/bird', label: t.bird.nav }, { path: '/club', label: t.lounge.nav }] : []),
-                ...(ACCOUNTS_OPEN && process.env.STRIPE_PRICE_MONTHLY ? [{ path: '/membership', label: t.mem.nav }] : []),
+                ...(ACCOUNTS_OPEN ? [{ path: '/club', label: t.lounge.nav }] : []),
               ]}
             />
             {ACCOUNTS_OPEN && <AccountLink lang={lang} t={t} />}
