@@ -35,18 +35,42 @@ export default function MembershipClient({ lang, t, row, open, welcome }: {
   };
 
   const active = row && ['active', 'trialing', 'past_due'].includes(row.status);
-  if (active && row) {
-    const date = row.current_period_end ? new Date(row.current_period_end).toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+  if ((active && row) || welcome) {
+    const h = m.home;
+    const date = row?.current_period_end ? new Date(row.current_period_end).toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
     return (
-      <section className="card mem-active">
-        {welcome && <p className="mem-welcome">{m.welcome}</p>}
-        <h2>{m.activeTitle}</h2>
-        <p>{row.plan ? m.activePlan[row.plan] : ''}</p>
-        {row.status === 'past_due' ? <p className="error">{m.pastDue}</p> : date && <p className="hint">{m.renews.replace('{date}', date)}</p>}
-        {row.stripe_customer_id && (
-          <button type="button" className="btn btn-ghost" disabled={busy !== null} onClick={() => post('/api/billing', { lang }, 'portal')}>
-            {busy === 'portal' ? m.redirecting : m.manage}
-          </button>
+      <section className="mem-home">
+        <div className="eyebrow">{t.mem.eyebrow}</div>
+        <h1>{welcome ? h.welcomeTitle : h.title}</h1>
+        {!active && <p className="hint">{h.unlocking}</p>}
+        {row?.status === 'past_due' && <p className="error">{m.pastDue}</p>}
+        <p className="mem-home-lead">{h.lead}</p>
+        <div className="mem-home-ctas">
+          <a className="card mem-home-cta" href={localePath(lang, '/club')}>
+            <span className="mem-home-clock" aria-hidden="true">11:00<small>PM</small></span>
+            <h2>{h.club.title}</h2>
+            <p>{h.club.text}</p>
+            <span className="btn">{h.club.cta}</span>
+          </a>
+          <a className="card mem-home-cta" href={localePath(lang, '/bird')}>
+            <span className="mem-home-clock" aria-hidden="true">✦</span>
+            <h2>{h.bird.title}</h2>
+            <p>{h.bird.text}</p>
+            <span className="btn">{h.bird.cta}</span>
+          </a>
+        </div>
+        {active && row && (
+          <p className="hint mem-home-plan">
+            {row.plan ? m.activePlan[row.plan] : ''}{date && row.status !== 'past_due' ? ` · ${m.renews.replace('{date}', date)}` : ''}
+            {row.stripe_customer_id && (
+              <>
+                {' · '}
+                <button type="button" className="linklike" disabled={busy !== null} onClick={() => post('/api/billing', { lang }, 'portal')}>
+                  {busy === 'portal' ? m.redirecting : m.manage}
+                </button>
+              </>
+            )}
+          </p>
         )}
         {error && <p className="error" role="alert">{error}</p>}
       </section>
@@ -56,7 +80,6 @@ export default function MembershipClient({ lang, t, row, open, welcome }: {
   const plans: Plan[] = ['yearly', 'monthly'];
   return (
     <section className="mem">
-      {welcome && <p className="card mem-welcome">{m.welcome}</p>}
       <ul className="mem-perks">
         {m.perks.map((p) => <li key={p}>{p}</li>)}
       </ul>
