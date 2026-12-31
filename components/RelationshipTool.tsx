@@ -101,6 +101,7 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
       const pa = options.find((o) => o.key === params.get('a'));
       const pb = options.find((o) => o.key === params.get('b'));
       if (pa) setA({ ...pa.input });
+      else if (!params.get('a') && list.me?.place) setA({ ...list.me }); // you are always person A by default
       if (pb) setB({ ...pb.input });
       if (pa && pb) setAutoRun(true);
     });
