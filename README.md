@@ -2,7 +2,7 @@
 
 The account portal for **app.astrologybird.com**. The marketing site stays on Framer
 (astrologybird.com); this app is where visitors calculate charts and, later, keep
-their account, saved charts, daily digest, readings and After Dark videos.
+their account, saved charts, the monthly e-mail (weekly recap for members), readings and After Dark videos.
 
 English lives at `/`, Dutch at `/nl`.
 

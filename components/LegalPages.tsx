@@ -27,7 +27,7 @@ export function Terms({ lang }: { lang: Locale }) {
       <p>You must be 16 or older to create an account.</p>
 
       <h2>3. Ask the Bird is an AI</h2>
-      <p>Ask the Bird and the notes in the daily digest are written by artificial intelligence, not by a person. The AI can be wrong or incomplete. Read its answers as a mirror to think with, not as the truth about you or anyone else.</p>
+      <p>Ask the Bird and the notes in the AstrologyBird e-mail are written by artificial intelligence, not by a person. The AI can be wrong or incomplete. Read its answers as a mirror to think with, not as the truth about you or anyone else.</p>
 
       <h2>4. Your account</h2>
       <p>You sign in with a link sent to your e-mail address. Keep access to that mailbox safe. Only save other people&apos;s birth details if you have a good reason to and they would not object. You can delete people, your birth details and your account at any time.</p>
@@ -89,7 +89,7 @@ export function Privacy({ lang }: { lang: Locale }) {
       <h2>Why we may use it</h2>
       <ul>
         <li>To provide your account, charts, the Bird and the membership you asked for (performance of a contract).</li>
-        <li>To send the daily digest, only when you switch it on (consent, which you can withdraw in your account).</li>
+        <li>To send the AstrologyBird e-mail (monthly, or a weekly recap for members), only when you switch it on (consent, which you can withdraw in your account).</li>
         <li>To keep the service safe and working (legitimate interest).</li>
         <li>To keep payment records for 7 years, as Dutch tax law requires (legal obligation).</li>
       </ul>
@@ -100,7 +100,7 @@ export function Privacy({ lang }: { lang: Locale }) {
         <li><strong>Vercel</strong>: hosting of the website and its server functions.</li>
         <li><strong>Anthropic</strong>: the AI model behind the Bird. Your question, your chart and today&apos;s sky are sent to it to write the answer. Club chat messages are also sent to it for the house-rules check. Under Anthropic&apos;s commercial terms this data is not used to train its models.</li>
         <li><strong>Stripe</strong>: payments and invoices.</li>
-        <li><strong>Resend</strong>: sending sign-in links and the daily digest.</li>
+        <li><strong>Resend</strong>: sending sign-in links and the AstrologyBird e-mail.</li>
       </ul>
       <p>Some of these companies are based in the United States. Where data leaves the EU, it is protected by the EU-US Data Privacy Framework or the European Commission&apos;s standard contractual clauses. We never sell your data and we do not use advertising trackers.</p>
 

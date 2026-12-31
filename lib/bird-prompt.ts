@@ -19,6 +19,8 @@ Boundaries
 
 export function skyContext(opts: {
   name: string | null; natal: string; transits: string; moonPhase: string; today: string;
+  /** "week" or "month": transits are for the middle of that period and the card is the card of the week or month. */
+  period?: 'day' | 'week' | 'month';
   card: { name: string; title: string; message: string; shadow: string; blackLight: string; question: string };
 }): string {
   return `Today is ${opts.today}. Moon phase: ${opts.moonPhase}.
@@ -26,10 +28,10 @@ export function skyContext(opts: {
 The person${opts.name ? ` (they go by ${opts.name})` : ''} has this birth chart:
 ${opts.natal}
 
-Their personal transits today:
+Their personal transits ${opts.period && opts.period !== 'day' ? `around the middle of this ${opts.period}` : 'today'}:
 ${opts.transits}
 
-Their AstrologyBird card of the day: ${opts.card.name}, "${opts.card.title}".
+Their AstrologyBird card of the ${opts.period ?? 'day'}: ${opts.card.name}, "${opts.card.title}".
 Message: ${opts.card.message}
 Shadow: ${opts.card.shadow}
 Black Light: ${opts.card.blackLight}
