@@ -25,13 +25,17 @@ export default async function MembershipPage({ params, searchParams }: { params:
   const { data: row } = await sb.from('memberships').select('status,plan,current_period_end,stripe_customer_id').eq('user_id', user.id).maybeSingle();
   const open = Boolean(process.env.STRIPE_SECRET_KEY && priceFor('monthly') && priceFor('yearly'));
 
+  const member = welcome === '1' || ['active', 'trialing', 'past_due'].includes((row as MembershipRow | null)?.status ?? '');
+
   return (
     <main>
-      <section className="hero">
-        <div className="eyebrow">{t.mem.eyebrow}</div>
-        <h1>{t.mem.title}</h1>
-        <p className="lead">{t.mem.lead}</p>
-      </section>
+      {!member && (
+        <section className="hero">
+          <div className="eyebrow">{t.mem.eyebrow}</div>
+          <h1>{t.mem.title}</h1>
+          <p className="lead">{t.mem.lead}</p>
+        </section>
+      )}
       <MembershipClient lang={lang} t={t} row={(row as MembershipRow | null) ?? null} open={open} welcome={welcome === '1'} />
     </main>
   );
