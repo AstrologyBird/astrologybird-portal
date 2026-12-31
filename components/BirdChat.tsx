@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { localePath, type Dictionary, type Locale } from '../lib/i18n';
+import { placeLabel, type BirthInput } from '../lib/people';
+import { supabaseBrowser } from '../lib/supabase/browser';
+import BirdMark from './BirdMark';
+import BirthFields from './BirthFields';
 
 interface Msg { role: 'user' | 'assistant'; content: string }
 interface CardInfo { id: string; glyph: string; en: { name: string; title: string; question: string }; nl: { name: string; title: string; question: string } }
@@ -13,13 +17,34 @@ export default function BirdChat({ lang, t, membershipOpen }: { lang: Locale; t:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const [birth, setBirth] = useState<BirthInput>({ name: '', date: '', time: '', timeUnknown: false, place: null });
+  const [setupBusy, setSetupBusy] = useState(false);
+  const [tried, setTried] = useState(false);
 
-  useEffect(() => {
-    fetch('/api/bird').then(async (r) => {
-      if (r.status === 401) { setError(t.bird.signin); return; }
-      setState(await r.json());
-    }).catch(() => setError(t.bird.error));
-  }, [t.bird.signin, t.bird.error]);
+  const load = () => fetch('/api/bird').then(async (r) => {
+    if (r.status === 401) { setError(t.bird.signin); return; }
+    setState(await r.json());
+  }).catch(() => setError(t.bird.error));
+
+  useEffect(() => { load(); }, [t.bird.signin, t.bird.error]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const saveBirth = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!birth.place) { setTried(true); setError(t.form.errorPlace); return; }
+    setError(null);
+    setSetupBusy(true);
+    const sb = supabaseBrowser();
+    const { data: { user } } = await sb.auth.getUser();
+    const p = birth.place;
+    const { error: err } = user ? await sb.from('profiles').update({
+      ...(birth.name.trim() ? { display_name: birth.name.trim() } : {}),
+      birth_date: birth.date, birth_time: birth.timeUnknown || !birth.time ? null : birth.time, time_unknown: birth.timeUnknown,
+      place_name: placeLabel(p), lat: p.lat, lon: p.lon, timezone: p.timezone,
+    }).eq('id', user.id) : { error: new Error('auth') };
+    setSetupBusy(false);
+    if (err) { setError(t.form.errorGeneric); return; }
+    await load();
+  };
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [state?.messages.length, busy]);
 
@@ -65,10 +90,13 @@ export default function BirdChat({ lang, t, membershipOpen }: { lang: Locale; t:
 
   if (!state.hasProfile) {
     return (
-      <div className="card bird-empty">
-        <p>{t.bird.needProfile}</p>
-        <a className="btn" href={localePath(lang, '/account')}>{t.bird.needProfileCta}</a>
-      </div>
+      <form className="card bird-setup" onSubmit={saveBirth}>
+        <h2>{t.bird.setupTitle}</h2>
+        <p className="hint">{t.bird.setupLead}</p>
+        <BirthFields value={birth} set={setBirth} lang={lang} t={t} nameLabel={t.acct.displayName} placeError={tried} />
+        {error && <p className="error" role="alert">{error}</p>}
+        <button className="btn" type="submit" disabled={setupBusy}>{setupBusy ? t.bird.setupSaving : t.bird.setupCta}</button>
+      </form>
     );
   }
 
@@ -93,14 +121,17 @@ export default function BirdChat({ lang, t, membershipOpen }: { lang: Locale; t:
         {state.messages.length === 0 && (
           <div className="bird-suggestions">
             {t.bird.suggestions.map((s) => (
-              <button key={s} type="button" className="btn btn-ghost btn-small" disabled={busy || outOfQuestions} onClick={() => ask(s)}>{s}</button>
+              <button key={s} type="button" className="bird-chip" disabled={busy || outOfQuestions} onClick={() => ask(s)}>{s}</button>
             ))}
           </div>
         )}
         {state.messages.map((m, i) => (
           <div key={i} className={`bird-msg bird-${m.role}`}>
+            {m.role === 'assistant' && <span className="bird-avatar" aria-hidden="true"><BirdMark /></span>}
+            <div className="bird-bubble">
             <span className="bird-who">{m.role === 'user' ? t.bird.you : <>{t.bird.bird} <span className="ai-badge">{t.bird.aiBadge}</span></>}</span>
-            <div className="bird-text">{m.content || (busy && i === state.messages.length - 1 ? <span className="hint">{t.bird.thinking}</span> : null)}</div>
+            <div className="bird-text">{m.content || (busy && i === state.messages.length - 1 ? <span className="bird-dots"><i /><i /><i /></span> : null)}</div>
+            </div>
           </div>
         ))}
         <div ref={endRef} />
@@ -126,7 +157,7 @@ export default function BirdChat({ lang, t, membershipOpen }: { lang: Locale; t:
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input); } }}
           />
-          <button className="btn" type="submit" disabled={busy || !input.trim()}>{t.bird.send}</button>
+          <button className="btn bird-send" type="submit" disabled={busy || !input.trim()}>{t.bird.send} ✦</button>
         </form>
       )}
       <p className="hint bird-meta">

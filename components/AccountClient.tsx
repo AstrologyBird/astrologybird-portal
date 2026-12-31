@@ -4,36 +4,9 @@ import { useEffect, useState } from 'react';
 import { supabaseBrowser } from '../lib/supabase/browser';
 import { localePath, type Dictionary, type Locale } from '../lib/i18n';
 import { PENDING_KEY, inputFromProfile, personColumns, placeFromRow, placeLabel, type BirthInput, type PersonRow, type ProfileRow } from '../lib/people';
-import PlaceSearch from './PlaceSearch';
+import BirthFields from './BirthFields';
 
 const emptyInput: BirthInput = { name: '', date: '', time: '', timeUnknown: false, place: null };
-
-function BirthFields({ value, set, lang, t, nameLabel, extra }: { value: BirthInput; set: (v: BirthInput) => void; lang: Locale; t: Dictionary; nameLabel: string; extra?: React.ReactNode }) {
-  return (
-    <>
-      <label>
-        {nameLabel}
-        <input value={value.name} maxLength={60} onChange={(e) => set({ ...value, name: e.target.value })} />
-      </label>
-      {extra}
-      <div className="form-row">
-        <label>
-          {t.form.date}
-          <input type="date" required min="1800-01-01" max="2399-12-31" value={value.date} onChange={(e) => set({ ...value, date: e.target.value })} />
-        </label>
-        <label>
-          {t.form.time}
-          <input type="time" required={!value.timeUnknown} disabled={value.timeUnknown} value={value.time} onChange={(e) => set({ ...value, time: e.target.value })} />
-        </label>
-      </div>
-      <label className="check">
-        <input type="checkbox" checked={value.timeUnknown} onChange={(e) => set({ ...value, timeUnknown: e.target.checked })} />
-        {t.form.timeUnknown}
-      </label>
-      <PlaceSearch lang={lang} t={t} value={value.place} onChange={(place) => set({ ...value, place })} />
-    </>
-  );
-}
 
 export default function AccountClient({ lang, t, userId, initialProfile, initialPeople }: { lang: Locale; t: Dictionary; userId: string; initialProfile: ProfileRow; initialPeople: PersonRow[] }) {
   const sb = supabaseBrowser();
@@ -48,6 +21,7 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
   const [adding, setAdding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [errorAt, setErrorAt] = useState<'profile' | 'person' | null>(null);
 
   // A guest pressed "save" before signing in: store that chart now.
   useEffect(() => {
@@ -65,7 +39,7 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
 
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (profile.date && !profile.place) { setError(t.form.errorPlace); return; }
+    if (profile.date && !profile.place) { setErrorAt('profile'); setError(t.form.errorPlace); return; }
     setError(null);
     setProfileState('saving');
     const p = profile.place;
@@ -80,10 +54,10 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
 
   const addPerson = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!draft.place) { setError(t.form.errorPlace); return; }
+    if (!draft.place) { setErrorAt('person'); setError(t.form.errorPlace); return; }
     setError(null);
     const { data, error: err } = await sb.from('people').insert({ owner_id: userId, ...personColumns(draft), relation: relation.trim() || null }).select('*').single();
-    if (err || !data) { setError(t.form.errorGeneric); return; }
+    if (err || !data) { setErrorAt('person'); setError(t.form.errorGeneric); return; }
     setPeople((list) => [...list, data as PersonRow]);
     setDraft(emptyInput);
     setRelation('');
@@ -105,12 +79,12 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
         </section>
       )}
       {notice && <div className="notice" role="status">{notice}</div>}
-      {error && <p className="error" role="alert" style={{ textAlign: 'center' }}>{error}</p>}
+      {error && !errorAt && <p className="error" role="alert" style={{ textAlign: 'center' }}>{error}</p>}
 
       <form className="card form" style={{ maxWidth: 'none', margin: 0 }} onSubmit={saveProfile}>
         <h2 style={{ marginBottom: 0 }}>{t.acct.profileTitle}</h2>
         <p className="hint" style={{ margin: 0 }}>{t.acct.profileLead}</p>
-        <BirthFields value={profile} set={(v) => { setProfile(v); setProfileState('idle'); }} lang={lang} t={t} nameLabel={t.acct.displayName} />
+        <BirthFields value={profile} set={(v) => { setProfile(v); setProfileState('idle'); }} lang={lang} t={t} nameLabel={t.acct.displayName} placeError={errorAt === 'profile' && Boolean(error)} />
         <div className="form-row">
           <label>
             {t.acct.language}
@@ -133,6 +107,7 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
           {hasProfile && <a className="btn btn-ghost" href={localePath(lang, '/bird')}>✦ {t.bird.nav}</a>}
           {hasProfile && <a className="btn btn-ghost" href={localePath(lang, '/constellation')}>{t.con.nav}</a>}
           {profileState === 'error' && <span className="error">{t.form.errorGeneric}</span>}
+          {error && errorAt === 'profile' && <span className="error" role="alert">{error}</span>}
         </div>
       </form>
 
@@ -160,7 +135,8 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
         {adding ? (
           <form className="form" style={{ maxWidth: 'none', margin: 0 }} onSubmit={addPerson}>
             <BirthFields value={draft} set={setDraft} lang={lang} t={t} nameLabel={t.form.name.replace(/ \(.*\)/, '')}
-              extra={<label>{t.acct.relation}<input value={relation} maxLength={40} placeholder={t.acct.relationPlaceholder} onChange={(e) => setRelation(e.target.value)} /></label>} />
+              extra={<label>{t.acct.relation}<input value={relation} maxLength={40} placeholder={t.acct.relationPlaceholder} onChange={(e) => setRelation(e.target.value)} /></label>} placeError={errorAt === 'person' && Boolean(error)} />
+            {error && errorAt === 'person' && <p className="error" role="alert">{error}</p>}
             <div style={{ display: 'flex', gap: 12 }}>
               <button className="btn" type="submit">{t.acct.save}</button>
               <button className="btn btn-ghost" type="button" onClick={() => setAdding(false)}>×</button>

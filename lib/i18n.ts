@@ -72,6 +72,10 @@ const en = {
   },
   bird: {
     nav: 'Ask the Bird',
+    setupTitle: 'First, tell the Bird when you were born',
+    setupLead: 'It reads your chart from this. Saved privately to your account, so you only do it once.',
+    setupCta: 'Wake the Bird',
+    setupSaving: 'Waking the Bird…',
     metaTitle: 'Ask the Bird · AstrologyBird',
     eyebrow: 'Ask the Bird',
     title: 'Talk to the stars that know you',
@@ -222,7 +226,8 @@ const en = {
     wholeSign: 'Whole Sign',
     submit: 'Show my chart',
     calculating: 'Reading the sky…',
-    errorPlace: 'Choose a place from the list.',
+    errorPlace: 'Your place of birth is still missing. See the field above.',
+    placeInline: 'Type your city and pick it from the list.',
     errorGeneric: 'Something went wrong. Please try again.',
   },
   result: {
@@ -424,6 +429,11 @@ const en = {
     and: 'and',
     privacy: 'privacy policy',
   },
+  ways: {
+    chat: { tag: 'Real people', title: 'Talk to people', text: 'A live chat with other night owls. No AI in here, just people who are also still awake.', cta: 'Enter the chat' },
+    bird: { tag: 'AI', title: 'Ask the Bird', text: 'Our AI reads your own chart and answers your 11pm question, any time. 3 free questions a month.', cta: 'Ask the Bird' },
+    here: 'You are here',
+  },
   unsub: {
     title: 'You are off the list.',
     text: 'No more AstrologyBird e-mails. Your account and your charts stay exactly where they are.',
@@ -500,6 +510,10 @@ const nl: Dictionary = {
   },
   bird: {
     nav: 'Vraag de Bird',
+    setupTitle: 'Vertel de Bird eerst wanneer je geboren bent',
+    setupLead: 'Daarmee leest hij je horoscoop. Privé bewaard in je account, dus je doet dit maar één keer.',
+    setupCta: 'Maak de Bird wakker',
+    setupSaving: 'De Bird wordt wakker…',
     metaTitle: 'Vraag de Bird · AstrologyBird',
     eyebrow: 'Vraag de Bird',
     title: 'Praat met de sterren die jou kennen',
@@ -650,7 +664,8 @@ const nl: Dictionary = {
     wholeSign: 'Whole Sign',
     submit: 'Toon mijn horoscoop',
     calculating: 'De hemel wordt gelezen…',
-    errorPlace: 'Kies een plaats uit de lijst.',
+    errorPlace: 'Je geboorteplaats ontbreekt nog. Zie het veld hierboven.',
+    placeInline: 'Typ je stad en kies hem uit de lijst.',
     errorGeneric: 'Er ging iets mis. Probeer het opnieuw.',
   },
   result: {
@@ -851,6 +866,11 @@ const nl: Dictionary = {
     terms: 'voorwaarden',
     and: 'en',
     privacy: 'privacyverklaring',
+  },
+  ways: {
+    chat: { tag: 'Echte mensen', title: 'Praat met mensen', text: 'Een live chat met andere nachtvogels. Geen AI, alleen mensen die ook nog wakker zijn.', cta: 'Naar de chat' },
+    bird: { tag: 'AI', title: 'Vraag het de Bird', text: 'Onze AI leest je eigen horoscoop en beantwoordt je 11pm-vraag, wanneer je maar wilt. 3 gratis vragen per maand.', cta: 'Vraag het de Bird' },
+    here: 'Hier ben je nu',
   },
   unsub: {
     title: 'Je staat niet meer op de lijst.',

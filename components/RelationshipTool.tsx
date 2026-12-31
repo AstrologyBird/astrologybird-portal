@@ -24,7 +24,7 @@ const fill = (s: string, a: string, b: string) => s.replace('{a}', a).replace('{
 
 type Saved = { key: string; label: string; input: BirthInput };
 
-function PersonFields({ title, p, set, lang, t, saved }: { title: string; p: Person; set: (p: Person) => void; lang: Locale; t: Dictionary; saved: Saved[] }) {
+function PersonFields({ title, p, set, lang, t, saved, tried }: { title: string; p: Person; set: (p: Person) => void; lang: Locale; t: Dictionary; saved: Saved[]; tried: boolean }) {
   return (
     <div className="card">
       <h3>{title}</h3>
@@ -52,10 +52,10 @@ function PersonFields({ title, p, set, lang, t, saved }: { title: string; p: Per
         </label>
       </div>
       <label className="check">
-        <input type="checkbox" checked={p.timeUnknown} onChange={(e) => set({ ...p, timeUnknown: e.target.checked })} />
+        <input type="checkbox" checked={p.timeUnknown} onChange={(e) => set({ ...p, timeUnknown: e.target.checked, time: e.target.checked ? '' : p.time })} />
         {t.form.timeUnknown}
       </label>
-      <PlaceSearch lang={lang} t={t} value={p.place} onChange={(place) => set({ ...p, place })} />
+      <PlaceSearch lang={lang} t={t} value={p.place} onChange={(place) => set({ ...p, place })} showError={tried} />
     </div>
   );
 }
@@ -77,6 +77,7 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
   const [result, setResult] = useState<Relationship | null>(null);
   const [tab, setTab] = useState<'synastry' | 'composite'>('synastry');
   const [error, setError] = useState<string | null>(null);
+  const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<Saved[]>([]);
   const [autoRun, setAutoRun] = useState(false);
@@ -138,7 +139,7 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
 
   const run = async () => {
     setError(null);
-    if (!a.place || !b.place) { setError(t.form.errorPlace); return; }
+    if (!a.place || !b.place) { setTried(true); setError(t.form.errorPlace); return; }
     setBusy(true);
     const toInput = (p: Person) => ({ name: p.name || undefined, date: p.date, time: p.timeUnknown ? null : p.time, lat: p.place!.lat, lon: p.place!.lon, timezone: p.place!.timezone });
     try {
@@ -167,8 +168,8 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
     <>
       <form onSubmit={submit}>
         <div className="person-grid">
-          <PersonFields title={t.rel.personA} p={a} set={setA} lang={lang} t={t} saved={saved} />
-          <PersonFields title={t.rel.personB} p={b} set={setB} lang={lang} t={t} saved={saved} />
+          <PersonFields title={t.rel.personA} p={a} set={setA} lang={lang} t={t} saved={saved} tried={tried} />
+          <PersonFields title={t.rel.personB} p={b} set={setB} lang={lang} t={t} saved={saved} tried={tried} />
         </div>
         <div className="submit-row">
           {error && <p className="error" role="alert">{error}</p>}

@@ -24,6 +24,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
   const [form, setForm] = useState<FormState>({ name: '', date: '', time: '', timeUnknown: false, place: null, houseSystem: 'placidus' });
   const [chart, setChart] = useState<Chart | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [fromAccount, setFromAccount] = useState(false);
@@ -89,7 +90,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!form.place) { setError(t.form.errorPlace); return; }
+    if (!form.place) { setTried(true); setError(t.form.errorPlace); return; }
     setBusy(true);
     try {
       const c = await calculate(form);
@@ -131,11 +132,11 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
           </label>
         </div>
         <label className="check">
-          <input type="checkbox" checked={form.timeUnknown} onChange={(e) => setForm({ ...form, timeUnknown: e.target.checked })} />
+          <input type="checkbox" checked={form.timeUnknown} onChange={(e) => setForm({ ...form, timeUnknown: e.target.checked, time: e.target.checked ? '' : form.time })} />
           {t.form.timeUnknown}
         </label>
         {!form.timeUnknown && <p className="hint">{t.form.timeHint}</p>}
-        <PlaceSearch lang={lang} t={t} value={form.place} onChange={(place) => setForm((f) => ({ ...f, place }))} />
+        <PlaceSearch lang={lang} t={t} value={form.place} onChange={(place) => setForm((f) => ({ ...f, place }))} showError={tried} />
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn" type="submit" disabled={busy}>{busy ? t.form.calculating : t.form.submit}</button>
       </form>

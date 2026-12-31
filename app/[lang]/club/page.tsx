@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getDictionary, isLocale, localePath } from '../../../lib/i18n';
 import { supabaseServer } from '../../../lib/supabase/server';
 import ClubChat from '../../../components/ClubChat';
+import ClubWays from '../../../components/ClubWays';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +28,7 @@ export default async function ClubPage({ params }: { params: Promise<{ lang: str
         <p className="lead">{t.lounge.lead}</p>
       </section>
       <ClubChat lang={lang} t={t} membershipOpen={Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_MONTHLY)} />
+      <ClubWays lang={lang} t={t} active="chat" />
     </main>
   );
 }
