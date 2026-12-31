@@ -12,8 +12,8 @@ export interface MembershipRow {
 
 type Plan = 'monthly' | 'yearly';
 
-export default function MembershipClient({ lang, t, row, open, welcome }: {
-  lang: Locale; t: Dictionary; row: MembershipRow | null; open: boolean; welcome: boolean;
+export default function MembershipClient({ lang, t, row, open, welcome, canceled = false }: {
+  lang: Locale; t: Dictionary; row: MembershipRow | null; open: boolean; welcome: boolean; canceled?: boolean;
 }) {
   const [waiver, setWaiver] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -83,6 +83,7 @@ export default function MembershipClient({ lang, t, row, open, welcome }: {
   const plans: Plan[] = ['yearly', 'monthly'];
   return (
     <section className="mem">
+      {canceled && <p className="notice mem-center" role="status">{m.canceled}</p>}
       <ul className="mem-perks">
         {m.perks.map((p) => <li key={p}>{p}</li>)}
       </ul>

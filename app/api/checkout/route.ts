@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
       },
     },
     success_url: `${base}/membership?welcome=1`,
-    cancel_url: `${base}/membership`,
+    cancel_url: `${base}/membership?canceled=1`,
     });
   } catch (err) {
     const e = err as { type?: string; code?: string; param?: string; message?: string };
