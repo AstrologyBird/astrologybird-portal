@@ -7,6 +7,9 @@ import { loadSky } from '../../../../lib/constellation-server';
 import ConstellationSky from '../../../../components/ConstellationSky';
 import MembershipClient from '../../../../components/MembershipClient';
 import ClubChat from '../../../../components/ClubChat';
+import ReaderEditor from '../../../../components/ReaderEditor';
+import ReaderProfileView from '../../../../components/ReaderProfileView';
+import { CRAFTS, LANGUAGES, type Reader } from '../../../../lib/readers';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +33,16 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
 
+  if (view === 'reader' || view === 'reader-public') {
+    const r: Reader = {
+      id: '00000000-0000-0000-0000-000000000000', slug: 'luna-reads', display_name: 'Luna Vermeer', tagline: 'Tarot for the decisions you keep postponing',
+      bio: 'I read for people who already know the answer but need to hear it out loud. Sessions are 45 minutes on video, cards on the table, no fortune telling.',
+      photo_url: null, modalities: ['Tarot', 'Astrology'], languages: ['EN', 'NL'], timezone: 'Europe/Amsterdam', booking_url: 'https://example.com/book',
+      price_from_eur: 45, founding: true, bird_certified: false, status: 'draft', submitted_at: null, reviewed_at: null,
+    };
+    if (view === 'reader-public') return <main className="reader-page"><ReaderProfileView r={{ ...r, status: 'listed' }} /></main>;
+    return <main><ReaderEditor token="preview" initial={r} crafts={CRAFTS} languages={LANGUAGES} portal="https://app.astrologybird.com" /></main>;
+  }
   if (view === 'constellation') {
     const sky = await loadSky(PROFILE, PEOPLE, false, t.con.you);
     return <main><section className="hero"><div className="eyebrow">{t.con.eyebrow}</div><h1>{t.con.title}</h1><p className="lead">{t.con.lead}</p></section><ConstellationSky lang={lang} t={t} initial={sky!} /></main>;
