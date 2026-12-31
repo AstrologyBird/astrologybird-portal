@@ -387,3 +387,12 @@ td.sym { font-family: var(--symbol); color: var(--gold); width: 28px; font-size:
 .mem-home-plan{margin-top:10px}
 .linklike{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;cursor:pointer;font:inherit}
 @media (max-width:640px){.mem-home-ctas{grid-template-columns:1fr}}
+
+.club-warning { border-color: var(--tension); display: grid; gap: 6px; padding: 14px 16px; }
+.club-warning strong { color: var(--tension); }
+.club-warning p, .club-support p { margin: 0; color: var(--ivory); font-size: 14px; }
+.club-support { border-color: var(--harmony); display: grid; gap: 6px; padding: 14px 16px; justify-items: start; }
+.club-support strong { color: var(--harmony); }
+.club-rules-box { max-width: 620px; margin: 0 auto; font-size: 14px; color: var(--muted); }
+.club-rules-box summary { cursor: pointer; text-align: center; color: var(--gold); }
+.club-rules-box .club-rules { margin-top: 10px; }

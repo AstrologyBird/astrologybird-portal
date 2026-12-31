@@ -30,6 +30,8 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
   const [sending, setSending] = useState(false);
   const [reporting, setReporting] = useState<number | null>(null);
   const [editing, setEditing] = useState(false);
+  const [warning, setWarning] = useState<string | null>(null);
+  const [support, setSupport] = useState(false);
   const cursor = useRef(0);
   const polls = useRef(0);
   const logRef = useRef<HTMLDivElement>(null);
@@ -99,10 +101,14 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (data.error === 'locked') { setLeft(0); setPoll((p) => p && { ...p, locked: true }); return; }
+        if (data.error === 'warning') { setWarning(c.categories[data.category as keyof typeof c.categories] ?? data.category); return; }
+        if (data.error === 'removed' || data.error === 'banned') { setPoll((p) => p && { ...p, banned: true }); return; }
         setError(c.errors[data.error as keyof typeof c.errors] ?? c.errors.error);
         return;
       }
       setInput('');
+      setWarning(null);
+      if (data.support) setSupport(true);
       stick.current = true;
       setMessages((prev) => (prev.some((m) => m.id === data.id) ? prev : [...prev, { id: data.id, handle: data.handle, sign: data.sign, body, at: data.at, mine: true }]));
     } catch {
@@ -151,7 +157,15 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
     return <JoinForm t={t} current={poll.me} freeNote={poll.member ? null : freeNote}
       onDone={async () => { setEditing(false); await fetchPoll(room, true); }} onCancel={poll.me ? () => setEditing(false) : undefined} />;
   }
-  if (poll.banned) return <p className="card club-center">{c.errors.banned}</p>;
+  if (poll.banned) {
+    return (
+      <div className="card club-locked">
+        <h2>{c.removedTitle}</h2>
+        <p>{c.removed}</p>
+        <p className="hint">{c.heavy}</p>
+      </div>
+    );
+  }
 
   const time = (iso: string) => new Date(iso).toLocaleTimeString(lang === 'nl' ? 'nl-NL' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
   const minutesLeft = left === null ? null : Math.ceil(left / 60);
@@ -221,6 +235,19 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
             ))}
           </div>
 
+          {warning && (
+            <div className="card club-warning" role="alert">
+              <strong>{c.warningTitle}</strong>
+              <p>{c.warning.replace('{rule}', warning)}</p>
+            </div>
+          )}
+          {support && (
+            <div className="card club-support" role="status">
+              <strong>{c.supportTitle}</strong>
+              <p>{c.support}</p>
+              <button type="button" className="linkish" onClick={() => setSupport(false)}>OK</button>
+            </div>
+          )}
           {error && <p className="error" role="alert">{error}</p>}
           {notice && <p className="hint club-center" role="status">{notice}</p>}
 
@@ -240,6 +267,10 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
           ))}
         </p>
       )}
+      <details className="club-rules-box">
+        <summary>{c.showRules}</summary>
+        <ol className="club-rules">{c.rules.map((r) => <li key={r}>{r}</li>)}</ol>
+      </details>
       <p className="hint club-center club-heavy">{c.heavy}</p>
     </div>
   );
