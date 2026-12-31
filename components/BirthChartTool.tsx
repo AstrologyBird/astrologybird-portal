@@ -39,9 +39,13 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
     // ?me=1 or ?person=<id>: open a chart saved in the account.
     const params = new URLSearchParams(window.location.search);
     const ref = params.get('me') ? 'me' : params.get('person');
-    if (ref) {
-      loadSaved(ref).then(async (input) => {
-        if (!input?.place) return;
+    if (ref || !params.get('new')) {
+      // Signed in with birth details saved: "Your chart" opens your own chart straight away.
+      loadSaved(ref ?? 'me').then(async (input) => {
+        if (!input?.place) {
+          if (!ref) { try { const s = localStorage.getItem(STORAGE_KEY); if (s) setForm((f) => ({ ...f, ...JSON.parse(s) })); } catch { /* ignore */ } }
+          return;
+        }
         const next = { ...form, ...input };
         setForm(next);
         setFromAccount(true);
@@ -49,7 +53,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
       });
       return;
     }
-    // Guests keep their last input in this browser only (nothing is stored on a server).
+    // ?new=1, or a guest: keep the last input in this browser only (nothing is stored on a server).
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) setForm((f) => ({ ...f, ...JSON.parse(saved) }));
@@ -116,7 +120,17 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
 
   return (
     <>
-      <form className="form card" onSubmit={submit}>
+      {fromAccount && chart && (
+        <div className="mine-bar">
+          <span>✦ {t.acct.mineBar}</span>
+          <button type="button" className="btn btn-ghost btn-small" onClick={() => {
+            setForm({ name: '', date: '', time: '', timeUnknown: false, place: null, houseSystem: form.houseSystem });
+            setChart(null); setFromAccount(false); setTried(false); setError(null);
+            window.history.replaceState(null, '', `${window.location.pathname}?new=1`);
+          }}>{t.acct.otherChart}</button>
+        </div>
+      )}
+      {!(fromAccount && chart) && <form className="form card" onSubmit={submit}>
         <label>
           {t.form.name}
           <input value={form.name} maxLength={60} placeholder={t.form.namePlaceholder} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -139,7 +153,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
         <PlaceSearch lang={lang} t={t} value={form.place} onChange={(place) => setForm((f) => ({ ...f, place }))} showError={tried} />
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn" type="submit" disabled={busy}>{busy ? t.form.calculating : t.form.submit}</button>
-      </form>
+      </form>}
 
       {chart && (
         <div className="result" ref={resultRef}>
