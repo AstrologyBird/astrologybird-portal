@@ -27,7 +27,10 @@ export default function MembershipClient({ lang, t, row, open, welcome }: {
       const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.url) { window.location.href = data.url; return; }
-      setError(data.error === 'unavailable' ? m.unavailable : data.error === 'waiver' ? m.waiverNeeded : m.error);
+      // Show a short code with the generic message, so a failed checkout can be traced without the logs.
+      const code = data.code || data.error || `http ${res.status}`;
+      setError(data.error === 'unavailable' ? m.unavailable : data.error === 'waiver' ? m.waiverNeeded
+        : data.error === 'signin' ? m.signin : data.error === 'member' ? m.already : `${m.error} (${code})`);
     } catch {
       setError(m.error);
     }

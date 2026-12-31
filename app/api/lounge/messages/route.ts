@@ -1,6 +1,7 @@
 import { supabaseServer } from '../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
 import { FREE_SECONDS, bodyProblem, isRoom, loungeContext, usedSeconds } from '../../../../lib/lounge';
+import { STRIKES_TO_REMOVE, addStrike, checkMessage, mailModeration, stopLink } from '../../../../lib/moderation';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,9 +38,26 @@ export async function POST(req: Request) {
     .order('created_at', { ascending: false }).limit(20);
   if (recent?.length && (Date.now() - new Date(recent[0].created_at).getTime() < 3000 || recent.length >= 20)) return json({ error: 'slow' }, 429);
 
-  const { data, error } = await admin.from('lounge_messages').insert({ room: body!.room, author_id: user.id, body: text }).select('id,created_at').single();
+  // House rules: a clear violation is blocked and counts as a strike (see lib/moderation.ts).
+  const room = body!.room as string;
+  const verdict = await checkMessage(text);
+  if (verdict !== 'ok' && verdict !== 'distress') {
+    const strikes = await addStrike(admin, user.id, verdict, room, text);
+    if (strikes >= STRIKES_TO_REMOVE) {
+      await admin.from('lounge_members').update({ banned_at: new Date().toISOString() }).eq('user_id', user.id);
+      const { data: sub } = await admin.from('memberships').select('stripe_subscription_id,status').eq('user_id', user.id).maybeSingle();
+      const paying = Boolean(sub?.stripe_subscription_id && ['active', 'trialing', 'past_due'].includes(sub.status));
+      await mailModeration({ kind: 'removed', handle: me.handle, room, body: text, category: verdict, strikes, stop: paying ? stopLink(user.id) : null });
+      return json({ error: 'removed', category: verdict }, 403);
+    }
+    await mailModeration({ kind: 'warning', handle: me.handle, room, body: text, category: verdict, strikes });
+    return json({ error: 'warning', category: verdict }, 422);
+  }
+
+  const { data, error } = await admin.from('lounge_messages').insert({ room, author_id: user.id, body: text }).select('id,created_at').single();
   if (error || !data) return json({ error: 'save' }, 500);
-  return json({ id: data.id, at: data.created_at, handle: me.handle, sign: me.sign });
+  if (verdict === 'distress') await mailModeration({ kind: 'distress', handle: me.handle, room, body: text });
+  return json({ id: data.id, at: data.created_at, handle: me.handle, sign: me.sign, support: verdict === 'distress' });
 }
 
 /** Take back your own message: ?id=123 */

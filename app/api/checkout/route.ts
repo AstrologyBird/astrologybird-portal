@@ -27,7 +27,12 @@ export async function POST(req: NextRequest) {
 
   if (await isMember(sb, user.id)) return NextResponse.json({ error: 'member' }, { status: 409 });
 
-  const { data: row } = await admin.from('memberships').select('stripe_customer_id').eq('user_id', user.id).maybeSingle();
+  const { data: row, error: dbError } = await admin.from('memberships').select('stripe_customer_id').eq('user_id', user.id).maybeSingle();
+  // A wrong SUPABASE_SECRET_KEY shows up here; the webhook would fail on it later, so stop now.
+  if (dbError) {
+    console.error('checkout: memberships lookup failed', dbError.code, dbError.message);
+    return NextResponse.json({ error: 'db', code: dbError.code || 'db' }, { status: 500 });
+  }
   const waiverAt = new Date().toISOString();
   const base = `${appUrl()}${lang === 'nl' ? '/nl' : ''}`;
 
@@ -60,7 +65,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     const e = err as { type?: string; code?: string; param?: string; message?: string };
     console.error('stripe checkout failed', e.type, e.code, e.param, e.message);
-    return NextResponse.json({ error: 'stripe' }, { status: 502 });
+    return NextResponse.json({ error: 'stripe', code: e.code || e.type || 'unknown' }, { status: 502 });
   }
   return NextResponse.json({ url: session.url });
 }

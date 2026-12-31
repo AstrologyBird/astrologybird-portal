@@ -49,7 +49,7 @@ export function Terms({ lang }: { lang: Locale }) {
 
       <h2>8. Fair use</h2>
       <p>Do not misuse the service: no attempts to break in, scrape it at scale, resell access or use the Bird to harm others. We may suspend accounts that do.</p>
-      <p>The {CLUB} chat is for people aged 18 and older and has house rules: be kind, share no links or contact details, no selling, nothing sexual. Others see only the name you choose there and, if you want, one sign. Never share your own or anyone else&apos;s full name or birth details in the chat. We may remove messages and keep people out of the chat when they break the house rules or when we receive reports. Free accounts get a guest pass of limited minutes; members can stay as long as they like.</p>
+      <p>The {CLUB} chat is for people aged 18 and older and has house rules: be kind, share no links or contact details, no selling, nothing sexual. Others see only the name you choose there and, if you want, one sign. Never share your own or anyone else&apos;s full name or birth details in the chat. Every message is checked automatically, partly with AI, before it is posted. A message with hate or discrimination, threats or bullying, sexual content, drugs or illegal trade, advertising or scams, or someone else&apos;s private details is blocked and stored, and you get one warning. The second time, you lose access to the chat straight away and we may end your membership at the end of the period you paid for, without a refund for that period. We also remove messages and keep people out when we receive reports. A message in which someone says they are not safe is never punished; we show where to find help. Free accounts get a guest pass of limited minutes; members can stay as long as they like.</p>
 
       <h2>9. Our work</h2>
       <p>The AstrologyBird deck, card art, texts, videos and the Bird are ours. You may share screenshots and your own charts for personal use. The chart engine is open source under the AGPL-3.0 licence.</p>
@@ -81,7 +81,7 @@ export function Privacy({ lang }: { lang: Locale }) {
         <li><strong>E-mail address and name</strong>, to sign you in and address you.</li>
         <li><strong>Your birth date, time and place</strong>, and those of people you save, to calculate charts, relationships and Your Constellation.</li>
         <li><strong>Your conversations with the Bird</strong>, so the conversation can continue and to count free questions.</li>
-        <li><strong>The club chat</strong>: the name and sign you chose there, your messages, the minutes you spent there, and the reports and blocks you made. Other people only see your chosen name, sign and messages, never your e-mail, real name or birth details. Reported messages are read by us to keep the chat safe.</li>
+        <li><strong>The club chat</strong>: the name and sign you chose there, your messages, the minutes you spent there, and the reports and blocks you made. Other people only see your chosen name, sign and messages, never your e-mail, real name or birth details. Reported messages are read by us to keep the chat safe. Each message is sent to Anthropic&apos;s AI for a house-rules check before it is posted; blocked messages and warnings are kept so the two-strike rule can work.</li>
         <li><strong>Digest settings</strong> and which days a digest was sent.</li>
         <li><strong>Membership details</strong>: plan, status, renewal date, Stripe customer number and the moment you asked for immediate access. We never see or store your card or bank details.</li>
       </ul>
@@ -98,7 +98,7 @@ export function Privacy({ lang }: { lang: Locale }) {
       <ul>
         <li><strong>Supabase</strong>: database and sign-in, stored in the EU (Ireland).</li>
         <li><strong>Vercel</strong>: hosting of the website and its server functions.</li>
-        <li><strong>Anthropic</strong>: the AI model behind the Bird. Your question, your chart and today&apos;s sky are sent to it to write the answer. Under Anthropic&apos;s commercial terms this data is not used to train its models.</li>
+        <li><strong>Anthropic</strong>: the AI model behind the Bird. Your question, your chart and today&apos;s sky are sent to it to write the answer. Club chat messages are also sent to it for the house-rules check. Under Anthropic&apos;s commercial terms this data is not used to train its models.</li>
         <li><strong>Stripe</strong>: payments and invoices.</li>
         <li><strong>Resend</strong>: sending sign-in links and the daily digest.</li>
       </ul>

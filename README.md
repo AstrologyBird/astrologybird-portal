@@ -81,7 +81,14 @@ redirect URLs `https://app.astrologybird.com/**`, `https://*-astrology-bird.verc
   (reason list) and block (both ways invisible). Three reports, or one "might be under 18", hide a message for
   everyone. Every report is mailed to `LOUNGE_REPORTS_TO` (default info@astrologybird.com) via Resend.
   To keep someone out: set `banned_at` on their row in `lounge_members`.
-- The tables (`supabase/migrations/20261228130000_lounge_chat.sql`) have RLS on and no policies; only the API routes
+- House rules (`lib/moderation.ts`): each message is checked by Claude (`MODERATION_MODEL`, default `claude-sonnet-5-6`)
+  before it is posted. Hate, threats/bullying, sexual content, drugs/illegal trade, ads/scams or someone else's private details:
+  blocked, stored in `lounge_strikes`, mailed to `LOUNGE_REPORTS_TO`. Strike 1 is a warning. Strike 2 removes the person from the
+  chat at once (`banned_at`), and the mail carries a signed link (`/api/lounge/moderate`, 14 days) that stops their Stripe
+  subscription at the end of the paid period. The membership only stops when AstrologyBird clicks it. A message where someone says
+  they are not safe gets no strike: it is posted, the writer sees 113 / findahelpline.com, and AstrologyBird gets a mail.
+  If the AI check is down or `ANTHROPIC_API_KEY` is missing, messages go through (only the link/contact filter applies).
+- The tables (`supabase/migrations/20261228130000_lounge_chat.sql`, `20261231120000_lounge_strikes.sql`) have RLS on and no policies; only the API routes
   under `/api/lounge` touch them, with `SUPABASE_SECRET_KEY`.
 - The club name lives in one place: `CLUB` in `lib/i18n.ts`.
 
