@@ -1,6 +1,6 @@
 import { supabaseServer } from '../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
-import { FREE_SECONDS, bodyProblem, isRoom, loungeContext, usedSeconds } from '../../../../lib/lounge';
+import { FREE_SECONDS, blockedIds, bodyProblem, dmFor, isRoom, loungeContext, otherOf, usedSeconds } from '../../../../lib/lounge';
 import { STRIKES_TO_REMOVE, addStrike, checkMessage, mailModeration, stopLink } from '../../../../lib/moderation';
 
 export const dynamic = 'force-dynamic';
@@ -16,13 +16,14 @@ async function session() {
   return { sb, admin, user } as const;
 }
 
-/** Post a message to a room. */
+/** Post a message to a room ({ room, body }) or to a private chat ({ dm, body }). */
 export async function POST(req: Request) {
   const s = await session();
   if ('error' in s) return s.error;
   const { sb, admin, user } = s;
-  const body = await req.json().catch(() => null) as { room?: unknown; body?: unknown } | null;
-  if (!isRoom(body?.room)) return json({ error: 'room' }, 400);
+  const body = await req.json().catch(() => null) as { room?: unknown; dm?: unknown; body?: unknown } | null;
+  const dmId = body?.dm === undefined ? 0 : Number(body.dm);
+  if (!dmId && !isRoom(body?.room)) return json({ error: 'room' }, 400);
   const text = typeof body?.body === 'string' ? body.body.trim().replace(/\n{3,}/g, '\n\n') : '';
   const problem = bodyProblem(text);
   if (problem) return json({ error: problem }, 400);
@@ -32,6 +33,14 @@ export async function POST(req: Request) {
   if (me.banned_at) return json({ error: 'banned' }, 403);
   if (!member && usedSeconds(me) >= FREE_SECONDS) return json({ error: 'locked' }, 402);
 
+  // A private chat: only its two people, only once accepted, and never after a block.
+  const dm = dmId ? await dmFor(admin, user.id, dmId) : null;
+  if (dmId) {
+    if (!dm || dm.status !== 'accepted') return json({ error: 'gone' }, 410);
+    const { hidden } = await blockedIds(admin, user.id);
+    if (hidden.has(otherOf(dm, user.id))) return json({ error: 'gone' }, 410);
+  }
+
   // Slow down floods: one message per 3 seconds, 20 per 5 minutes.
   const { data: recent } = await admin.from('lounge_messages').select('created_at')
     .eq('author_id', user.id).gte('created_at', new Date(Date.now() - 5 * 60_000).toISOString())
@@ -39,7 +48,7 @@ export async function POST(req: Request) {
   if (recent?.length && (Date.now() - new Date(recent[0].created_at).getTime() < 3000 || recent.length >= 20)) return json({ error: 'slow' }, 429);
 
   // House rules: a clear violation is blocked and counts as a strike (see lib/moderation.ts).
-  const room = body!.room as string;
+  const room = dm ? 'dm' : body!.room as string;
   const verdict = await checkMessage(text);
   if (verdict !== 'ok' && verdict !== 'distress') {
     const strikes = await addStrike(admin, user.id, verdict, room, text);
@@ -54,10 +63,11 @@ export async function POST(req: Request) {
     return json({ error: 'warning', category: verdict }, 422);
   }
 
-  const { data, error } = await admin.from('lounge_messages').insert({ room, author_id: user.id, body: text }).select('id,created_at').single();
+  const { data, error } = await admin.from('lounge_messages').insert({ room, dm_id: dm?.id ?? null, author_id: user.id, body: text }).select('id,created_at').single();
   if (error || !data) return json({ error: 'save' }, 500);
+  if (dm) await admin.from('lounge_dms').update({ last_at: data.created_at, last_by: user.id, ...(dm.a_id === user.id ? { a_read_at: data.created_at } : { b_read_at: data.created_at }) }).eq('id', dm.id);
   if (verdict === 'distress') await mailModeration({ kind: 'distress', handle: me.handle, room, body: text });
-  return json({ id: data.id, at: data.created_at, handle: me.handle, sign: me.sign, support: verdict === 'distress' });
+  return json({ id: data.id, at: data.created_at, handle: me.handle, sign: me.sign, placements: me.placements ?? [], support: verdict === 'distress' });
 }
 
 /** Take back your own message: ?id=123 */

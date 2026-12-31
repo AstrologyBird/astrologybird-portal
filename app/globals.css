@@ -347,6 +347,30 @@ td.sym { font-family: var(--symbol); color: var(--gold); width: 28px; font-size:
 .club-msg:hover .club-actions, .club-msg:focus-within .club-actions { opacity: 1; }
 .club-body { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ivory); margin-top: 2px; }
 .club-report { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
+/* Club profile placements and private chats */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.club-chips { display: inline-flex; gap: 2px; margin-right: 4px; }
+.club-chips .club-sign { margin-right: 3px; letter-spacing: -0.04em; }
+.club-more { font-size: 11px; color: var(--quiet); margin-right: 5px; align-self: center; }
+.club-name { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted rgba(240, 211, 138, 0.5); text-underline-offset: 3px; }
+.club-name:hover, .club-name[aria-expanded='true'] { color: var(--gold); }
+.club-profile { margin-top: 10px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; background: rgba(11, 16, 38, 0.5); font-size: 14px; }
+.club-profile ul { list-style: none; padding: 0; margin: 8px 0 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px 14px; color: var(--muted); }
+.club-private { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 4px; font-size: 14px; }
+.club-private-title { color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; font-weight: 600; margin-right: 4px; }
+.club-dm { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(26, 37, 71, 0.6); color: var(--ivory); font: inherit; cursor: pointer; }
+.club-dm[aria-pressed='true'] { border-color: var(--gold); color: var(--gold); }
+.club-dm .club-dot { margin-right: 0; }
+.club-dm-ask { cursor: default; border-color: var(--gold); flex-wrap: wrap; }
+.club-dm-sent { cursor: default; color: var(--muted); }
+.club-dm-sent em { color: var(--quiet); font-size: 12px; }
+.club-dm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.club-dm-head .club-actions { margin-left: auto; display: flex; gap: 12px; opacity: 1; }
+.club-placements { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0; display: grid; gap: 10px; }
+.club-placements legend { padding: 0 6px; color: var(--ivory); }
+.club-placements .hint { margin: 0; }
+.club-placement-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); }
+.club-placement-row select { flex: 1 1 140px; }
 .club-locked { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 36px 24px; }
 .club-locked h2 { margin: 0; }
 .club-locked p { margin: 0; color: var(--muted); max-width: 520px; }
