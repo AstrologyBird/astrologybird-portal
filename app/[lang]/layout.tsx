@@ -8,6 +8,13 @@ import '../globals.css';
 
 const SITE = 'https://www.astrologybird.com';
 
+// Google Tag Manager loads from /consent.js, and only after the visitor says yes.
+// It never loads on pages with account data, chat or sign-in, or with ids in the URL.
+const CONSENT_CONFIG = `window.AB_CONSENT=${JSON.stringify({
+  blockedPaths: ['/account', '/club', '/bird', '/login', '/constellation', '/unsubscribed', '/preview', '/auth'],
+  allowedParams: ['welcome', 'canceled', 'lang'],
+})};`;
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -40,6 +47,8 @@ export default async function LangLayout({ children, params }: { children: React
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap"
         />
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_CONFIG }} />
+        <script src="/consent.js" defer />
       </head>
       <body>
         <div className="sky" aria-hidden="true" />
@@ -69,6 +78,7 @@ export default async function LangLayout({ children, params }: { children: React
             <span className="footer-links">
               <a href={localePath(lang, '/terms')}>{t.footer.terms}</a>
               <a href={localePath(lang, '/privacy')}>{t.footer.privacyPolicy}</a>
+              <a href={`${localePath(lang, '/privacy')}?cookies=open`}>Cookies</a>
               <a href={lang === 'nl' ? 'https://www.astrologybird.com/nl' : 'https://www.astrologybird.com'}>{t.footer.back}</a>
             </span>
           </footer>

@@ -5,7 +5,10 @@ import type { Chart, Place, Position, Relationship } from '../lib/chart-types';
 import type { Dictionary, Locale } from '../lib/i18n';
 import { POINT_GLYPH, SIGN_GLYPH } from '../lib/glyphs';
 import { listSaved } from '../lib/saved';
-import { inputFromPerson, type BirthInput } from '../lib/people';
+import { inputFromPerson, personColumns, PENDING_KEY, type BirthInput } from '../lib/people';
+import { localePath } from '../lib/i18n';
+import { ACCOUNTS_OPEN } from '../lib/supabase/config';
+import { supabaseBrowser } from '../lib/supabase/browser';
 import PlaceSearch from './PlaceSearch';
 import ChartWheel from './ChartWheel';
 import ClubCta from './ClubCta';
@@ -77,6 +80,7 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<Saved[]>([]);
   const [autoRun, setAutoRun] = useState(false);
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
   const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -101,6 +105,23 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Keep both people: straight into the account, or via sign-in (the account page picks them up).
+  const saveBoth = async () => {
+    const known = new Set(saved.map((x) => `${x.input.date}|${x.input.name}`));
+    const fresh = [a, b].filter((p) => p.date && p.place && !known.has(`${p.date}|${p.name}`));
+    const sb = supabaseBrowser();
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) {
+      try { localStorage.setItem(PENDING_KEY, JSON.stringify(fresh)); } catch { /* ignore */ }
+      window.location.href = `${localePath(lang, '/login')}?save=1&next=${encodeURIComponent(localePath(lang, '/account'))}`;
+      return;
+    }
+    setSaveState('saving');
+    const { error: err } = fresh.length ? await sb.from('people').insert(fresh.map((p) => ({ owner_id: session.user.id, ...personColumns(p) }))) : { error: null };
+    setSaveState(err ? 'idle' : 'saved');
+    if (err) setError(t.form.errorGeneric);
+  };
 
   const nameA = a.name.trim() || t.rel.personA;
   const nameB = b.name.trim() || t.rel.personB;
@@ -291,7 +312,18 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
           <section className="card save">
             <h2>{t.result.save}</h2>
             <p>{t.rel.saveText}</p>
-            <a className="btn" href={waitlistUrl}>{t.result.saveCta}</a>
+            <div className="save-actions">
+              {saveState === 'saved' ? (
+                <>
+                  <span role="status">✓ {t.acct.savedToAccount}</span>
+                  <a className="btn btn-ghost" href={localePath(lang, '/account')}>{t.acct.viewAccount}</a>
+                </>
+              ) : ACCOUNTS_OPEN ? (
+                <button className="btn" type="button" onClick={saveBoth} disabled={saveState === 'saving'}>
+                  {saveState === 'saving' ? t.acct.saving : t.rel.saveBoth}
+                </button>
+              ) : <a className="btn" href={waitlistUrl}>{t.result.saveCta}</a>}
+            </div>
           </section>
         </div>
       )}

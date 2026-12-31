@@ -13,10 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return { title: getDictionary(lang).mem.metaTitle, robots: { index: false } };
 }
 
-export default async function MembershipPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ welcome?: string }> }) {
+export default async function MembershipPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ welcome?: string; canceled?: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const { welcome } = await searchParams;
+  const { welcome, canceled } = await searchParams;
   const t = getDictionary(lang);
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
@@ -36,7 +36,7 @@ export default async function MembershipPage({ params, searchParams }: { params:
           <p className="lead">{t.mem.lead}</p>
         </section>
       )}
-      <MembershipClient lang={lang} t={t} row={(row as MembershipRow | null) ?? null} open={open} welcome={welcome === '1'} />
+      <MembershipClient lang={lang} t={t} row={(row as MembershipRow | null) ?? null} open={open} welcome={welcome === '1'} canceled={canceled === '1'} />
     </main>
   );
 }

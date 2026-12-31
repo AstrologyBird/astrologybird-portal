@@ -98,6 +98,12 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
 
   return (
     <div className="result" style={{ paddingTop: 12 }}>
+      {!hasProfile && !notice && (
+        <section className="card account-welcome">
+          <h2>{t.acct.welcomeTitle}</h2>
+          <p>{t.acct.welcomeText}</p>
+        </section>
+      )}
       {notice && <div className="notice" role="status">{notice}</div>}
       {error && <p className="error" role="alert" style={{ textAlign: 'center' }}>{error}</p>}
 
