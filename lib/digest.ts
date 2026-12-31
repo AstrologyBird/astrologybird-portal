@@ -73,8 +73,10 @@ export async function buildDigest(opts: {
   /** Members only: the middle of last week, for the look back in the recap. */
   lastWeek?: Chart | null;
   appUrl: string;
+  /** Signed one-click link that switches the mail off. */
+  unsubscribeUrl?: string;
 }): Promise<Digest> {
-  const { profile, userId, member, natal, period, lastWeek = null, appUrl } = opts;
+  const { profile, userId, member, natal, period, lastWeek = null, appUrl, unsubscribeUrl } = opts;
   const kind = digestKind(member);
   const weekly = kind === 'weekly';
   const lang: Locale = profile.locale === 'nl' ? 'nl' : 'en';
@@ -127,7 +129,7 @@ ${h(esc(d.question))}
 <p style="margin:0 0 24px;font-size:19px;line-height:1.5;color:#F6F0E4;font-style:italic;">${esc(card.question)}</p>
 ${weekly ? button(`${base}/bird`, d.weekly.ask) : clubBlock}
 </div>
-<p style="max-width:520px;margin:18px auto 0;text-align:center;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:#8A8FAD;">${esc(k.footer)}<br><a href="${base}/account" style="color:#B8B4C8;">${esc(d.manage)}</a></p>
+<p style="max-width:520px;margin:18px auto 0;text-align:center;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:#8A8FAD;">${esc(k.footer)}<br><a href="${base}/account" style="color:#B8B4C8;">${esc(d.manage)}</a>${unsubscribeUrl ? ` · <a href="${esc(unsubscribeUrl)}" style="color:#B8B4C8;">${esc(d.unsubscribe)}</a>` : ''}</p>
 </div>`;
 
   const text = [
@@ -141,6 +143,7 @@ ${weekly ? button(`${base}/bird`, d.weekly.ask) : clubBlock}
       ? [`${d.weekly.ask}: ${base}/bird`]
       : [d.club.title, d.club.text, ...d.club.perks.map((x) => `- ${x}`), `${d.club.button}: ${base}/membership`, d.club.note]),
     '', `${d.manage}: ${base}/account`,
+    ...(unsubscribeUrl ? [`${d.unsubscribe}: ${unsubscribeUrl}`] : []),
   ].join('\n');
 
   return { subject, html, text };

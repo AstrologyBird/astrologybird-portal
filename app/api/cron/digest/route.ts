@@ -2,6 +2,7 @@ import { supabaseAdmin } from '../../../../lib/supabase/admin';
 import type { ProfileRow } from '../../../../lib/people';
 import { isMember } from '../../../../lib/membership';
 import { natalChart, periodSky, skyNow, type PeriodSky } from '../../../../lib/sky';
+import { unsubscribeUrl } from '../../../../lib/unsubscribe';
 import { buildDigest, digestKind, periodDays, periodStart, type DigestKind } from '../../../../lib/digest';
 
 export const dynamic = 'force-dynamic';
@@ -70,12 +71,12 @@ export async function GET(req: Request) {
       try {
         const kind = digestKind(member);
         const [period, natal, last] = await Promise.all([skyFor(kind), member ? natalChart(profile) : null, member ? lastWeekSky() : null]);
-        const digest = await buildDigest({ profile, userId: profile.id, member, natal, period, lastWeek: last, appUrl: APP_URL });
-        const manage = `${profile.locale === 'nl' ? `${APP_URL}/nl` : APP_URL}/account`;
+        const unsub = unsubscribeUrl(APP_URL, profile.id, profile.locale);
+        const digest = await buildDigest({ profile, userId: profile.id, member, natal, period, lastWeek: last, appUrl: APP_URL, unsubscribeUrl: unsub });
         const res = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from: FROM, to, subject: digest.subject, html: digest.html, text: digest.text, headers: { 'List-Unsubscribe': `<${manage}>` } }),
+          body: JSON.stringify({ from: FROM, to, subject: digest.subject, html: digest.html, text: digest.text, headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }),
         });
         if (!res.ok) throw new Error(`resend ${res.status} ${await res.text()}`);
         await admin.from('digest_sends').insert({ user_id: profile.id, sent_on: today });

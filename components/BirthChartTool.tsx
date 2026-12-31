@@ -63,7 +63,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
     if (!session) {
       // Remember the chart, sign in, and the account page stores it.
       try { localStorage.setItem(PENDING_KEY, JSON.stringify([form])); } catch { /* ignore */ }
-      window.location.href = `${localePath(lang, '/login')}?next=${encodeURIComponent(localePath(lang, '/account'))}`;
+      window.location.href = `${localePath(lang, '/login')}?save=1&next=${encodeURIComponent(localePath(lang, '/account'))}`;
       return;
     }
     setSaveState('saving');

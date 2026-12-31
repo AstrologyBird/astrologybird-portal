@@ -396,3 +396,15 @@ td.sym { font-family: var(--symbol); color: var(--gold); width: 28px; font-size:
 .club-rules-box { max-width: 620px; margin: 0 auto; font-size: 14px; color: var(--muted); }
 .club-rules-box summary { cursor: pointer; text-align: center; color: var(--gold); }
 .club-rules-box .club-rules { margin-top: 10px; }
+
+/* Sign-in sent state, welcome and done pages */
+.login-sent { text-align: center; display: grid; gap: 10px; justify-items: center; }
+.login-sent h2 { margin: 0; }
+.login-sent p { margin: 0; }
+.login-sent-icon { font-size: 30px; color: var(--gold); line-height: 1; }
+.login-sent-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.account-welcome { border-color: rgba(240, 211, 138, 0.35); }
+.account-welcome h2 { margin: 0 0 6px; }
+.account-welcome p { margin: 0; color: var(--muted); }
+.done-hero { padding-bottom: 40px; }
+.done-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
