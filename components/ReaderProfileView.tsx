@@ -15,7 +15,7 @@ export default function ReaderProfileView({ r, offers = [], bookable = false, pr
           : <div className="reader-photo reader-photo-empty" aria-hidden="true">✦</div>}
         <div>
           <div className="reader-badges">
-            {r.founding && <span className="ai-badge">Founding reader</span>}
+            {r.founding && <span className="ai-badge">New reader</span>}
             {r.bird_certified && <span className="ai-badge">Bird Certified</span>}
           </div>
           <h1 className="reader-name">{r.display_name}</h1>
