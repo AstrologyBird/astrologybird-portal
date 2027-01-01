@@ -1027,7 +1027,7 @@ const nl: Dictionary = {
     manage: 'Lidmaatschap beheren',
     canceled: 'Geen probleem, er is niets afgeschreven. Kies een abonnement wanneer je wilt.',
     welcome: `Welkom bij ${CLUB}. Het kan een minuutje duren voordat alles is vrijgegeven.`,
-    unavailable: 'Het lidmaatschap is nog niet open. Probeer het binnenkort opnieuw.',
+    unavailable: 'Het lidmaatschap is nu niet open. Probeer het later opnieuw.',
     error: 'Er ging iets mis. Probeer het opnieuw.',
     signin: 'Je sessie is verlopen. Log opnieuw in en probeer het nog eens.',
     already: 'Je bent al lid. Herlaad de pagina om je lidmaatschap te zien.',
