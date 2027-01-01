@@ -1,3 +1,4 @@
+import { niceName } from '../../../lib/names';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { getDictionary, isLocale, localePath } from '../../../lib/i18n';
@@ -31,7 +32,7 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
     <main>
       <section className="hero">
         <div className="eyebrow">{t.acct.myAccount}</div>
-        <h1>{profile?.display_name ? t.acct.hi.replace('{name}', profile.display_name) : t.acct.accountTitle}</h1>
+        <h1>{profile?.display_name ? t.acct.hi.replace('{name}', niceName(profile.display_name)) : t.acct.accountTitle}</h1>
         <p className="lead">{t.acct.signedInAs} {user.email}</p>
       </section>
       {bookings && bookings.length > 0 && (
