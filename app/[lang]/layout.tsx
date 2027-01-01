@@ -66,9 +66,10 @@ export default async function LangLayout({ children, params }: { children: React
               label={t.nav.label}
               menuLabel={t.nav.menu}
               closeLabel={t.nav.close}
+              accounts={ACCOUNTS_OPEN}
               items={[
                 { path: '/relationship', label: t.nav.relationship, hint: t.nav.relationshipHint },
-                { path: '/', label: t.nav.chart, hint: t.nav.chartHint },
+                { path: '/', label: t.nav.chart, hint: t.nav.chartHint, signedInLabel: t.nav.myChart, signedInHint: t.nav.myChartHint },
                 { path: 'card', label: t.nav.card, hint: t.nav.cardHint, href: `${SITE}/oracle` },
                 ACCOUNTS_OPEN
                   ? { path: '/club', label: t.lounge.nav, hint: t.nav.clubHint }
