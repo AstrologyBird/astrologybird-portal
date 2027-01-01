@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { localePath, type Locale } from '../lib/i18n';
+import { supabaseBrowser } from '../lib/supabase/browser';
 
 /**
  * The page path without its locale prefix, so "/nl/relationship" and "/relationship" both give
@@ -15,17 +16,29 @@ function basePath(pathname: string | null): string {
 }
 
 /** `path` is a portal page; `href` is a page on the main site (astrologybird.com). */
-export type NavItem = { path: string; label: string; href?: string; hint?: string };
+export type NavItem = {
+  path: string; label: string; href?: string; hint?: string;
+  /** Shown instead of label/hint once the visitor is logged in, e.g. "My birth chart". */
+  signedInLabel?: string; signedInHint?: string;
+};
 
 /**
  * Main navigation: one "Menu" button on the right (desktop and phone) that opens a clear list. Each item has a
  * plain title and a short line saying what it is; `extra` links such as "Become a reader" sit at the bottom.
  */
-export function NavLinks({ lang, items, extra = [], label, menuLabel, closeLabel }: {
-  lang: Locale; items: NavItem[]; extra?: NavItem[]; label: string; menuLabel: string; closeLabel: string;
+export function NavLinks({ lang, items, extra = [], label, menuLabel, closeLabel, accounts = false }: {
+  lang: Locale; items: NavItem[]; extra?: NavItem[]; label: string; menuLabel: string; closeLabel: string; accounts?: boolean;
 }) {
   const current = basePath(usePathname());
   const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    if (!accounts) return;
+    const sb = supabaseBrowser();
+    sb.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
+    const { data: sub } = sb.auth.onAuthStateChange((_e, s) => setSignedIn(Boolean(s)));
+    return () => sub.subscription.unsubscribe();
+  }, [accounts]);
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
@@ -40,8 +53,8 @@ export function NavLinks({ lang, items, extra = [], label, menuLabel, closeLabel
     const active = !item.href && (item.path === '/' ? current === '/' : current === item.path || current.startsWith(`${item.path}/`));
     return (
       <a key={item.path} className={cls} href={item.href ?? localePath(lang, item.path)} aria-current={active ? 'page' : undefined}>
-        <span className="mobile-link-title">{item.label}</span>
-        {item.hint && <span className="mobile-link-hint">{item.hint}</span>}
+        <span className="mobile-link-title">{(signedIn && item.signedInLabel) || item.label}</span>
+        {item.hint && <span className="mobile-link-hint">{(signedIn && item.signedInHint) || item.hint}</span>}
       </a>
     );
   };
