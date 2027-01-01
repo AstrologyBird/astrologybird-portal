@@ -12,6 +12,7 @@ import { supabaseBrowser } from '../lib/supabase/browser';
 import PlaceSearch from './PlaceSearch';
 import ChartWheel from './ChartWheel';
 import ClubCta from './ClubCta';
+import ShareMatch from './ShareMatch';
 
 const STORAGE_KEY = 'astrologybird:last-relationship-input';
 const HARMONY = new Set(['trine', 'sextile']);
@@ -183,6 +184,7 @@ export default function RelationshipTool({ lang, t, waitlistUrl }: { lang: Local
           <div className="result-head">
             <h2>{nameA} &amp; {nameB}</h2>
           </div>
+          <ShareMatch result={result} nameA={a.name} nameB={b.name} lang={lang} t={t} />
 
           <div className="tabs" role="tablist">
             {(['synastry', 'composite'] as const).map((k) => (
