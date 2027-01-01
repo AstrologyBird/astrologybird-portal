@@ -9,7 +9,7 @@ const T = {
   en: {
     topics: { love: 'Love', work: 'Work & money', self: 'Me', other: 'Something else' } as Record<string, string>,
     topic: 'About', question: 'Your question', placeholder: 'Why do I keep choosing the same kind of person?',
-    anon: 'Anonymous. No full names of others.', ask: 'Ask the readers', asking: 'Sending…',
+    anon: 'anonymous', ask: 'Ask the readers', asking: 'Sending…',
     asked: 'Your question is up. You get an e-mail when a reader answers.',
     yours: 'Your question', waiting: 'Waiting for a reader', groupOpen: 'Waiting for a reader', groupDone: 'Answered', answers: (n: number) => (n === 1 ? '1 answer' : `${n} answers`),
     book: (f: string) => `Book ${f}`, profile: (f: string) => `Meet ${f}`,
@@ -29,7 +29,7 @@ const T = {
   nl: {
     topics: { love: 'Liefde', work: 'Werk & geld', self: 'Ikzelf', other: 'Iets anders' } as Record<string, string>,
     topic: 'Over', question: 'Je vraag', placeholder: 'Waarom kies ik steeds hetzelfde soort persoon?',
-    anon: 'Anoniem. Geen volledige namen van anderen.', ask: 'Vraag het de readers', asking: 'Versturen…',
+    anon: 'anoniem', ask: 'Vraag het de readers', asking: 'Versturen…',
     asked: 'Je vraag staat erop. Je krijgt een mail zodra een reader antwoordt.',
     yours: 'Jouw vraag', waiting: 'Wacht op een reader', groupOpen: 'Wacht op een reader', groupDone: 'Beantwoord', answers: (n: number) => (n === 1 ? '1 antwoord' : `${n} antwoorden`),
     book: (f: string) => `Boek ${f}`, profile: (f: string) => `Maak kennis met ${f}`,
@@ -101,13 +101,12 @@ export function AskForm({ lang, min, max }: { lang: Lang; min: number; max: numb
         ))}
       </div>
       <label>
-        <span className="q-label">{t.question}</span>
+        <span className="q-label">{t.question} · {t.anon}</span>
         <textarea rows={3} maxLength={max} value={body} onChange={(e) => setBody(e.target.value)} placeholder={t.placeholder} aria-invalid={field} />
         {field && error && <span className="field-error">{error}</span>}
       </label>
       <div className="q-ask-row">
         <button className="btn" type="submit" disabled={busy}>{busy ? t.asking : t.ask}</button>
-        <span className="q-anon">{t.anon}</span>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
     </form>

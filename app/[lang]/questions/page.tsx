@@ -17,7 +17,6 @@ const COPY = {
     title: 'Ask the readers.', lead: 'Real readers answer, for free.', login: 'Log in to ask', free: 'Free',
     readerIn: (f: string) => `You’re in as ${f}.`, readerWaiting: (n: number) => (n === 1 ? '1 question is waiting for an answer.' : `${n} questions are waiting for an answer.`),
     readerNone: 'Every question has an answer right now. New ones show up here.',
-    readerWhy: 'Your photo and profile show with every answer.',
     empty: 'No questions yet. Be the first.',
     joinTitle: 'Do you read cards or charts?',
     join: (n: number) => (n > 0 ? `${n === 1 ? '1 person is' : `${n} people are`} waiting for an answer.` : 'Answer questions here.'),
@@ -27,7 +26,6 @@ const COPY = {
     title: 'Vraag het de readers.', lead: 'Echte readers antwoorden, gratis.', login: 'Log in om te vragen', free: 'Gratis',
     readerIn: (f: string) => `Je bent ingelogd als ${f}.`, readerWaiting: (n: number) => (n === 1 ? '1 vraag wacht op een antwoord.' : `${n} vragen wachten op een antwoord.`),
     readerNone: 'Elke vraag heeft nu een antwoord. Nieuwe vragen komen hier.',
-    readerWhy: 'Je foto en profiel staan bij elk antwoord.',
     empty: 'Nog geen vragen. Stel de eerste.',
     joinTitle: 'Lees jij kaarten of horoscopen?',
     join: (n: number) => (n > 0 ? `${n === 1 ? '1 persoon wacht' : `${n} mensen wachten`} op een antwoord.` : 'Beantwoord hier vragen.'),
@@ -59,7 +57,6 @@ export default async function QuestionsPage({ params }: { params: Promise<{ lang
       {reader ? (
         <section className="q-reader">
           <strong>{waiting > 0 ? c.readerWaiting(waiting) : c.readerNone}</strong>
-          <span>{c.readerWhy}</span>
         </section>
       ) : user ? (
         <AskForm lang={lang} min={Q_MIN} max={Q_MAX} />

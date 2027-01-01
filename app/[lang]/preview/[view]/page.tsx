@@ -95,7 +95,7 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
       <main className="questions-page">
         <section className="hero"><h1>{lng === 'nl' ? 'Vraag het de readers.' : 'Ask the readers.'}</h1><p className="lead">{lng === 'nl' ? 'Echte readers antwoorden, gratis.' : 'Real readers answer, for free.'}</p></section>
         {reader
-          ? <section className="q-reader"><strong>1 question is waiting for an answer.</strong><span>Your photo and profile show with every answer.</span></section>
+          ? <section className="q-reader"><strong>1 question is waiting for an answer.</strong></section>
           : <AskForm lang={lng} min={15} max={600} />}
         <QuestionList lang={lng} items={items} readerId={reader ? 'r2' : null} signedIn min={40} max={2000} profileBase="" />
         {!reader && <section className="q-join"><p><strong>Do you read cards or charts?</strong>1 person is waiting for an answer.</p><a className="btn btn-small" href="#">Become a reader</a></section>}
