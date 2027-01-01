@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale } from '../../../lib/i18n';
+import { alternates } from '../../../lib/seo';
 import { Terms } from '../../../components/LegalPages';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: `${lang === 'nl' ? 'Voorwaarden' : 'Terms'} · AstrologyBird` };
+  if (!isLocale(lang)) return {};
+  return { title: `${lang === 'nl' ? 'Voorwaarden' : 'Terms'} · AstrologyBird`, alternates: alternates(lang, '/terms') };
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {

@@ -4,6 +4,7 @@ import { LOCALES, getDictionary, isLocale, localePath } from '../../lib/i18n';
 import AccountLink from '../../components/AccountLink';
 import { FooterClub, LangSwitch, NavLinks } from '../../components/SiteNav';
 import { ACCOUNTS_OPEN } from '../../lib/supabase/config';
+import { APP_URL } from '../../lib/seo';
 import '../globals.css';
 
 const SITE = 'https://www.astrologybird.com';
@@ -25,10 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLocale(lang)) return {};
   const t = getDictionary(lang);
   return {
+    metadataBase: new URL(APP_URL),
     title: t.meta.title,
     description: t.meta.description,
     icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
-    alternates: { languages: { en: '/', nl: '/nl' } },
+    openGraph: { siteName: 'AstrologyBird', locale: lang === 'nl' ? 'nl_NL' : 'en_GB', images: ['/cards/card-back.jpg'] },
   };
 }
 
@@ -78,6 +80,7 @@ export default async function LangLayout({ children, params }: { children: React
             <span>{t.footer.privacy}</span>
             <span className="footer-links">
               <a href={localePath(lang, '/terms')}>{t.footer.terms}</a>
+              <a href={localePath(lang, '/cards')}>{t.cards.all}</a>
               <a href={localePath(lang, '/privacy')}>{t.footer.privacyPolicy}</a>
               <a href={`${localePath(lang, '/privacy')}?cookies=open`}>Cookies</a>
               <a href={lang === 'nl' ? 'https://www.astrologybird.com/nl' : 'https://www.astrologybird.com'}>{t.footer.back}</a>
