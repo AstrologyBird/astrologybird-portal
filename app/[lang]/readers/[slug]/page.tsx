@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale } from '../../../../lib/i18n';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
+import { supabaseServer } from '../../../../lib/supabase/server';
 import { READER_COLUMNS, type Reader } from '../../../../lib/readers';
 import ReaderProfileView from '../../../../components/ReaderProfileView';
 import { OFFER_COLUMNS, bookingsOpen, type Offer } from '../../../../lib/bookings';
@@ -30,10 +31,11 @@ export default async function ReaderPage({ params }: { params: Promise<{ lang: s
   if (!isLocale(lang)) notFound();
   const r = await load(slug);
   if (!r) notFound();
+  const { data: { user } } = await (await supabaseServer()).auth.getUser();
   const { data: offers } = await supabaseAdmin()!.from('reader_offers').select(OFFER_COLUMNS).eq('reader_id', r.id).eq('active', true).order('position');
   return (
     <main className="reader-page">
-      <ReaderProfileView r={r} offers={(offers ?? []) as Offer[]} bookable={r.payouts_ready && bookingsOpen()} />
+      <ReaderProfileView r={r} offers={(offers ?? []) as Offer[]} bookable={r.payouts_ready && bookingsOpen(user?.email)} />
       <p className="hint reader-small">
         AstrologyBird reads every profile before it goes live. Readings are for reflection, not for medical, legal or financial decisions.
       </p>

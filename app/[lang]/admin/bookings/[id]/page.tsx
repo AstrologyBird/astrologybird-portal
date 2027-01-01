@@ -33,7 +33,7 @@ export default async function AdminBookings({ params, searchParams }: { params: 
     const pct = Math.min(100, Math.round((kor.total / KOR_LIMIT_CENTS) * 100));
     return (
       <main className="review">
-        <section className="hero"><div className="eyebrow">Bookings {bookingsOpen() ? '· open' : '· closed (BOOKINGS_OPEN is off)'}</div><h1>Overview</h1></section>
+        <section className="hero"><div className="eyebrow">Bookings {bookingsOpen() ? '· open' : process.env.BOOKINGS_TEST_EMAILS ? '· test accounts only' : '· closed (BOOKINGS_OPEN is off)'}</div><h1>Overview</h1></section>
         <section className="card">
           <h2>KOR {year}</h2>
           <p className="lead" style={{ textAlign: 'left' }}>{money(kor.total)} of {money(KOR_LIMIT_CENTS)} ({pct}%)</p>

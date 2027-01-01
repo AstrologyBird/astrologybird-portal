@@ -32,8 +32,17 @@ export const BOOKING_COLUMNS =
 
 export type BookingMessage = { id: number; sender: 'client' | 'reader' | 'system'; body: string; created_at: string };
 
-/** Bookings stay closed until AstrologyBird turns them on (BOOKINGS_OPEN=true in Vercel). */
-export const bookingsOpen = () => process.env.BOOKINGS_OPEN === 'true';
+/**
+ * Bookings stay closed until AstrologyBird turns them on (BOOKINGS_OPEN=true in Vercel).
+ * Before that, the signed-in accounts in BOOKINGS_TEST_EMAILS (comma-separated) can already
+ * book, so a real test booking can run on the live site while it stays closed to everyone else.
+ */
+export function bookingsOpen(email?: string | null): boolean {
+  if (process.env.BOOKINGS_OPEN === 'true') return true;
+  if (!email) return false;
+  const testers = (process.env.BOOKINGS_TEST_EMAILS || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  return testers.includes(email.toLowerCase());
+}
 
 export const ACCEPT_HOURS = 48;   // reader has this long to say yes
 export const REVIEW_HOURS = 48;   // client has this long to flag a problem after delivery

@@ -25,7 +25,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
   if (!user) redirect(`${localePath(lang, '/login')}?next=${encodeURIComponent(`/readers/${slug}/book?offer=${offerId}`)}`);
   const { data: profile } = await sb.from('profiles').select('display_name').eq('id', user.id).maybeSingle();
   const first = reader.display_name.split(' ')[0];
-  const canBook = bookingsOpen() && reader.payouts_ready;
+  const canBook = bookingsOpen(user.email) && reader.payouts_ready;
 
   return (
     <main className="booking-page">
