@@ -15,10 +15,11 @@ const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice
 export async function POST(req: NextRequest) {
   const s = stripe();
   const admin = supabaseAdmin();
-  if (!s || !admin || !bookingsOpen()) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
+  if (!s || !admin) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return NextResponse.json({ error: 'signin' }, { status: 401 });
+  if (!bookingsOpen(user.email)) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
 
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const offerId = str(body.offer, 40);
