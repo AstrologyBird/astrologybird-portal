@@ -17,7 +17,7 @@ const FAQ = [
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (lang !== 'en') return {};
-  return { title: TITLE, description: DESC, alternates: enOnly('/compatibility'), openGraph: { title: TITLE, description: DESC, type: 'article' } };
+  return { title: TITLE, description: DESC, alternates: enOnly('/compatibility'), openGraph: { title: TITLE, description: DESC, type: 'article', images: ['/social-preview.jpg'] } };
 }
 
 export default async function CompatibilityHub({ params }: { params: Promise<{ lang: string }> }) {

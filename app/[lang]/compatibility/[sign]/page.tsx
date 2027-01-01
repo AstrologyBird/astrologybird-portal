@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!s) return {};
   const title = `${s.name} compatibility: love, best matches and every sign · AstrologyBird`;
   const description = `How ${s.name} loves, what ${s.name} needs and how ${s.name} matches with all 12 signs, from ${s.name} and Aries to ${s.name} and Pisces.`;
-  return { title, description, alternates: enOnly(`/compatibility/${s.id}`), openGraph: { title, description, type: 'article' } };
+  return { title, description, alternates: enOnly(`/compatibility/${s.id}`), openGraph: { title, description, type: 'article', images: ['/social-preview.jpg'] } };
 }
 
 export default async function SignCompat({ params }: { params: Promise<{ lang: string; sign: string }> }) {
