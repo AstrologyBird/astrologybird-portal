@@ -36,7 +36,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
       </section>
       {canBook
         ? <BookForm offerId={offer.id} kind={offer.kind} readerFirst={first} price={money(offer.price_cents)} defaultName={(profile?.display_name ?? '').split(' ')[0]} />
-        : <p className="lead" style={{ textAlign: 'center' }}>Booking opens soon.</p>}
+        : <p className="lead" style={{ textAlign: 'center' }}>Booking isn’t open yet.</p>}
     </main>
   );
 }

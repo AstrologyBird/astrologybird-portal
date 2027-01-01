@@ -15,7 +15,7 @@ export default function ReaderProfileView({ r, offers = [], bookable = false, pr
           : <div className="reader-photo reader-photo-empty" aria-hidden="true">✦</div>}
         <div>
           <div className="reader-badges">
-            {r.founding && <span className="ai-badge">Founding reader</span>}
+            {r.founding && <span className="ai-badge">New reader</span>}
             {r.bird_certified && <span className="ai-badge">Bird Certified</span>}
           </div>
           <h1 className="reader-name">{r.display_name}</h1>
@@ -39,7 +39,7 @@ export default function ReaderProfileView({ r, offers = [], bookable = false, pr
               <div className="offer-buy">
                 <span className="offer-price">{price(o.price_cents)}</span>
                 {preview || !bookable
-                  ? <span className={`btn btn-small${bookable ? '' : ' btn-ghost'}`} aria-disabled="true">{bookable ? 'Book' : 'Soon'}</span>
+                  ? <span className={`btn btn-small${bookable ? '' : ' btn-ghost'}`} aria-disabled="true">{bookable ? 'Book' : 'Not yet'}</span>
                   : <a className="btn btn-small" href={`/readers/${r.slug}/book?offer=${o.id}`}>Book</a>}
               </div>
             </div>
