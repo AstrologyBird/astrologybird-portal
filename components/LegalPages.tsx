@@ -45,7 +45,7 @@ export function Terms({ lang }: { lang: Locale }) {
       <p>As a consumer in the EU you normally have 14 days to withdraw from an online purchase. The membership gives you digital content and features right away. Before paying, you ask us to start immediately and confirm that you lose your right of withdrawal once access starts. Without that confirmation we cannot start your membership. You can still cancel any time as described above.</p>
 
       <h2>7. Booking a reader</h2>
-      <p>Readers on AstrologyBird are independent. When you book a reading, your agreement is with the reader: the reader is the seller and is responsible for the reading. AstrologyBird is the platform in between. We take the payment on the reader&apos;s behalf through Stripe, hold it until the session has happened, and then pay the reader minus our fee. The price you see is the price you pay.</p>
+      <p>Readers on AstrologyBird are independent. When you book a reading, you buy it from the reader: the reader is the seller, sets the price and the offer, and is responsible for the reading. AstrologyBird is an intermediary. We arrange the booking and take your payment in the name and for the account of the reader, through Stripe. Your payment to us counts as payment to the reader. We hold it until the session has happened and then pass it on to the reader, minus our fee. The price you see is the price you pay; our fee is charged to the reader, not to you.</p>
       <ul>
         <li>The reader has 48 hours to accept. If they don&apos;t, or they say no, you get the full amount back automatically.</li>
         <li>You can cancel for a full refund until the reader accepts, and for a live session until 24 hours before it starts. If the reader cancels or doesn&apos;t show up, you get the full amount back.</li>
@@ -53,7 +53,7 @@ export function Terms({ lang }: { lang: Locale }) {
         <li>When booking you ask the reader to start within 14 days; once the reading is done you can no longer withdraw.</li>
         <li>Everything between you and the reader stays on AstrologyBird: links and contact details are blocked in messages. This protects your money.</li>
       </ul>
-      <p>Readers join for free and give up a fee for each booking they accept. They agree to serve clients they meet here only through AstrologyBird; a reader who breaks this, or The Bird Code, is removed.</p>
+      <p>For readers: you join for free. For each booking you accept, AstrologyBird charges you an intermediary fee (10% of the booking, at least €2), which we keep from the payment before passing the rest on. You sell your readings in your own name and are responsible for your own taxes, including any VAT on your readings. EU law (DAC7) requires us to report what you earn through AstrologyBird to the Dutch tax office once a year, and to send you a copy. You agree to serve clients you meet here only through AstrologyBird; a reader who breaks this, or The Bird Code, is removed.</p>
 
       <h2>8. Fair use</h2>
       <p>Do not misuse the service: no attempts to break in, scrape it at scale, resell access or use the Bird to harm others. We may suspend accounts that do.</p>
