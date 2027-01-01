@@ -290,7 +290,10 @@ export default function ChartLibrary({ lang, t, l, userId, initialRows, max, has
         <span className="lib-famous-mark" aria-hidden="true">☆</span>
         <div>
           <strong>{l.famousTitle}</strong>
-          <span className="lib-sub">{famous.length ? fill(l.famousIn, { n: famous.length }) : fill(l.famousLead, { n: FAMOUS_WOMEN.length })}</span>
+          <span className="lib-sub">
+            {famous.length ? fill(l.famousIn, { n: famous.length }) : fill(l.famousLead, { n: FAMOUS_WOMEN.length })}
+            {' · '}<a href="https://www.astro.com/astro-databank/Main_Page" target="_blank" rel="noopener">{l.famousSource}</a>
+          </span>
         </div>
         {famous.length === 0
           ? <button type="button" className="btn btn-small" disabled={busy} onClick={addFamous}>{l.famousAdd}</button>

@@ -44,7 +44,7 @@ function PersonFields({ title, p, set, lang, t, saved, tried }: { title: string;
       <div className="form-row">
         <label>
           {t.form.date}
-          <input type="date" required min="1800-01-01" max="2399-12-31" value={p.date} onChange={(e) => set({ ...p, date: e.target.value })} />
+          <input type="date" required min="1600-01-01" max="2399-12-31" value={p.date} onChange={(e) => set({ ...p, date: e.target.value })} />
         </label>
         <label>
           {t.form.time}

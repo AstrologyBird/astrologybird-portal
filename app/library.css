@@ -84,3 +84,4 @@
   .lib-famous { grid-template-columns: auto 1fr; }
   .lib-famous > .btn, .lib-famous > .lib-actions { grid-column: 1 / 3; justify-self: start; }
 }
+.lib-famous .lib-sub a { color: var(--muted); }

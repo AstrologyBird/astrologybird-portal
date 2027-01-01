@@ -84,7 +84,7 @@ export function normaliseDate(s: string): string | null {
   else if ((hit = t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/))) { d = +hit[1]; m = +hit[2]; y = +hit[3]; }
   else return null;
   const dt = new Date(Date.UTC(y, m - 1, d));
-  if (y < 1800 || y > 2399 || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  if (y < 1600 || y > 2399 || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
   return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 
