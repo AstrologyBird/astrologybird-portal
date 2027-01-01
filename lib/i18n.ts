@@ -14,7 +14,7 @@ const en = {
     title: 'Free birth chart · AstrologyBird',
     description: 'Calculate your birth chart with Swiss Ephemeris precision: planets, houses, aspects and your Sun, Moon and Rising sign.',
   },
-  nav: { home: 'astrologybird.com', account: 'Create account', login: 'Log in', logout: 'Log out', signedInAs: 'Signed in as {name}. Open account menu', freeBadge: 'Free', clubBadge: '10 min free', chart: 'Your birth chart', chartHint: 'Free, in a minute', relationship: 'Compare two charts', relationshipHint: 'You and them, free', card: 'Pull a card', cardHint: 'Oracle or classic tarot', clubHint: 'Chat with other night owls', readers: 'Find a reader', readersHint: 'Meet our readers', becomeReader: 'Become a reader', menu: 'Menu', close: 'Close', blog: 'Blog', label: 'Main menu', language: 'Language' },
+  nav: { home: 'astrologybird.com', account: 'Create account', login: 'Log in', logout: 'Log out', signedInAs: 'Signed in as {name}. Open account menu', freeBadge: 'Free', clubBadge: '10 min free', chart: 'Your birth chart', chartHint: 'Free, in a minute', relationship: 'Compare two charts', relationshipHint: 'You and them, free', card: 'Pull a card', cardHint: 'Oracle or classic tarot', clubHint: 'Chat with other night owls', readers: 'Find a reader', readersHint: 'Meet our readers', becomeReader: 'Become a reader', becomeReaderHint: 'Free to join, you set your price', menu: 'Menu', close: 'Close', blog: 'Blog', label: 'Main menu', language: 'Language' },
   acct: {
     myAccount: 'My account',
     loginTitle: 'Sign in or create your account',
@@ -561,7 +561,7 @@ const nl: Dictionary = {
     title: 'Gratis geboortehoroscoop · AstrologyBird',
     description: 'Bereken je geboortehoroscoop met de precisie van de Swiss Ephemeris: planeten, huizen, aspecten en je zon, maan en ascendant.',
   },
-  nav: { home: 'astrologybird.com', account: 'Account maken', login: 'Inloggen', logout: 'Uitloggen', signedInAs: 'Ingelogd als {name}. Open accountmenu', freeBadge: 'Gratis', clubBadge: '10 min gratis', chart: 'Jouw geboortehoroscoop', chartHint: 'Gratis, in een minuut', relationship: 'Vergelijk twee horoscopen', relationshipHint: 'Jij en die ander, gratis', card: 'Trek een kaart', cardHint: 'Orakel of klassieke tarot', clubHint: 'Chat met andere nachtuilen', readers: 'Vind een reader', readersHint: 'Maak kennis met onze readers', becomeReader: 'Word reader', menu: 'Menu', close: 'Sluiten', blog: 'Blog', label: 'Hoofdmenu', language: 'Taal' },
+  nav: { home: 'astrologybird.com', account: 'Account maken', login: 'Inloggen', logout: 'Uitloggen', signedInAs: 'Ingelogd als {name}. Open accountmenu', freeBadge: 'Gratis', clubBadge: '10 min gratis', chart: 'Jouw geboortehoroscoop', chartHint: 'Gratis, in een minuut', relationship: 'Vergelijk twee horoscopen', relationshipHint: 'Jij en die ander, gratis', card: 'Trek een kaart', cardHint: 'Orakel of klassieke tarot', clubHint: 'Chat met andere nachtuilen', readers: 'Vind een reader', readersHint: 'Maak kennis met onze readers', becomeReader: 'Word reader', becomeReaderHint: 'Gratis aanmelden, jij bepaalt je prijs', menu: 'Menu', close: 'Sluiten', blog: 'Blog', label: 'Hoofdmenu', language: 'Taal' },
   acct: {
     myAccount: 'Mijn account',
     loginTitle: 'Log in of maak je account',
