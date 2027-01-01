@@ -85,6 +85,9 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
       { id: 2, topic: 'self', body: 'Saturn return started and everything feels heavy. What is it asking of me?', created_at: '2026-12-30T21:10:00Z', mine: false, answers: [
         { id: 9, created_at: '2026-12-31T09:00:00Z', reader: luna, body: 'Saturn returns feel like a wall, but they are more like a doorway with a high step. It asks what you built because it was expected, and what you build because it is yours. Look at the house Saturn sits in: that is where the clearing-out happens first.' },
       ] },
+      { id: 1, topic: 'work', body: 'I got two job offers. One is safe, one scares me. Which one fits my chart?', created_at: '2026-12-29T19:00:00Z', mine: false, answers: [
+        { id: 8, created_at: '2026-12-30T10:00:00Z', reader: { ...luna, id: 'r3', slug: 'mira', display_name: 'Mira Storm', modalities: ['Tarot'] }, body: 'I pulled the Eight of Pentacles and the Fool for you. The safe one builds skill, the scary one builds you. Ask which fear is about the job and which is about being seen.' },
+      ] },
     ];
     const reader = view === 'questions-reader';
     const lng = lang as 'en' | 'nl';
@@ -92,10 +95,10 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
       <main className="questions-page">
         <section className="hero"><h1>{lng === 'nl' ? 'Vraag het de readers.' : 'Ask the readers.'}</h1><p className="lead">{lng === 'nl' ? 'Echte readers antwoorden, gratis.' : 'Real readers answer, for free.'}</p></section>
         {reader
-          ? <section className="card q-reader"><strong>You’re in as Luna. 1 question is waiting for an answer.</strong><p className="hint">Your name, photo and profile show with every answer.</p></section>
+          ? <section className="q-reader"><strong>1 question is waiting for an answer.</strong><span>Your photo and profile show with every answer.</span></section>
           : <AskForm lang={lng} min={15} max={600} />}
         <QuestionList lang={lng} items={items} readerId={reader ? 'r2' : null} signedIn min={40} max={2000} profileBase="" />
-        {!reader && <section className="q-join"><p>Do you read cards or charts? 1 person is waiting for an answer.</p><a className="btn btn-small" href="#">Become a reader</a></section>}
+        {!reader && <section className="q-join"><p><strong>Do you read cards or charts?</strong>1 person is waiting for an answer.</p><a className="btn btn-small" href="#">Become a reader</a></section>}
       </main>
     );
   }

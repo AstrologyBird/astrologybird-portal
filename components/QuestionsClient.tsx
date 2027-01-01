@@ -8,12 +8,12 @@ type Lang = 'en' | 'nl';
 const T = {
   en: {
     topics: { love: 'Love', work: 'Work & money', self: 'Me', other: 'Something else' } as Record<string, string>,
-    topic: 'About', question: 'Your question', placeholder: 'Will he come back? Why do I keep choosing the same kind of person?',
-    anon: 'Shown without your name. No full names of other people, please.', ask: 'Ask the readers', asking: 'Sending…',
+    topic: 'About', question: 'Your question', placeholder: 'Why do I keep choosing the same kind of person?',
+    anon: 'Anonymous. No full names of others.', ask: 'Ask the readers', asking: 'Sending…',
     asked: 'Your question is up. You get an e-mail when a reader answers.',
-    yours: 'Your question', waiting: 'Waiting for a reader', answers: (n: number) => (n === 1 ? '1 answer' : `${n} answers`),
+    yours: 'Your question', waiting: 'Waiting for a reader', groupOpen: 'Waiting for a reader', groupDone: 'Answered', answers: (n: number) => (n === 1 ? '1 answer' : `${n} answers`),
     book: (f: string) => `Book ${f}`, profile: (f: string) => `Meet ${f}`,
-    answer: 'Your answer', addView: 'Add my answer too', answerPh: 'Answer as you would in a reading. Your name, photo and profile show with it.', send: 'Post my answer', sending: 'Posting…',
+    answer: 'Your answer', addView: 'Add my answer too', answerPh: 'Answer as you would in a reading.', send: 'Post my answer', sending: 'Posting…',
     report: 'Report', reported: 'Thanks. We’ll look at it.',
     err: {
       length: (min: number, max: number) => `Write between ${min} and ${max} characters.`,
@@ -28,12 +28,12 @@ const T = {
   },
   nl: {
     topics: { love: 'Liefde', work: 'Werk & geld', self: 'Ikzelf', other: 'Iets anders' } as Record<string, string>,
-    topic: 'Over', question: 'Je vraag', placeholder: 'Komt hij terug? Waarom kies ik steeds hetzelfde soort persoon?',
-    anon: 'Staat er zonder je naam. Geen volledige namen van anderen, graag.', ask: 'Vraag het de readers', asking: 'Versturen…',
+    topic: 'Over', question: 'Je vraag', placeholder: 'Waarom kies ik steeds hetzelfde soort persoon?',
+    anon: 'Anoniem. Geen volledige namen van anderen.', ask: 'Vraag het de readers', asking: 'Versturen…',
     asked: 'Je vraag staat erop. Je krijgt een mail zodra een reader antwoordt.',
-    yours: 'Jouw vraag', waiting: 'Wacht op een reader', answers: (n: number) => (n === 1 ? '1 antwoord' : `${n} antwoorden`),
+    yours: 'Jouw vraag', waiting: 'Wacht op een reader', groupOpen: 'Wacht op een reader', groupDone: 'Beantwoord', answers: (n: number) => (n === 1 ? '1 antwoord' : `${n} antwoorden`),
     book: (f: string) => `Boek ${f}`, profile: (f: string) => `Maak kennis met ${f}`,
-    answer: 'Jouw antwoord', addView: 'Ik wil ook antwoorden', answerPh: 'Antwoord zoals je in een reading zou doen. Je naam, foto en profiel staan erbij.', send: 'Plaats mijn antwoord', sending: 'Plaatsen…',
+    answer: 'Jouw antwoord', addView: 'Ik wil ook antwoorden', answerPh: 'Antwoord zoals in een reading.', send: 'Plaats mijn antwoord', sending: 'Plaatsen…',
     report: 'Melden', reported: 'Dank je. We kijken ernaar.',
     err: {
       length: (min: number, max: number) => `Schrijf tussen ${min} en ${max} tekens.`,
@@ -101,12 +101,14 @@ export function AskForm({ lang, min, max }: { lang: Lang; min: number; max: numb
         ))}
       </div>
       <label>
-        <span className="sr-only">{t.question}</span>
+        <span className="q-label">{t.question}</span>
         <textarea rows={3} maxLength={max} value={body} onChange={(e) => setBody(e.target.value)} placeholder={t.placeholder} aria-invalid={field} />
         {field && error && <span className="field-error">{error}</span>}
       </label>
-      <button className="btn" type="submit" disabled={busy}>{busy ? t.asking : t.ask}</button>
-      <p className="hint">{t.anon}</p>
+      <div className="q-ask-row">
+        <button className="btn" type="submit" disabled={busy}>{busy ? t.asking : t.ask}</button>
+        <span className="q-anon">{t.anon}</span>
+      </div>
       {error && <p className="error" role="alert">{error}</p>}
     </form>
   );
@@ -150,48 +152,59 @@ function Report({ lang, type, id }: { lang: Lang; type: 'q' | 'a'; id: number })
   return <button type="button" className="q-report" onClick={async () => { await post('/api/questions/report', { type, id }); setDone(true); }}>{T[lang].report}</button>;
 }
 
-/** The list of questions with readers' answers. A listed reader gets an answer box under each. */
-export function QuestionList({ lang, items, readerId, signedIn, min, max, profileBase }: {
-  lang: Lang; items: FeedQuestion[]; readerId: string | null; signedIn: boolean; min: number; max: number; profileBase: string;
+function Item({ q, lang, readerId, signedIn, min, max, profileBase }: {
+  q: FeedQuestion; lang: Lang; readerId: string | null; signedIn: boolean; min: number; max: number; profileBase: string;
 }) {
   const t = T[lang];
+  const answered = readerId ? q.answers.some((a) => a.reader.id === readerId) : true;
   return (
-    <ol className="q-list">
-      {items.map((q) => {
-        const answered = readerId ? q.answers.some((a) => a.reader.id === readerId) : true;
+    <li id={`q-${q.id}`} className={`q-item${q.answers.length ? '' : ' q-open'}`}>
+      <div className="q-meta">
+        <span className="q-pill">{t.topics[q.topic] ?? t.topics.other}</span>
+        <span>{q.mine ? t.yours : when(q.created_at, lang)}</span>
+        {signedIn && !q.mine && <span className="q-meta-end"><Report lang={lang} type="q" id={q.id} /></span>}
+      </div>
+      <p className="q-body">{q.body}</p>
+      {q.answers.map((a) => {
+        const first = a.reader.display_name.split(' ')[0];
+        const href = `${profileBase}/readers/${a.reader.slug}`;
         return (
-          <li key={q.id} id={`q-${q.id}`} className="card q-item">
-            <div className="q-meta">
-              <span className="q-pill">{t.topics[q.topic] ?? t.topics.other}</span>
-              <span>{q.mine ? t.yours : when(q.created_at, lang)}</span>
-              <span>· {q.answers.length ? t.answers(q.answers.length) : t.waiting}</span>
-              {signedIn && !q.mine && <span className="q-meta-end"><Report lang={lang} type="q" id={q.id} /></span>}
+          <div key={a.id} className="q-a">
+            <div className="q-a-head">
+              <a className="q-a-who" href={href}>
+                {a.reader.photo_url
+                  ? // eslint-disable-next-line @next/next/no-img-element
+                    <img className="q-a-photo" src={a.reader.photo_url} alt="" width={48} height={48} />
+                  : <span className="q-a-photo q-a-photo-empty" aria-hidden="true">✦</span>}
+                <span><strong>{a.reader.display_name}</strong><span className="q-a-craft">{a.reader.modalities.join(' · ')}</span></span>
+              </a>
+              <a className="q-a-btn" href={href}>{a.reader.bookable ? t.book(first) : t.profile(first)}</a>
             </div>
-            <p className="q-body">{q.body}</p>
-            {q.answers.map((a) => {
-              const first = a.reader.display_name.split(' ')[0];
-              const href = `${profileBase}/readers/${a.reader.slug}`;
-              return (
-                <div key={a.id} className="q-a">
-                  <a className="q-a-who" href={href}>
-                    {a.reader.photo_url
-                      ? // eslint-disable-next-line @next/next/no-img-element
-                        <img className="q-a-photo" src={a.reader.photo_url} alt="" width={44} height={44} />
-                      : <span className="q-a-photo reader-photo-empty" aria-hidden="true">✦</span>}
-                    <span><strong>{a.reader.display_name}</strong><span className="hint">{a.reader.modalities.join(' · ')}</span></span>
-                  </a>
-                  <p className="q-a-body">{a.body}</p>
-                  <div className="q-a-foot">
-                    <a className="btn btn-small" href={href}>{a.reader.bookable ? t.book(first) : t.profile(first)}</a>
-                    {signedIn && <Report lang={lang} type="a" id={a.id} />}
-                  </div>
-                </div>
-              );
-            })}
-            {readerId && !answered && !q.mine && <AnswerForm lang={lang} qid={q.id} min={min} max={max} folded={q.answers.length > 0} />}
-          </li>
+            <p className="q-a-body">{a.body}</p>
+            {signedIn && <div className="q-a-foot"><Report lang={lang} type="a" id={a.id} /></div>}
+          </div>
         );
       })}
-    </ol>
+      {readerId && !answered && !q.mine && <AnswerForm lang={lang} qid={q.id} min={min} max={max} folded={q.answers.length > 0} />}
+    </li>
   );
+}
+
+/** Two clear groups: questions still waiting for a reader, and questions with answers. */
+export function QuestionList(props: {
+  lang: Lang; items: FeedQuestion[]; readerId: string | null; signedIn: boolean; min: number; max: number; profileBase: string;
+}) {
+  const t = T[props.lang];
+  const open = props.items.filter((q) => !q.answers.length);
+  const done = props.items.filter((q) => q.answers.length);
+  const group = (title: string, list: FeedQuestion[], cls: string) => list.length > 0 && (
+    <section className={`q-group ${cls}`}>
+      <h2 className="q-group-title">{title} <span className="q-count">{list.length}</span></h2>
+      <ol className="q-list">{list.map((q) => <Item key={q.id} q={q} {...props} />)}</ol>
+    </section>
+  );
+  // Readers see the open questions first; everyone else sees answers first.
+  const a = group(t.groupOpen, open, 'q-group-open');
+  const b = group(t.groupDone, done, 'q-group-done');
+  return <>{props.readerId ? <>{a}{b}</> : <>{b}{a}</>}</>;
 }
