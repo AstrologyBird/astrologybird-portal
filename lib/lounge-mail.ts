@@ -9,13 +9,13 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 const COPY = {
   en: {
-    request: { subject: '{name} wants a private chat in the 11pm Club', line: '{name} would like to talk with you privately in the 11pm Club. Nobody can write to you before you say yes.' },
-    message: { subject: '{name} wrote to you in the 11pm Club', line: '{name} sent you a private message in the 11pm Club.' },
+    request: { subject: '{name} wants a private chat in Night Owls', line: '{name} would like to talk with you privately in Night Owls. Nobody can write to you before you say yes.' },
+    message: { subject: '{name} wrote to you in Night Owls', line: '{name} sent you a private message in Night Owls.' },
     cta: 'Open the club', off: 'You get this mail because private-chat mails are on. Turn them off under Edit profile in the club.',
   },
   nl: {
-    request: { subject: '{name} wil een privégesprek in The 11pm Club', line: '{name} wil graag privé met je praten in The 11pm Club. Niemand kan je schrijven voordat je ja zegt.' },
-    message: { subject: '{name} schreef je in The 11pm Club', line: '{name} stuurde je een privébericht in The 11pm Club.' },
+    request: { subject: '{name} wil een privégesprek in Night Owls', line: '{name} wil graag privé met je praten in Night Owls. Niemand kan je schrijven voordat je ja zegt.' },
+    message: { subject: '{name} schreef je in Night Owls', line: '{name} stuurde je een privébericht in Night Owls.' },
     cta: 'Open de club', off: 'Je krijgt deze mail omdat mails over privégesprekken aan staan. Zet ze uit via Profiel aanpassen in de club.',
   },
 } as const;

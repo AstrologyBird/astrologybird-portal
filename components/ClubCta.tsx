@@ -2,7 +2,7 @@ import type { Dictionary, Locale } from '../lib/i18n';
 import { localePath } from '../lib/i18n';
 import { ACCOUNTS_OPEN } from '../lib/supabase/config';
 
-/** Small break between chart parts: the way into The 11pm Club. */
+/** Small break between chart parts: the way into Night Owls. */
 export default function ClubCta({ lang, t, waitlistUrl }: { lang: Locale; t: Dictionary; waitlistUrl: string }) {
   const c = t.clubCta;
   return (
@@ -13,7 +13,7 @@ export default function ClubCta({ lang, t, waitlistUrl }: { lang: Locale; t: Dic
         <p>{c.text}</p>
       </div>
       {ACCOUNTS_OPEN
-        ? <a className="btn" href={localePath(lang, '/club')}>{c.cta}</a>
+        ? <a className="btn" data-badge={t.nav.clubBadge} href={localePath(lang, '/club')}>{c.cta}</a>
         : <a className="btn btn-ghost" href={waitlistUrl}>{c.ctaSoon}</a>}
     </aside>
   );
