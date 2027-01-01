@@ -125,10 +125,10 @@ export function mailWelcome(name: string, token: string) {
       h(`Thanks, ${first}. You can start right away.`) +
       p('Set up your reader profile now: your photo, a few lines about how you read, and what clients can book with you.') +
       button(url, 'Set up my profile') +
-      p('When it looks right, press <b>Send for review</b>. We read every profile ourselves and you hear from us by e-mail, also if it’s not a match.') +
+      p('When it looks right, press <b>Send for review</b>. A real person reads every profile, and you hear from us by e-mail, also if it’s not a match.') +
       p('<span style="color:#b8b4c8;font-size:14px">This link is only for you. Keep this e-mail: you can use the same link to change your profile later.</span>'),
     ),
-    text: `Thanks, ${first}. You can start right away.\n\nSet up your reader profile now (your photo, how you read, what clients can book): ${url}\n\nWhen it looks right, press "Send for review". We read every profile ourselves and you hear from us by e-mail, also if it's not a match.\n\nThis link is only for you. Keep this e-mail: you can use the same link to change your profile later.\n\nAstrologyBird`,
+    text: `Thanks, ${first}. You can start right away.\n\nSet up your reader profile now (your photo, how you read, what clients can book): ${url}\n\nWhen it looks right, press "Send for review". A real person reads every profile, and you hear from us by e-mail, also if it's not a match.\n\nThis link is only for you. Keep this e-mail: you can use the same link to change your profile later.\n\nAstrologyBird`,
   };
 }
 
