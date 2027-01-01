@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
         price_data: {
           currency: 'eur',
           unit_amount: offer.price_cents,
-          product_data: { name: `${offer.title} with ${reader.display_name}`, description: offer.kind === 'live' ? `${offer.minutes} minute live video session on AstrologyBird` : 'Written reading on AstrologyBird' },
+          product_data: { name: `${offer.title} with ${reader.display_name}`, description: `${offer.kind === 'live' ? `${offer.minutes} minute live video session` : 'Written reading'}. Sold by ${reader.display_name}; AstrologyBird arranges the booking and payment on their behalf.` },
         },
       }],
       customer_email: user.email,
@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
       payment_intent_data: { on_behalf_of: reader.stripe_account_id, transfer_group: booking.id, metadata: { booking_id: booking.id, reader_id: reader.id } },
       metadata: { booking_id: booking.id, kind: 'booking' },
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
-      custom_text: { submit: { message: `${reader.display_name.split(' ')[0]} has 48 hours to accept. If not, you get everything back automatically.` } },
+      custom_text: { submit: { message: `You buy this reading from ${reader.display_name}. AstrologyBird only arranges it. ${reader.display_name.split(' ')[0]} has 48 hours to accept; if not, you get everything back automatically.` } },
       success_url: `${appUrl()}/bookings/${booking.id}?paid=1`,
       cancel_url: `${appUrl()}/readers/${reader.slug}`,
     });
