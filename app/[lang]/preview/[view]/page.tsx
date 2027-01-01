@@ -15,7 +15,7 @@ import AccountClient from '../../../../components/AccountClient';
 import ClubChat from '../../../../components/ClubChat';
 import ReaderEditor from '../../../../components/ReaderEditor';
 import ReaderProfileView from '../../../../components/ReaderProfileView';
-import { CRAFTS, LANGUAGES, type Reader } from '../../../../lib/readers';
+import { CRAFTS, LANGUAGES, PORTAL, type Reader } from '../../../../lib/readers';
 import ChartLibrary from '../../../../components/ChartLibrary';
 import { libraryText } from '../../../../lib/library-i18n';
 import type { LibraryRow } from '../../../../lib/library';
@@ -58,7 +58,7 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
       { id: '44444444-4444-4444-4444-444444444444', reader_id: r.id, kind: 'in_person', title: 'Cards on a real table', description: 'An hour with your chart and the deck', minutes: 60, price_cents: 7000, active: true, position: 2, place: 'Utrecht' },
     ];
     if (view === 'reader-public') return <main className="reader-page"><ReaderProfileView r={{ ...r, status: 'listed' }} offers={offers} bookable /></main>;
-    return <main><ReaderEditor token="preview" initial={r} initialOffers={offers} crafts={CRAFTS} languages={LANGUAGES} countries={PAYOUT_COUNTRIES} portal="https://app.astrologybird.com" fee={feeLabel()} /></main>;
+    return <main><ReaderEditor token="preview" initial={r} initialOffers={offers} crafts={CRAFTS} languages={LANGUAGES} countries={PAYOUT_COUNTRIES} portal={PORTAL} fee={feeLabel()} /></main>;
   }
   if (view === 'booking-reader' || view === 'booking-client' || view === 'book' || view === 'booking-inperson-reader' || view === 'booking-inperson-client') {
     if (view === 'book') return <main className="booking-page"><section className="hero"><div className="eyebrow">45 min · live video · €55</div><h1>You + them, on the table</h1><p className="lead">with Luna Vermeer</p></section><BookForm offerId="x" kind="live" readerFirst="Luna" price="€55" defaultName="Sam" /></main>;
