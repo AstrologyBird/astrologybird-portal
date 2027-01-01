@@ -122,14 +122,22 @@ export async function POST(req: Request) {
       let answer = '';
       try {
         let final: Anthropic.Beta.BetaMessage | null = null;
+        let pending = '';
         for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
           const stream = ask(round < MAX_TOOL_ROUNDS - 1);
           for await (const event of stream) {
             if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
-              answer += event.delta.text;
-              controller.enqueue(encoder.encode(event.delta.text));
+              // The chat shows plain text: drop Markdown bold/italics markers. A lone trailing
+              // asterisk is held back in case the next chunk completes a "**".
+              let text = pending + event.delta.text;
+              pending = text.endsWith('*') ? '*' : '';
+              if (pending) text = text.slice(0, -1);
+              text = text.replace(/\*\*|__/g, '');
+              answer += text;
+              if (text) controller.enqueue(encoder.encode(text));
             }
           }
+          if (pending) { answer += pending; controller.enqueue(encoder.encode(pending)); pending = ''; }
           final = await stream.finalMessage();
           if (final.stop_reason !== 'tool_use') break;
           const calls = final.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === 'tool_use');
