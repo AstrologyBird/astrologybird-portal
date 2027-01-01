@@ -4,7 +4,7 @@ import { isLocale, localePath } from '../../../../../lib/i18n';
 import { supabaseServer } from '../../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../../lib/supabase/admin';
 import { OFFER_COLUMNS, bookingsOpen, type Offer } from '../../../../../lib/bookings';
-import { money } from '../../../../../lib/bookings-shared';
+import { money, offerLine } from '../../../../../lib/bookings-shared';
 import BookForm from '../../../../../components/BookForm';
 
 export const dynamic = 'force-dynamic';
@@ -30,7 +30,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
   return (
     <main className="booking-page">
       <section className="hero">
-        <div className="eyebrow">{offer.kind === 'live' ? `${offer.minutes} min · live video` : 'Written reading'} · {money(offer.price_cents)}</div>
+        <div className="eyebrow">{offerLine(offer)} · {money(offer.price_cents)}</div>
         <h1>{offer.title}</h1>
         <p className="lead">with {reader.display_name}</p>
       </section>

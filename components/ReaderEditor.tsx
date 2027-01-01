@@ -9,13 +9,13 @@ type Fields = {
   display_name: string; slug: string; tagline: string; bio: string;
   timezone: string; country: string; modalities: string[]; languages: string[]; agree: boolean;
 };
-type OfferRow = { id: string | null; kind: 'written' | 'live'; title: string; description: string; minutes: string; price: string };
-const toRow = (o: Offer): OfferRow => ({ id: o.id, kind: o.kind, title: o.title, description: o.description ?? '', minutes: o.minutes ? String(o.minutes) : '', price: (o.price_cents / 100).toFixed(o.price_cents % 100 ? 2 : 0) });
-const EMPTY_OFFER: OfferRow = { id: null, kind: 'live', title: '', description: '', minutes: '45', price: '' };
+type OfferRow = { id: string | null; kind: 'written' | 'live' | 'in_person'; title: string; description: string; minutes: string; price: string; place: string };
+const toRow = (o: Offer): OfferRow => ({ id: o.id, kind: o.kind, title: o.title, description: o.description ?? '', minutes: o.minutes ? String(o.minutes) : '', price: (o.price_cents / 100).toFixed(o.price_cents % 100 ? 2 : 0), place: o.place ?? '' });
+const EMPTY_OFFER: OfferRow = { id: null, kind: 'live', title: '', description: '', minutes: '45', price: '', place: '' };
 
 const FIELD_LABEL: Record<string, string> = {
   display_name: 'your name', tagline: 'a one-line tagline', bio: 'a few lines about how you read',
-  offers: 'at least one offer with a title and a price between €10 and €500 (live: 10 to 180 minutes)',
+  offers: 'at least one offer with a title and a price between €10 and €500 (live or in person: 10 to 180 minutes; in person also needs a town)',
   modalities: 'at least one craft', languages: 'at least one language', photo: 'a photo', country: 'your country',
   agree: 'your OK on the reader agreement',
 };
@@ -109,7 +109,8 @@ export default function ReaderEditor({ token, initial, initialOffers, crafts, la
   };
   const previewOffers: Offer[] = offers.filter((o) => o.title).map((o, i) => ({
     id: o.id ?? `new-${i}`, reader_id: reader.id, kind: o.kind, title: o.title, description: o.description || null,
-    minutes: o.kind === 'live' ? Number(o.minutes) || null : null, price_cents: Math.round(Number(o.price.replace(',', '.')) * 100) || 0, active: true, position: i,
+    minutes: o.kind !== 'written' ? Number(o.minutes) || null : null, price_cents: Math.round(Number(o.price.replace(',', '.')) * 100) || 0, active: true, position: i,
+    place: o.kind === 'in_person' ? o.place || null : null,
   }));
 
   return (
@@ -174,14 +175,20 @@ export default function ReaderEditor({ token, initial, initialOffers, crafts, la
                         <select value={o.kind} onChange={(e) => setOffer(i, { kind: e.target.value as OfferRow['kind'] })}>
                           <option value="live">Live video session</option>
                           <option value="written">Written reading</option>
+                          <option value="in_person">In person</option>
                         </select>
                       </label>
                       <label>Title<input maxLength={80} value={o.title} onChange={(e) => setOffer(i, { title: e.target.value })} placeholder={o.kind === 'live' ? 'Relationship reading' : 'Three-card answer'} /></label>
                     </div>
                     <div className="form-row">
-                      {o.kind === 'live' && <label>Minutes<input inputMode="numeric" maxLength={3} value={o.minutes} onChange={(e) => setOffer(i, { minutes: e.target.value })} /></label>}
+                      {o.kind !== 'written' && <label>Minutes<input inputMode="numeric" maxLength={3} value={o.minutes} onChange={(e) => setOffer(i, { minutes: e.target.value })} /></label>}
                       <label>Price (EUR)<input inputMode="decimal" maxLength={7} value={o.price} onChange={(e) => setOffer(i, { price: e.target.value })} placeholder="45" /></label>
                     </div>
+                    {o.kind === 'in_person' && (
+                      <label>Town<input maxLength={60} value={o.place} onChange={(e) => setOffer(i, { place: e.target.value })} placeholder="Utrecht" />
+                        <span className="hint">Only the town shows. You share the exact place after you accept. Meet somewhere public or at your practice.</span>
+                      </label>
+                    )}
                     <label>What they get<input maxLength={400} value={o.description} onChange={(e) => setOffer(i, { description: e.target.value })} placeholder="One line" /></label>
                     {offers.length > 1 && <button type="button" className="linklike" onClick={() => setOffers(offers.filter((_, j) => j !== i))}>Remove</button>}
                   </div>

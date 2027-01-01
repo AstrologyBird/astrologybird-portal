@@ -1,5 +1,6 @@
 import type { Reader } from '../lib/readers';
 import type { Offer } from '../lib/bookings';
+import { offerLine } from '../lib/bookings-shared';
 
 const price = (c: number) => `€${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
 
@@ -34,7 +35,7 @@ export default function ReaderProfileView({ r, offers = [], bookable = false, pr
             <div key={o.id} className="offer">
               <div>
                 <div className="offer-title">{o.title}</div>
-                <div className="hint">{o.kind === 'live' ? `${o.minutes} min · live video` : 'Written reading'}{o.description ? ` · ${o.description}` : ''}</div>
+                <div className="hint">{offerLine(o)}{o.description ? ` · ${o.description}` : ''}</div>
               </div>
               <div className="offer-buy">
                 <span className="offer-price">{price(o.price_cents)}</span>

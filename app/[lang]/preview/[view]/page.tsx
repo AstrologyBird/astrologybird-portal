@@ -48,21 +48,25 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
       payouts_ready: view === 'reader-public', country: 'NL', agreed_terms_at: null,
     };
     const offers: Offer[] = [
-      { id: '11111111-1111-1111-1111-111111111111', reader_id: r.id, kind: 'live', title: 'You + them, on the table', description: 'Your synastry and three cards', minutes: 45, price_cents: 5500, active: true, position: 0 },
-      { id: '22222222-2222-2222-2222-222222222222', reader_id: r.id, kind: 'written', title: 'The late-night question', description: 'One question, answered in writing within 3 days', minutes: null, price_cents: 2500, active: true, position: 1 },
+      { id: '11111111-1111-1111-1111-111111111111', reader_id: r.id, kind: 'live', title: 'You + them, on the table', description: 'Your synastry and three cards', minutes: 45, price_cents: 5500, active: true, position: 0, place: null },
+      { id: '22222222-2222-2222-2222-222222222222', reader_id: r.id, kind: 'written', title: 'The late-night question', description: 'One question, answered in writing within 3 days', minutes: null, price_cents: 2500, active: true, position: 1, place: null },
+      { id: '44444444-4444-4444-4444-444444444444', reader_id: r.id, kind: 'in_person', title: 'Cards on a real table', description: 'An hour with your chart and the deck', minutes: 60, price_cents: 7000, active: true, position: 2, place: 'Utrecht' },
     ];
     if (view === 'reader-public') return <main className="reader-page"><ReaderProfileView r={{ ...r, status: 'listed' }} offers={offers} bookable /></main>;
     return <main><ReaderEditor token="preview" initial={r} initialOffers={offers} crafts={CRAFTS} languages={LANGUAGES} countries={PAYOUT_COUNTRIES} portal="https://app.astrologybird.com" fee={feeLabel()} /></main>;
   }
-  if (view === 'booking-reader' || view === 'booking-client' || view === 'book') {
+  if (view === 'booking-reader' || view === 'booking-client' || view === 'book' || view === 'booking-inperson-reader' || view === 'booking-inperson-client') {
     if (view === 'book') return <main className="booking-page"><section className="hero"><div className="eyebrow">45 min · live video · €55</div><h1>You + them, on the table</h1><p className="lead">with Luna Vermeer</p></section><BookForm offerId="x" kind="live" readerFirst="Luna" price="€55" defaultName="Sam" /></main>;
     const b: Booking = {
       id: '33333333-3333-3333-3333-333333333333', reader_id: 'r', offer_id: null, client_id: '', client_name: 'Sam', kind: 'live', title: 'You + them, on the table', minutes: 45,
       price_cents: 5500, fee_cents: null, status: 'requested', question: 'He texted again after three months. Is this Venus retrograde or is he actually back?', preferred_times: 'Weekday evenings after 20:00',
-      scheduled_at: null, reading: null, issue_note: null, payment_intent_id: null, charge_id: null, transfer_id: null, refund_id: null, video_room: null,
+      scheduled_at: null, reading: null, issue_note: null, payment_intent_id: null, charge_id: null, transfer_id: null, refund_id: null, video_room: null, place: null, meeting_address: null,
       requested_at: null, accepted_at: null, delivered_at: null, completed_at: null, created_at: '2027-01-01T12:00:00Z',
     };
     const msgs: BookingMessage[] = [{ id: 1, sender: 'client', body: 'Sunday works too if that’s easier!', created_at: '2027-01-01T12:05:00Z' }];
+    const ip: Booking = { ...b, kind: 'in_person', title: 'Cards on a real table', minutes: 60, price_cents: 7000, place: 'Utrecht' };
+    if (view === 'booking-inperson-reader') return <main className="booking-page"><BookingView role="reader" booking={ip} messages={msgs} otherName="Sam" k="x" fee={feeFor(7000)} /></main>;
+    if (view === 'booking-inperson-client') return <main className="booking-page"><BookingView role="client" booking={{ ...ip, status: 'accepted', scheduled_at: '2027-01-05T19:30:00Z', meeting_address: 'Café De Zaak, Korte Minrebroederstraat 9, Utrecht' }} messages={msgs} otherName="Luna Vermeer" /></main>;
     return <main className="booking-page">{view === 'booking-reader'
       ? <BookingView role="reader" booking={b} messages={msgs} otherName="Sam" k="x" fee={feeFor(5500)} />
       : <BookingView role="client" booking={{ ...b, status: 'accepted', scheduled_at: '2027-01-05T19:30:00Z' }} messages={[...msgs, { id: 2, sender: 'system', body: 'Accepted. The session is on Tuesday 5 January 2027 at 20:30 CET.', created_at: '2027-01-01T13:00:00Z' }]} otherName="Luna Vermeer" />}</main>;

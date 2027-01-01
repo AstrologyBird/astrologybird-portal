@@ -7,12 +7,13 @@ import { ADMIN_TO, PORTAL, esc, sendMail } from './readers';
 // session happens here, and only afterwards the reader's share goes to their Stripe account.
 // Money never has to leave the platform, so the reader has no reason to ask for it elsewhere.
 
-export type OfferKind = 'written' | 'live';
+export type OfferKind = 'written' | 'live' | 'in_person';
+export { timed, offerLine } from './bookings-shared';
 export type Offer = {
   id: string; reader_id: string; kind: OfferKind; title: string; description: string | null;
-  minutes: number | null; price_cents: number; active: boolean; position: number;
+  minutes: number | null; price_cents: number; active: boolean; position: number; place: string | null;
 };
-export const OFFER_COLUMNS = 'id, reader_id, kind, title, description, minutes, price_cents, active, position';
+export const OFFER_COLUMNS = 'id, reader_id, kind, title, description, minutes, price_cents, active, position, place';
 export const MAX_OFFERS = 4;
 
 export type BookingStatus =
@@ -24,11 +25,12 @@ export type Booking = {
   status: BookingStatus; question: string | null; preferred_times: string | null; scheduled_at: string | null;
   reading: string | null; issue_note: string | null; payment_intent_id: string | null; charge_id: string | null;
   transfer_id: string | null; refund_id: string | null; video_room: string | null;
+  place: string | null; meeting_address: string | null;
   requested_at: string | null; accepted_at: string | null; delivered_at: string | null; completed_at: string | null;
   created_at: string;
 };
 export const BOOKING_COLUMNS =
-  'id, reader_id, offer_id, client_id, client_name, kind, title, minutes, price_cents, fee_cents, status, question, preferred_times, scheduled_at, reading, issue_note, payment_intent_id, charge_id, transfer_id, refund_id, video_room, requested_at, accepted_at, delivered_at, completed_at, created_at';
+  'id, reader_id, offer_id, client_id, client_name, kind, title, minutes, price_cents, fee_cents, status, question, preferred_times, scheduled_at, reading, issue_note, payment_intent_id, charge_id, transfer_id, refund_id, video_room, place, meeting_address, requested_at, accepted_at, delivered_at, completed_at, created_at';
 
 export type BookingMessage = { id: number; sender: 'client' | 'reader' | 'system'; body: string; created_at: string };
 
@@ -241,6 +243,7 @@ export async function mailReader(admin: SupabaseClient, b: Booking, kind: Reader
   const m = {
     request: { subject: `New booking: ${b.title}`, ...mail(`${b.client_name} wants a reading, ${first}.`, [
       `${b.title} · ${eur(b.price_cents)}. It’s paid already.`,
+      ...(b.kind === 'in_person' ? [`It’s in person${b.place ? ` in ${b.place}` : ''}. When you say yes, add where you meet: a public place or your practice.`] : []),
       `Say yes or no within ${ACCEPT_HOURS} hours. If you don’t answer, ${b.client_name} gets the money back.`,
     ], url, 'Open the booking') },
     canceled: { subject: `Booking canceled: ${b.title}`, ...mail('This booking was canceled.', [`${b.client_name} canceled ${b.title}. You don’t need to do anything.`], url, 'Open the booking') },
@@ -266,6 +269,8 @@ export async function mailClient(admin: SupabaseClient, b: Booking, kind: Client
     accepted: { subject: `${first} said yes`, ...mail(`${first} said yes.`, [
       b.kind === 'live' && b.scheduled_at
         ? `Your ${b.title} is on ${when(b.scheduled_at)}. The video room opens here 10 minutes before.`
+        : b.kind === 'in_person' && b.scheduled_at
+        ? `Your ${b.title} is on ${when(b.scheduled_at)}. The meeting place is on your booking page.`
         : `${first} is working on your reading. You get an e-mail as soon as it’s ready.`,
     ], url, 'See your booking') },
     declined: { subject: `${first} can’t take this one`, ...mail(`${first} can’t take this one.`, [`You get the full ${eur(b.price_cents)} back. It can take a few days to show.`], url, 'See your booking') },

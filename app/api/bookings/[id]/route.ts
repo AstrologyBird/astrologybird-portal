@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { supabaseServer } from '../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
 import {
-  BOOKING_COLUMNS, CANCEL_HOURS, feeFor, mailAdminIssue, mailClient, mailReader, move, note, payReader, readerKeyOk, refund, when,
+  BOOKING_COLUMNS, CANCEL_HOURS, timed, feeFor, mailAdminIssue, mailClient, mailReader, move, note, payReader, readerKeyOk, refund, when,
   type Booking,
 } from '../../../../lib/bookings';
 import { hasContactDetails } from '../../../../lib/no-contact';
@@ -55,12 +55,20 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       const { data: tax } = await admin.from('reader_private').select('tax_saved_at').eq('reader_id', b.reader_id).maybeSingle();
       if (!tax?.tax_saved_at) return NextResponse.json({ error: 'tax' }, { status: 409 });
       let scheduled: string | null = null;
-      if (b.kind === 'live') {
+      let meeting: string | null = null;
+      if (timed(b.kind)) {
         const t = Date.parse(str(body.scheduled_at, 40));
         if (!Number.isFinite(t) || t < Date.now() + HOUR || t > Date.now() + 60 * 24 * HOUR) return NextResponse.json({ error: 'time' }, { status: 400 });
         scheduled = new Date(t).toISOString();
       }
-      const r = await move(admin, id, ['requested'], { status: 'accepted', accepted_at: now, fee_cents: feeFor(b.price_cents), scheduled_at: scheduled });
+      if (b.kind === 'in_person') {
+        // The one place an address may be written. Still no links, e-mail, handles or phone numbers
+        // (a phone number is a run of 9+ digits; house numbers and postcodes are shorter).
+        meeting = str(body.meeting_address, 200);
+        const digits = (meeting.match(/\d[\d\s-]{7,}\d/g) ?? []).some((x) => x.replace(/\D/g, '').length >= 9);
+        if (meeting.length < 8 || digits || hasContactDetails(meeting.replace(/\d+/g, ''))) return NextResponse.json({ error: 'place' }, { status: 400 });
+      }
+      const r = await move(admin, id, ['requested'], { status: 'accepted', accepted_at: now, fee_cents: feeFor(b.price_cents), scheduled_at: scheduled, meeting_address: meeting });
       if (r) {
         await note(admin, id, scheduled ? `Accepted. The session is on ${when(scheduled)}.` : 'Accepted. The reading is on its way.');
         await mailClient(admin, r, 'accepted');
@@ -95,7 +103,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   if (role === 'client') {
     if (action === 'cancel') {
-      const free = b.status === 'requested' || (b.status === 'accepted' && b.kind === 'live' && b.scheduled_at && Date.parse(b.scheduled_at) - Date.now() > CANCEL_HOURS * HOUR);
+      const free = b.status === 'requested' || (b.status === 'accepted' && timed(b.kind) && b.scheduled_at && Date.parse(b.scheduled_at) - Date.now() > CANCEL_HOURS * HOUR);
       if (!free) return NextResponse.json({ error: 'state' }, { status: 409 });
       const r = await refund(admin, b, 'canceled', [b.status]);
       if (r) { await note(admin, id, 'You canceled. The full amount goes back.'); await mailReader(admin, r, 'canceled'); }
