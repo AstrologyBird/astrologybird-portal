@@ -125,11 +125,11 @@ export default function ReaderEditor({ token, initial, initialOffers, crafts, la
         {reader.payouts_ready ? (
           <>
             <div><strong>Payouts connected.</strong><p className="hint">Clients can book you once your profile is live. Payouts go out on the 1st of each month.</p></div>
-            <button type="button" className="btn btn-ghost btn-small" disabled={payoutState === 'busy'} onClick={() => payouts('dashboard')}>Open my payouts</button>
+            <button type="button" className="btn btn-ghost btn-small" disabled={payoutState === 'busy'} onClick={() => payouts('dashboard')}>Change bank details</button>
           </>
         ) : (
           <>
-            <div><strong>Connect your payouts</strong><p className="hint">Stripe checks who you are and where your money goes. Takes about five minutes. Until then, nobody can book you.</p></div>
+            <div><strong>Connect your payouts</strong><p className="hint">Stripe checks who you are and where your money goes. Takes about five minutes. No KvK number? Choose “Individual”. Until then, nobody can book you.</p></div>
             <button type="button" className="btn btn-small" disabled={payoutState === 'busy'} onClick={() => payouts('connect')}>{payoutState === 'busy' ? 'Opening Stripe…' : 'Connect payouts'}</button>
           </>
         )}
