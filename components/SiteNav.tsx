@@ -66,7 +66,7 @@ export function LangSwitch({ lang, label }: { lang: Locale; label: string }) {
   const path = basePath(usePathname());
   return (
     <span className="lang" role="group" aria-label={label}>
-      <a href={localePath('en', path)} hrefLang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
+      <a href={path.startsWith('/horoscoop') ? '/' : localePath('en', path)} hrefLang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
       <span aria-hidden="true">·</span>
       <a href={localePath('nl', path)} hrefLang="nl" aria-current={lang === 'nl' ? 'true' : undefined}>Nederlands</a>
     </span>
