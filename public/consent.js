@@ -44,6 +44,15 @@
     return true;
   }
 
+  // On pages that never load Google, keep their address (ids, keys) out of the
+  // referrer that the next page would otherwise pass on to Google.
+  if (!pageAllowed()) {
+    var meta = document.createElement('meta');
+    meta.name = 'referrer';
+    meta.content = 'strict-origin';
+    document.head.appendChild(meta);
+  }
+
   function read() {
     var m = document.cookie.match(/(?:^|;\s*)ab_consent=([^;]*)/);
     return m ? m[1] : null;
