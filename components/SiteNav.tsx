@@ -44,3 +44,15 @@ export function LangSwitch({ lang, label }: { lang: Locale; label: string }) {
     </span>
   );
 }
+
+/** Footer call to action for the club. Hidden where the visitor is already in or joining the club. */
+export function FooterClub({ lang, text, cta, href }: { lang: Locale; text: string; cta: string; href?: string }) {
+  const path = basePath(usePathname());
+  if (['/club', '/membership', '/bird', '/login'].some((p) => path === p || path.startsWith(`${p}/`))) return null;
+  return (
+    <div className="footer-club">
+      <span>{text}</span>
+      <a className="btn btn-small" href={href ?? localePath(lang, '/club')}>{cta}</a>
+    </div>
+  );
+}

@@ -15,7 +15,7 @@ export default function ClubWays({ lang, t, active }: { lang: Locale; t: Diction
           <span className={`way-tag way-tag-${key}`}>{c.tag}</span>
           <h2>{c.title}</h2>
           <p>{c.text}</p>
-          {on ? <span className="way-here">{w.here}</span> : <Link className={key === 'bird' ? 'btn' : 'btn btn-ghost'} href={localePath(lang, href)}>{c.cta}</Link>}
+          {on ? <span className="way-here">{w.here}</span> : <Link className={key === 'bird' && active === 'bird' ? 'btn' : key === 'chat' && active !== 'bird' ? 'btn' : 'btn btn-ghost'} href={localePath(lang, href)}>{c.cta}</Link>}
         </div>
       </div>
     );
@@ -30,7 +30,7 @@ export default function ClubWays({ lang, t, active }: { lang: Locale; t: Diction
   );
   return (
     <section className="ways">
-      {card('chat', '/club', people)}
+      {card('chat', '/club?chat=1#chat', people)}
       {card('bird', '/bird', <BirdMark />)}
     </section>
   );

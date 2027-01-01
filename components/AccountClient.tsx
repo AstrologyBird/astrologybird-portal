@@ -79,6 +79,14 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
         </section>
       )}
       {notice && <div className="notice" role="status">{notice}</div>}
+      {hasProfile && (
+        <nav className="acct-go" aria-label={t.acct.shortcuts}>
+          <a className="card acct-go-item" href={`${localePath(lang)}?me=1`}><span aria-hidden="true">☉</span>{t.acct.myChart}</a>
+          <a className="card acct-go-item" href={`${localePath(lang, '/relationship')}?a=me`}><span aria-hidden="true">⚭</span>{t.nav.relationship}</a>
+          <a className="card acct-go-item acct-go-club" href={localePath(lang, '/club')}><span aria-hidden="true">☾</span>{t.lounge.nav}</a>
+          <a className="card acct-go-item" href={localePath(lang, '/bird')}><span aria-hidden="true">✦</span>{t.bird.nav}</a>
+        </nav>
+      )}
       {error && !errorAt && <p className="error" role="alert" style={{ textAlign: 'center' }}>{error}</p>}
 
       <form className="card form" style={{ maxWidth: 'none', margin: 0 }} onSubmit={saveProfile}>
@@ -103,9 +111,6 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
           <button className="btn" type="submit" disabled={profileState === 'saving'}>
             {profileState === 'saving' ? t.acct.saving : profileState === 'saved' ? `✓ ${t.acct.saved}` : t.acct.save}
           </button>
-          {hasProfile && <a className="btn btn-ghost" href={`${localePath(lang)}?me=1`}>{t.acct.myChart}</a>}
-          {hasProfile && <a className="btn btn-ghost" href={localePath(lang, '/bird')}>✦ {t.bird.nav}</a>}
-          {hasProfile && <a className="btn btn-ghost" href={localePath(lang, '/constellation')}>{t.con.nav}</a>}
           {profileState === 'error' && <span className="error">{t.form.errorGeneric}</span>}
           {error && errorAt === 'profile' && <span className="error" role="alert">{error}</span>}
         </div>
@@ -147,7 +152,9 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
         )}
       </section>
 
-      <form method="post" action={`/auth/signout?lang=${lang}`} style={{ textAlign: 'center' }}>
+      <form method="post" action={`/auth/signout?lang=${lang}`} className="acct-foot">
+        {hasProfile && <a href={localePath(lang, '/constellation')}>{t.con.nav}</a>}
+        <a href={localePath(lang, '/membership')}>{t.acct.membership}</a>
         <button className="linkish" type="submit">{t.acct.signOut}</button>
       </form>
     </div>

@@ -18,7 +18,7 @@ const en = {
   acct: {
     myAccount: 'My account',
     loginTitle: 'Sign in or create your account',
-    loginLead: 'Enter your e-mail address. We send you a link: one click and you are in. No password needed.',
+    loginLead: 'No password. We e-mail you a link.',
     email: 'E-mail address',
     sendLink: 'Send me the link',
     sending: 'Sending…',
@@ -40,6 +40,9 @@ const en = {
     welcomeTitle: 'You are in.',
     welcomeText: 'Add your own birth details below. Then you can open your chart any time, compare it with the people you save and get the monthly e-mail.',
     accountTitle: 'Your AstrologyBird',
+    hi: 'Hi {name}',
+    shortcuts: 'Go to',
+    membership: 'Membership',
     signedInAs: 'Signed in as',
     signOut: 'Sign out',
     profileTitle: 'Your birth details',
@@ -538,7 +541,7 @@ const en = {
     prev: 'Previous',
     next: 'Next',
   },
-  footer: { privacy: 'Without an account, your birth data is only used to calculate the chart and is not stored. With an account, it is kept privately in the EU until you delete it.', back: 'Back to astrologybird.com', terms: 'Terms', privacyPolicy: 'Privacy' },
+  footer: { club: 'Still awake? The 11pm Club is open.', clubCta: 'Join the chat', privacy: 'No account? We don\'t store your birth data. With one, it stays private in the EU.', back: 'Back to astrologybird.com', terms: 'Terms', privacyPolicy: 'Privacy' },
 };
 
 export type Dictionary = typeof en;
@@ -552,7 +555,7 @@ const nl: Dictionary = {
   acct: {
     myAccount: 'Mijn account',
     loginTitle: 'Log in of maak je account',
-    loginLead: 'Vul je e-mailadres in. We sturen je een link: één klik en je bent binnen. Geen wachtwoord nodig.',
+    loginLead: 'Geen wachtwoord. We mailen je een link.',
     email: 'E-mailadres',
     sendLink: 'Stuur mij de link',
     sending: 'Versturen…',
@@ -574,6 +577,9 @@ const nl: Dictionary = {
     welcomeTitle: 'Je bent binnen.',
     welcomeText: 'Vul hieronder je eigen geboortegegevens in. Dan open je je horoscoop wanneer je wilt, vergelijk je hem met de mensen die je bewaart en krijg je de maandelijkse mail.',
     accountTitle: 'Jouw AstrologyBird',
+    hi: 'Hoi {name}',
+    shortcuts: 'Ga naar',
+    membership: 'Lidmaatschap',
     signedInAs: 'Ingelogd als',
     signOut: 'Uitloggen',
     profileTitle: 'Jouw geboortegegevens',
@@ -1072,7 +1078,7 @@ const nl: Dictionary = {
     prev: 'Vorige',
     next: 'Volgende',
   },
-  footer: { privacy: 'Zonder account worden je geboortegegevens alleen gebruikt om de horoscoop te berekenen en niet opgeslagen. Met een account bewaren we ze privé in de EU tot je ze verwijdert.', back: 'Terug naar astrologybird.com', terms: 'Voorwaarden', privacyPolicy: 'Privacy' },
+  footer: { club: 'Nog wakker? De 11pm Club is open.', clubCta: 'Ga naar de chat', privacy: 'Geen account? Dan bewaren we je geboortegegevens niet. Met account blijven ze privé in de EU.', back: 'Terug naar astrologybird.com', terms: 'Voorwaarden', privacyPolicy: 'Privacy' },
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, nl };

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { LOCALES, getDictionary, isLocale, localePath } from '../../lib/i18n';
 import AccountLink from '../../components/AccountLink';
-import { LangSwitch, NavLinks } from '../../components/SiteNav';
+import { FooterClub, LangSwitch, NavLinks } from '../../components/SiteNav';
 import { ACCOUNTS_OPEN } from '../../lib/supabase/config';
 import { APP_URL } from '../../lib/seo';
 import '../globals.css';
@@ -75,6 +75,7 @@ export default async function LangLayout({ children, params }: { children: React
           </header>
           {children}
           <footer className="footer">
+            <FooterClub lang={lang} text={t.footer.club} cta={t.footer.clubCta} href={ACCOUNTS_OPEN ? undefined : `${SITE}/#club`} />
             <LangSwitch lang={lang} label={t.nav.language} />
             <span>{t.footer.privacy}</span>
             <span className="footer-links">
