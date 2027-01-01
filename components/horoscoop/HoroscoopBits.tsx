@@ -28,9 +28,8 @@ export function ChartCta() {
   return (
     <aside className="card love-cta">
       <h3>Dit was je zonneteken</h3>
-      <p>Je eigen horoscoop laat ook je maan, je ascendant en alle planeten zien. Met je geboortetijd en plaats.</p>
+      <p>Je eigen horoscoop laat ook je maan en ascendant zien.</p>
       <a className="btn" data-badge="Gratis" href="/nl">Bereken mijn horoscoop</a>
-      <a className="love-more" href="/nl/relationship">Of kijk hoe jullie matchen</a>
     </aside>
   );
 }
