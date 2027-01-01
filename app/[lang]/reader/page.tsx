@@ -56,6 +56,11 @@ export default async function ReaderEditPage({ params, searchParams }: { params:
           </ul>
         </section>
       )}
+      <section className="card reader-bookings">
+        <h2>Your chart library</h2>
+        <p className="hint" style={{ margin: '0 0 12px' }}>Keep your clients&rsquo; charts in one place: search, tags, notes, CSV import. Sign in with the e-mail address you applied with.</p>
+        <a className="btn btn-small" href="/library">Open chart library</a>
+      </section>
       <ReaderEditor
         token={t} initial={{ ...found.reader, payouts_ready: ready }} initialOffers={(offers ?? []) as Offer[]}
         crafts={CRAFTS} languages={LANGUAGES} countries={PAYOUT_COUNTRIES} portal={PORTAL} fee={feeLabel()}

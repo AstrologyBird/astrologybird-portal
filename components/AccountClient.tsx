@@ -5,6 +5,7 @@ import { supabaseBrowser } from '../lib/supabase/browser';
 import { localePath, type Dictionary, type Locale } from '../lib/i18n';
 import { PENDING_KEY, inputFromProfile, personColumns, placeFromRow, placeLabel, type BirthInput, type PersonRow, type ProfileRow } from '../lib/people';
 import BirthFields from './BirthFields';
+import { libraryText } from '../lib/library-i18n';
 
 const emptyInput: BirthInput = { name: '', date: '', time: '', timeUnknown: false, place: null };
 
@@ -117,7 +118,10 @@ export default function AccountClient({ lang, t, userId, initialProfile, initial
       </form>
 
       <section className="card" style={{ display: 'grid', gap: 14 }}>
-        <h2 style={{ marginBottom: 0 }}>{t.acct.peopleTitle}</h2>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+          <h2 style={{ marginBottom: 0 }}>{t.acct.peopleTitle}</h2>
+          <a className="btn btn-small btn-ghost" href={localePath(lang, '/library')}>{libraryText(lang).nav} →</a>
+        </div>
         <p className="hint" style={{ margin: 0 }}>{t.acct.peopleLead}</p>
         {people.length === 0 && <p style={{ margin: 0, color: 'var(--muted)' }}>{t.acct.peopleEmpty}</p>}
         <ul className="people-list">
