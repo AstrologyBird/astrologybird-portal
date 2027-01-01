@@ -91,6 +91,38 @@ export function adminBookingKeyOk(bookingId: string, k: string | null | undefine
   if (!expected || !k || k.length !== expected.length) return false;
   return timingSafeEqual(Buffer.from(k), Buffer.from(expected));
 }
+/**
+ * A paid Checkout session moves its booking to "requested" and tells the reader. Called by the
+ * Stripe webhook and, as a back-up, when the client lands back on the booking page.
+ */
+export async function markPaid(admin: SupabaseClient, session: { id: string; payment_status: string; payment_intent: string | { id: string } | null; metadata: Record<string, string> | null }): Promise<Booking | null> {
+  const s = stripe();
+  const bookingId = session.metadata?.booking_id;
+  if (!s || !bookingId || session.payment_status !== 'paid') return null;
+  const piId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
+  const pi = piId ? await s.paymentIntents.retrieve(piId) : null;
+  const chargeId = pi ? (typeof pi.latest_charge === 'string' ? pi.latest_charge : pi.latest_charge?.id) : null;
+  const b = await move(admin, bookingId, ['pending_payment', 'canceled'], {
+    status: 'requested', requested_at: new Date().toISOString(), payment_intent_id: piId ?? null, charge_id: chargeId ?? null, closed_at: null,
+  });
+  if (b) await mailReader(admin, b, 'request');
+  return b;
+}
+
+/** Back-up for a late or missing webhook: asks Stripe about the booking's Checkout session. */
+export async function confirmPayment(admin: SupabaseClient, bookingId: string): Promise<void> {
+  const s = stripe();
+  if (!s) return;
+  const { data } = await admin.from('bookings').select('status, checkout_session_id').eq('id', bookingId).maybeSingle();
+  if (!data || data.status !== 'pending_payment' || !data.checkout_session_id) return;
+  try {
+    const session = await s.checkout.sessions.retrieve(data.checkout_session_id);
+    if (session.metadata?.booking_id === bookingId) await markPaid(admin, session);
+  } catch (err) {
+    console.error('checkout session lookup failed', (err as Error).message);
+  }
+}
+
 export const clientBookingUrl = (id: string) => `${PORTAL}/bookings/${id}`;
 export const readerBookingUrl = (id: string) => `${PORTAL}/reader/booking/${id}?k=${readerKey(id)}`;
 export const adminBookingUrl = (id: string) => `${PORTAL}/admin/bookings/${id}?k=${adminBookingKey(id)}`;

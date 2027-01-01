@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { isLocale, localePath } from '../../../../lib/i18n';
 import { supabaseServer } from '../../../../lib/supabase/server';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
-import { BOOKING_COLUMNS, sweep, type Booking, type BookingMessage } from '../../../../lib/bookings';
+import { BOOKING_COLUMNS, confirmPayment, sweep, type Booking, type BookingMessage } from '../../../../lib/bookings';
 import BookingView from '../../../../components/BookingView';
 
 export const dynamic = 'force-dynamic';
@@ -19,6 +19,7 @@ export default async function ClientBookingPage({ params, searchParams }: { para
   if (!user) redirect(`${localePath(lang, '/login')}?next=${encodeURIComponent(localePath(lang, `/bookings/${id}`))}`);
   const admin = supabaseAdmin();
   if (!admin) notFound();
+  if (paid === '1') await confirmPayment(admin, id);
   await sweep(admin, id);
   const { data } = await admin.from('bookings').select(BOOKING_COLUMNS).eq('id', id).eq('client_id', user.id).maybeSingle();
   if (!data) notFound();
