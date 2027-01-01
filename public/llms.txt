@@ -1,12 +1,14 @@
 # AstrologyBird
 
-> AstrologyBird is an astrology site for the questions that keep people up at night: who you are when nobody is watching, why one person still gets under your skin, what to do with the part of yourself you would rather not look at. It offers a free birth chart, a free relationship chart (synastry and composite) for you and someone else, a free 26-card astrology oracle, an AI astrologer called Ask the Bird, and Night Owls, a members' chat for astrology lovers.
+> AstrologyBird looks at life and love from the stars' side: astrology, cards and real readers. It offers a free birth chart, a free relationship chart (synastry and composite) for you and someone else, free guides to zodiac compatibility and Venus signs, a 26-card astrology oracle and a classic 78-card tarot to draw from, an AI astrologer called Ask the Bird, a directory of human readers, and Night Owls, a live chat for astrology lovers.
 
 Key facts:
 - Birth charts and relationship charts are free, with or without an account. Charts are calculated with the Swiss Ephemeris (Placidus houses by default, Whole Sign as an option). Without an exact birth time, the rising sign and houses are left out.
-- The relationship chart shows synastry (two charts overlaid, with aspects between them) and a composite chart (midpoints of both charts) for any two people.
-- The AstrologyBird Oracle has 26 cards: 12 zodiac signs and 10 planets, each paired with a Major Arcana tarot card, plus 4 soul points: Chiron, Black Moon Lilith, the North Node and the South Node. Every card has a message, a soul layer, a shadow side and a "Black Light": the gift hidden inside the shadow.
+- The relationship chart shows synastry (two charts overlaid, with every aspect between them) and a composite chart (midpoints of both charts) for any two people.
+- Compatibility guides cover all 12 signs and all 78 sign pairings, plus how each Venus sign loves and the synastry aspects that matter most. They never give compatibility percentages: the full answer is in both birth charts.
+- The AstrologyBird Oracle has 26 cards: 12 zodiac signs and 10 planets, each paired with a Major Arcana tarot card, plus 4 soul points: Chiron, Black Moon Lilith, the North Node and the South Node. Every card has a message, a soul layer, a shadow side and a "Black Light": the gift hidden inside the shadow. On Pull a card you can also draw from a classic 78-card tarot deck.
 - Ask the Bird is an AI that reads your calculated chart. The AI interprets; it does not calculate. Free accounts get 3 questions a month.
+- Readers: astrologers and card readers have a public profile at https://app.astrologybird.com/readers. Readers can apply at https://www.astrologybird.com/read-with-us and keep their clients' charts in a private chart library.
 - Night Owls is a live chat with other people (not an AI). The first 10 minutes are free once with a free account; membership is EUR 9.99 a month or EUR 89 a year, and includes unlimited questions to the Bird and a weekly recap e-mail.
 - Accounts use a sign-in link by e-mail, no password. Birth data is stored privately in the EU.
 - Astrology and card readings are for reflection, not fixed predictions, and are not medical, legal, financial or psychological advice.
@@ -14,13 +16,44 @@ Key facts:
 
 ## Start here
 
-- [Free birth chart](https://app.astrologybird.com/): planets, houses, aspects and your Sun, Moon and rising sign
 - [You + them: free relationship chart](https://app.astrologybird.com/relationship): synastry and composite chart for you and someone else
-- [Pull a card](https://www.astrologybird.com/oracle): draw a free oracle card or a spread
+- [Free birth chart](https://app.astrologybird.com/): planets, houses, aspects and your Sun, Moon and rising sign
+- [Pull a card](https://www.astrologybird.com/oracle): draw from the AstrologyBird Oracle or a classic tarot deck, one card or a spread
 - [Oracle card meanings](https://app.astrologybird.com/cards): all 26 cards, each with its own page
-- [Night Owls](https://www.astrologybird.com/#club): the members' chat for astrology lovers
-- [About](https://www.astrologybird.com/about)
+- [Find a reader](https://app.astrologybird.com/readers): profiles of astrologers and card readers
+- [Become a reader](https://www.astrologybird.com/read-with-us)
+- [Night Owls](https://app.astrologybird.com/club): live chat for astrology lovers
 - [Blog](https://www.astrologybird.com/blog): guides to astrology and the oracle
+
+## Love and compatibility
+
+- [Zodiac compatibility: every sign in love](https://app.astrologybird.com/compatibility): pick your sign, then theirs
+- [Synastry aspects: what each one means for love](https://app.astrologybird.com/synastry-aspects): Sun-Moon, Venus-Mars, Saturn, Pluto, the Nodes and more
+- [Venus signs: how you love](https://app.astrologybird.com/venus): your Venus sign in all 12 signs
+- [Aries compatibility](https://app.astrologybird.com/compatibility/aries): Aries in love and with every sign
+- [Taurus compatibility](https://app.astrologybird.com/compatibility/taurus): Taurus in love and with every sign
+- [Gemini compatibility](https://app.astrologybird.com/compatibility/gemini): Gemini in love and with every sign
+- [Cancer compatibility](https://app.astrologybird.com/compatibility/cancer): Cancer in love and with every sign
+- [Leo compatibility](https://app.astrologybird.com/compatibility/leo): Leo in love and with every sign
+- [Virgo compatibility](https://app.astrologybird.com/compatibility/virgo): Virgo in love and with every sign
+- [Libra compatibility](https://app.astrologybird.com/compatibility/libra): Libra in love and with every sign
+- [Scorpio compatibility](https://app.astrologybird.com/compatibility/scorpio): Scorpio in love and with every sign
+- [Sagittarius compatibility](https://app.astrologybird.com/compatibility/sagittarius): Sagittarius in love and with every sign
+- [Capricorn compatibility](https://app.astrologybird.com/compatibility/capricorn): Capricorn in love and with every sign
+- [Aquarius compatibility](https://app.astrologybird.com/compatibility/aquarius): Aquarius in love and with every sign
+- [Pisces compatibility](https://app.astrologybird.com/compatibility/pisces): Pisces in love and with every sign
+- [Venus in Aries: Love at first spark](https://app.astrologybird.com/venus/aries)
+- [Venus in Taurus: Love you can touch](https://app.astrologybird.com/venus/taurus)
+- [Venus in Gemini: Love as a conversation](https://app.astrologybird.com/venus/gemini)
+- [Venus in Cancer: Love that takes care of you](https://app.astrologybird.com/venus/cancer)
+- [Venus in Leo: Love with the lights on](https://app.astrologybird.com/venus/leo)
+- [Venus in Virgo: Love in the small things](https://app.astrologybird.com/venus/virgo)
+- [Venus in Libra: Love as a fair duet](https://app.astrologybird.com/venus/libra)
+- [Venus in Scorpio: Love that goes all the way down](https://app.astrologybird.com/venus/scorpio)
+- [Venus in Sagittarius: Love with the windows open](https://app.astrologybird.com/venus/sagittarius)
+- [Venus in Capricorn: Love built to last](https://app.astrologybird.com/venus/capricorn)
+- [Venus in Aquarius: Love with room to breathe](https://app.astrologybird.com/venus/aquarius)
+- [Venus in Pisces: Love like a dream](https://app.astrologybird.com/venus/pisces)
 
 ## Guides
 
@@ -68,4 +101,4 @@ Key facts:
 
 ## Optional
 
-- [Full text](https://app.astrologybird.com/llms-full.txt): this summary, the FAQ, all 26 card meanings and all guides in one file
+- [Full text](https://app.astrologybird.com/llms-full.txt): this summary, the FAQ, all compatibility and Venus texts, the synastry aspects, all 26 card meanings and all guides in one file
