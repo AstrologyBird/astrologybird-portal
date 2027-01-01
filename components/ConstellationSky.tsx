@@ -220,8 +220,8 @@ export default function ConstellationSky({ lang, t, initial }: { lang: Locale; t
         )}
 
         {sky.hidden > 0 && <p className="notice">{fill(t.con.hidden, { n: sky.hidden })}</p>}
-        <button type="button" className="btn btn-small btn-ghost" onClick={download}>{t.con.download}</button>
         <p className="hint">{t.con.privacy}</p>
+        <button type="button" className="btn btn-small btn-ghost" onClick={download}>{t.con.download}</button>
       </aside>
     </div>
   );

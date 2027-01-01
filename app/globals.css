@@ -824,3 +824,25 @@ label > .error { display: block; margin-top: 4px; }
   .q-body { font-size: 23px; }
   .q-a { padding: 16px; }
 }
+
+/* Horoscoop vandaag (/nl/horoscoop, Dutch only) */
+.hz-signs span { color: var(--gold); opacity: .85; }
+.hz-date { color: var(--muted); font-size: 17px; margin: 0; }
+.hz-reading { margin: 0 0 8px; }
+.love-body .hz-reading h2 { margin: 0 0 10px; }
+.hz-reading h3 { color: var(--gold); font-size: 19px; margin: 22px 0 4px; }
+.love-body .hz-main { font-family: var(--serif); font-size: 23px; line-height: 1.4; color: var(--ivory); }
+.love-body .hz-other { font-size: 14px; color: var(--quiet); }
+.love-body .hz-note { color: var(--ivory); border-left: 2px solid var(--gold); padding-left: 12px; margin-top: 16px; }
+.hz-cardday { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; margin: 32px 0 0; }
+.hz-cardday img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.hz-cardday h3 { color: var(--ivory); font-size: 22px; margin: 6px 0; }
+.love-body .hz-question { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--ivory); margin: 0 0 8px; }
+.hz-sky ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.hz-sky li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; color: var(--muted); line-height: 1.5; }
+.hz-sky li strong { color: var(--ivory); font-weight: 500; margin-right: 4px; }
+.hz-time { color: var(--gold); font-variant-numeric: tabular-nums; }
+.love-body .hz-sky-lead { color: var(--ivory); }
+.love-body .hz-retro { font-size: 14px; color: var(--quiet); margin-top: 14px; }
+.hz-jump { margin: 32px 0 0; }
+@media (max-width: 600px) { .love-body .hz-main { font-size: 20px; } .hz-cardday { grid-template-columns: 90px 1fr; gap: 14px; } }

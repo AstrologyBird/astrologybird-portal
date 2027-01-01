@@ -49,9 +49,9 @@ export default function BookForm({ offerId, kind, readerFirst, price, defaultNam
         <span>Start within 14 days. Once the reading is done, I can’t withdraw. I know readings are for reflection, not medical, legal or financial advice. I’m 18+.</span>
       </label>
       {err('consent')}
-      <button className="btn" type="submit" disabled={busy}>{busy ? 'Opening payment…' : `Pay ${price}`}</button>
       {kind === 'in_person' && <p className="hint">You meet in person. {readerFirst} shares the exact place once they say yes.</p>}
       <p className="hint">{readerFirst} has 48 hours to say yes. If not, you get everything back automatically.</p>
+      <button className="btn" type="submit" disabled={busy}>{busy ? 'Opening payment…' : `Pay ${price}`}</button>
       {error && <p className="error" role="alert">{error}</p>}
     </form>
   );
