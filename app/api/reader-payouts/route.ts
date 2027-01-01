@@ -1,5 +1,5 @@
 import { supabaseAdmin } from '../../../lib/supabase/admin';
-import { readerByToken } from '../../../lib/readers';
+import { ADMIN_TO, esc, readerByToken, reviewUrl, sendMail } from '../../../lib/readers';
 import { dashboardLink, onboardingLink } from '../../../lib/reader-payouts';
 
 // From the reader's own profile page: "Connect payouts" (Stripe onboarding) or "Open my payouts"
@@ -21,8 +21,17 @@ export async function POST(req: Request) {
     if (!url) return Response.json({ error: 'unavailable' }, { status: 503 });
     return Response.json({ url });
   } catch (err) {
-    const e = err as { code?: string; message?: string };
+    const e = err as { code?: string; message?: string; type?: string; requestId?: string };
     console.error('reader payouts link failed', e.code, e.message);
+    // The reader only sees a short note; AstrologyBird gets Stripe's own words, because most of
+    // these errors are about the platform's Connect settings, not about the reader.
+    const detail = `${e.type || ''} ${e.code || ''}\n${e.message || 'No message'}\nRequest: ${e.requestId || '-'}`.trim();
+    await sendMail({
+      to: ADMIN_TO,
+      subject: 'Stripe refused to open payouts for a reader',
+      html: `<p>A reader clicked <strong>Connect payouts</strong> and Stripe refused. This is Stripe's message:</p><pre style="white-space:pre-wrap">${esc(detail)}</pre><p>Reader: <a href="${reviewUrl(r.id)}">open profile</a></p>`,
+      text: `A reader clicked Connect payouts and Stripe refused. Stripe's message:\n${detail}\nReader: ${reviewUrl(r.id)}`,
+    }).catch(() => false);
     return Response.json({ error: 'stripe', code: e.code || 'unknown' }, { status: 502 });
   }
 }

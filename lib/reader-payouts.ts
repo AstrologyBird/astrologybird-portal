@@ -27,7 +27,11 @@ export async function onboardingLink(admin: SupabaseClient, reader: { id: string
       business_profile: { product_description: 'Astrology, tarot and oracle readings booked through AstrologyBird', url: `${PORTAL}/readers` },
       settings: { payouts: { schedule: { interval: 'monthly', monthly_anchor: 1 } } },
       metadata: { reader_id: reader.id },
-    }, { idempotencyKey: `reader-account-${reader.id}` });
+    }, {
+      // Keyed per hour: Stripe replays a cached error for the same key for 24 hours, so a fixed
+      // key would keep failing after a Connect setting was fixed in the Stripe dashboard.
+      idempotencyKey: `reader-account-${reader.id}-${new Date().toISOString().slice(0, 13)}`,
+    });
     account = a.id;
     await admin.from('readers').update({ stripe_account_id: account }).eq('id', reader.id);
   }

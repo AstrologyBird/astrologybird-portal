@@ -133,7 +133,7 @@ export default function ReaderEditor({ token, initial, initialOffers, crafts, la
             <button type="button" className="btn btn-small" disabled={payoutState === 'busy'} onClick={() => payouts('connect')}>{payoutState === 'busy' ? 'Opening Stripe…' : 'Connect payouts'}</button>
           </>
         )}
-        {payoutState === 'error' && <p className="error" role="alert">Stripe didn’t open. Please try again in a minute.</p>}
+        {payoutState === 'error' && <p className="error" role="alert">Stripe couldn’t open your payouts yet. We’ve been told and will sort it out, then you can try again.</p>}
       </section>
 
       <div className="reader-edit">
