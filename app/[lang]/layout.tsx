@@ -12,8 +12,8 @@ const SITE = 'https://www.astrologybird.com';
 // Google Tag Manager loads from /consent.js, and only after the visitor says yes.
 // It never loads on pages with account data, chat or sign-in, or with ids in the URL.
 const CONSENT_CONFIG = `window.AB_CONSENT=${JSON.stringify({
-  blockedPaths: ['/account', '/library', '/club', '/bird', '/login', '/constellation', '/unsubscribed', '/preview', '/auth'],
-  allowedParams: ['welcome', 'canceled', 'lang'],
+  blockedPaths: ['/account', '/library', '/club', '/bird', '/login', '/constellation', '/unsubscribed', '/preview', '/auth', '/admin', '/reader', '/bookings'],
+  allowedParams: ['welcome', 'canceled', 'lang', 'offer'],
 })};`;
 
 export const dynamicParams = false;
