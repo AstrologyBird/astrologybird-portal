@@ -19,6 +19,7 @@ import { CRAFTS, LANGUAGES, type Reader } from '../../../../lib/readers';
 import ChartLibrary from '../../../../components/ChartLibrary';
 import { libraryText } from '../../../../lib/library-i18n';
 import type { LibraryRow } from '../../../../lib/library';
+import { famousRows } from '../../../../lib/famous';
 import '../../../library.css';
 
 export const dynamic = 'force-dynamic';
@@ -83,7 +84,7 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
     const row = view === 'member' ? { status: 'active' as const, plan: 'yearly' as const, current_period_end: '2027-12-03T12:00:00Z', stripe_customer_id: 'cus_preview' } : null;
     return <main><section className="hero"><div className="eyebrow">{t.mem.eyebrow}</div><h1>{t.mem.title}</h1><p className="lead">{t.mem.lead}</p></section><MembershipClient lang={lang} t={t} row={row} open welcome={false} /></main>;
   }
-  if (view === 'library' || view === 'library-empty') {
+  if (view === 'library' || view === 'library-empty' || view === 'library-famous') {
     const l = libraryText(lang);
     const extra: Partial<LibraryRow>[] = [
       { kind: 'person', tags: ['client', '2027'], notes: 'Saturn return coming up. Wants to talk about leaving her job; look at the 10th house next time.', rodden: 'A', sun_sign: 'aquarius', moon_sign: 'leo', asc_sign: 'cancer' },
@@ -93,8 +94,9 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
       { kind: 'person', tags: ['family'], notes: null, rodden: null, sun_sign: 'pisces', moon_sign: 'aries', asc_sign: 'taurus' },
     ];
     const rows: LibraryRow[] = view === 'library-empty' ? [] : [
-      ...PEOPLE.map((p, i) => ({ ...p, ...extra[i], created_at: `2027-01-0${i + 1}T10:00:00Z` }) as LibraryRow),
-      { id: 'e1', name: 'Shop opening', relation: null, birth_date: '2027-03-20', birth_time: '09:00', time_unknown: false, place_name: 'Haarlem, Netherlands', lat: 52.38, lon: 4.64, timezone: 'Europe/Amsterdam', kind: 'event', tags: ['client'], notes: null, rodden: 'AA', sun_sign: 'aries', moon_sign: 'virgo', asc_sign: 'taurus', created_at: '2027-01-06T10:00:00Z' },
+      ...PEOPLE.map((p, i) => ({ ...p, ...extra[i], created_at: `2027-01-0${i + 1}T10:00:00Z`, collection: null, collection_key: null }) as LibraryRow),
+      ...(view === 'library-famous' ? famousRows('preview', l.famousTag, new Set()).slice(0, 6).map((f, i) => ({ ...f, id: `f${i}`, created_at: '2027-01-07T10:00:00Z' }) as unknown as LibraryRow) : []),
+      { id: 'e1', name: 'Shop opening', relation: null, birth_date: '2027-03-20', birth_time: '09:00', time_unknown: false, place_name: 'Haarlem, Netherlands', lat: 52.38, lon: 4.64, timezone: 'Europe/Amsterdam', kind: 'event', tags: ['client'], notes: null, rodden: 'AA', sun_sign: 'aries', moon_sign: 'virgo', asc_sign: 'taurus', created_at: '2027-01-06T10:00:00Z', collection: null, collection_key: null },
     ];
     return (
       <main>

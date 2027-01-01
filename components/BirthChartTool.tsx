@@ -179,7 +179,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
         <div className="form-row">
           <label>
             {t.form.date}
-            <input type="date" required min="1800-01-01" max="2399-12-31" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+            <input type="date" required min="1600-01-01" max="2399-12-31" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
           </label>
           <label>
             {t.form.time}

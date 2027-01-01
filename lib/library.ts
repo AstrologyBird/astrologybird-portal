@@ -11,13 +11,15 @@ export interface LibraryRow extends PersonRow {
   moon_sign: SignKey | null;
   asc_sign: SignKey | null;
   created_at: string;
+  collection: 'famous-women' | null;
+  collection_key: string | null;
 }
 
 export const RODDEN = ['AA', 'A', 'B', 'C', 'DD', 'X'] as const;
 export type Rodden = (typeof RODDEN)[number];
 
 export const LIBRARY_COLUMNS =
-  'id, name, relation, birth_date, birth_time, time_unknown, place_name, lat, lon, timezone, kind, tags, notes, rodden, sun_sign, moon_sign, asc_sign, created_at';
+  'id, name, relation, birth_date, birth_time, time_unknown, place_name, lat, lon, timezone, kind, tags, notes, rodden, sun_sign, moon_sign, asc_sign, created_at, collection, collection_key';
 
 /** "client, 2027 ,, Client" → ["client", "2027"] (max 12, each max 30 characters). */
 export function parseTags(s: string): string[] {
@@ -82,7 +84,7 @@ export function normaliseDate(s: string): string | null {
   else if ((hit = t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/))) { d = +hit[1]; m = +hit[2]; y = +hit[3]; }
   else return null;
   const dt = new Date(Date.UTC(y, m - 1, d));
-  if (y < 1800 || y > 2399 || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  if (y < 1600 || y > 2399 || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
   return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 

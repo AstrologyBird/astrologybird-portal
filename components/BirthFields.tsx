@@ -15,7 +15,7 @@ export default function BirthFields({ value, set, lang, t, nameLabel, extra, pla
       <div className="form-row">
         <label>
           {t.form.date}
-          <input type="date" required min="1800-01-01" max="2399-12-31" value={value.date} onChange={(e) => set({ ...value, date: e.target.value })} />
+          <input type="date" required min="1600-01-01" max="2399-12-31" value={value.date} onChange={(e) => set({ ...value, date: e.target.value })} />
         </label>
         <label>
           {t.form.time}

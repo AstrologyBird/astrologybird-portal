@@ -9,6 +9,7 @@ import { SIGNS, SIGN_GLYPH } from '../lib/glyphs';
 import { RODDEN, LIBRARY_COLUMNS, mapHeader, normaliseDate, normaliseTime, parseCsv, parseTags, toCsv, type LibraryRow, type Rodden } from '../lib/library';
 import type { LibraryText } from '../lib/library-i18n';
 import BirthFields from './BirthFields';
+import { FAMOUS_WOMEN, famousRows } from '../lib/famous';
 
 type Sort = 'added' | 'name' | 'birth';
 type Point = 'sun' | 'moon' | 'asc';
@@ -55,7 +56,10 @@ export default function ChartLibrary({ lang, t, l, userId, initialRows, max, has
   const importRef = useRef<HTMLElement>(null);
   const filling = useRef(new Set<string>());
 
-  const full = rows.length >= max;
+  // Ready-made collections (famous women) don't count towards the limit.
+  const own = rows.filter((r) => !r.collection).length;
+  const famous = rows.filter((r) => r.collection === 'famous-women');
+  const full = own >= max;
 
   // Sun, Moon and Rising are stored with each chart so the list can show and filter them.
   // Charts saved elsewhere (or imported) get them here, a few at a time.
@@ -169,7 +173,7 @@ export default function ChartLibrary({ lang, t, l, userId, initialRows, max, has
     if (col.name === undefined || col.date === undefined || (col.place === undefined && (col.lat === undefined || col.timezone === undefined))) {
       setImportError(l.importNone); return;
     }
-    const room = Math.max(0, max - rows.length);
+    const room = Math.max(0, max - own);
     const body = grid.slice(1);
     const take = body.slice(0, Math.min(room, 2000));
     if (body.length > take.length) setImportError(fill(l.importMax, { n: take.length }));
@@ -237,6 +241,29 @@ export default function ChartLibrary({ lang, t, l, userId, initialRows, max, has
     }
   };
 
+  const addFamous = async () => {
+    setBusy(true); setError(null); setNotice(null);
+    const have = new Set(famous.map((r) => r.collection_key ?? ''));
+    const { data, error: err } = await sb.from('people').insert(famousRows(userId, l.famousTag, have)).select(LIBRARY_COLUMNS);
+    setBusy(false);
+    if (err || !data) { setError(l.errorGeneric); return; }
+    setRows((all) => [...(data as unknown as LibraryRow[]), ...all]);
+    setNotice(fill(l.famousAdded, { n: data.length }));
+  };
+
+  const removeFamous = async () => {
+    if (!window.confirm(fill(l.famousConfirm, { n: famous.length }))) return;
+    setBusy(true); setError(null); setNotice(null);
+    const { error: err } = await sb.from('people').delete().eq('collection', 'famous-women');
+    setBusy(false);
+    if (err) { setError(l.errorGeneric); return; }
+    const gone = new Set(famous.map((r) => r.id));
+    setRows((all) => all.filter((r) => !gone.has(r.id)));
+    setSelected((ids) => ids.filter((id) => !gone.has(id)));
+    if (tag === l.famousTag) setTag('');
+    setNotice(l.famousRemoved);
+  };
+
   const chosen = selected.map((id) => rows.find((r) => r.id === id)).filter(Boolean) as LibraryRow[];
   const three = (r: LibraryRow) => [r.sun_sign, r.moon_sign, r.asc_sign];
 
@@ -248,7 +275,7 @@ export default function ChartLibrary({ lang, t, l, userId, initialRows, max, has
           <button type="button" className="btn btn-ghost" onClick={() => { setImporting((v) => !v); setEditing(null); setImported(null); setImportError(null); setTimeout(() => importRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }} disabled={full}>{l.import}</button>
           {rows.length > 0 && <button type="button" className="btn btn-ghost" onClick={exportCsv}>{l.export}</button>}
         </div>
-        <span className="lib-count">{fill(l.count, { n: rows.length, max })}</span>
+        <span className="lib-count">{fill(l.count, { n: own, max })}</span>
       </div>
 
       {full && (
@@ -257,6 +284,24 @@ export default function ChartLibrary({ lang, t, l, userId, initialRows, max, has
         </p>
       )}
       {notice && <p className="notice" role="status">{notice}</p>}
+      {error && !editing && <p className="error" role="alert">{error}</p>}
+
+      <section className={`card lib-famous${famous.length ? ' lib-famous-in' : ''}`}>
+        <span className="lib-famous-mark" aria-hidden="true">☆</span>
+        <div>
+          <strong>{l.famousTitle}</strong>
+          <span className="lib-sub">
+            {famous.length ? fill(l.famousIn, { n: famous.length }) : fill(l.famousLead, { n: FAMOUS_WOMEN.length })}
+            {' · '}<a href="https://www.astro.com/astro-databank/Main_Page" target="_blank" rel="noopener">{l.famousSource}</a>
+          </span>
+        </div>
+        {famous.length === 0
+          ? <button type="button" className="btn btn-small" disabled={busy} onClick={addFamous}>{l.famousAdd}</button>
+          : <span className="lib-actions">
+              {tag !== l.famousTag && <button type="button" className="btn btn-small btn-ghost" onClick={() => setTag(l.famousTag)}>{l.famousTag}</button>}
+              <button type="button" className="linkish" disabled={busy} onClick={removeFamous}>{l.famousRemove}</button>
+            </span>}
+      </section>
 
       {importing && (
         <section className="card lib-panel" ref={importRef}>
