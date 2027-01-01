@@ -1,6 +1,6 @@
 /** The membership and its chat. Change the name here and it changes everywhere in the portal. */
-export const CLUB = 'The 11pm Club';
-export const CLUB_SHORT = '11pm Club';
+export const CLUB = 'Night Owls';
+export const CLUB_SHORT = 'Night Owls';
 
 export const LOCALES = ['en', 'nl'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -14,7 +14,7 @@ const en = {
     title: 'Free birth chart · AstrologyBird',
     description: 'Calculate your birth chart with Swiss Ephemeris precision: planets, houses, aspects and your Sun, Moon and Rising sign.',
   },
-  nav: { home: 'astrologybird.com', account: 'Create your free account', chart: 'Your chart', relationship: 'You + them', card: 'Pull a card', blog: 'Blog', label: 'Main menu', language: 'Language' },
+  nav: { home: 'astrologybird.com', account: 'Create account', freeBadge: 'Free', clubBadge: '10 min free', chart: 'Your chart', relationship: 'You + them', card: 'Pull a card', blog: 'Blog', label: 'Main menu', language: 'Language' },
   acct: {
     myAccount: 'My account',
     loginTitle: 'Sign in or create your account',
@@ -32,7 +32,7 @@ const en = {
     resent: 'Sent again.',
     otherEmail: 'Use another address',
     ctx: {
-      club: { title: 'Sign in to enter the 11pm Club', lead: 'Just your e-mail, no password. Your first 10 minutes in the chat are free.' },
+      club: { title: 'Sign in to join Night Owls', lead: 'Just your e-mail, no password. Your first 10 minutes in the chat are free.' },
       membership: { title: 'Sign in to become a member', lead: 'Just your e-mail, no password. After that you choose monthly or yearly.' },
       bird: { title: 'Sign in to ask the Bird', lead: 'Just your e-mail, no password. Your first questions are free.' },
       save: { title: 'Sign in to keep this chart', lead: 'Just your e-mail, no password. We save the chart you were looking at.' },
@@ -143,7 +143,7 @@ const en = {
     },
   },
   rel: {
-    saveBoth: 'Save both to my account',
+    saveBoth: 'Save both',
     metaTitle: 'Relationship chart: synastry and composite · AstrologyBird',
     metaDescription: 'Compare two birth charts. See the aspects between you, where your planets land in each other\'s houses, and the composite chart of your relationship.',
     eyebrow: 'Relationship chart',
@@ -262,7 +262,7 @@ const en = {
     warnFallback: 'Placidus houses do not work this close to the pole, so we used Porphyry houses.',
     next: 'Now theirs.',
     nextText: 'The one who is on your mind tonight. Put their chart next to yours and see what happens between you.',
-    nextCta: 'Your chart + theirs, free',
+    nextCta: 'Compare with someone',
     save: 'Save this chart',
     saveText: 'Create a free AstrologyBird account to keep your chart, add the people you love for relationship readings, and get the monthly AstrologyBird e-mail.',
     saveTextSignedIn: 'Add this chart to your people, so you can open it or compare it with yours any time.',
@@ -306,7 +306,7 @@ const en = {
   clubCta: {
     title: `Up with this chart? Join ${CLUB}.`,
     text: 'Talk live with other birds who are awake right now. Same sky, different night.',
-    cta: 'Come in, first 10 minutes free',
+    cta: 'Come in',
     ctaSoon: 'Save me a seat',
   },
   lounge: {
@@ -512,7 +512,36 @@ const en = {
     cta: 'Back to my chart',
     account: 'My account',
   },
-  footer: { club: 'Still awake? The 11pm Club is open.', clubCta: 'Join the chat', privacy: 'No account? We don\'t store your birth data. With one, it stays private in the EU.', back: 'Back to astrologybird.com', terms: 'Terms', privacyPolicy: 'Privacy' },
+  cards: {
+    indexMetaTitle: 'Oracle card meanings: all 26 cards · AstrologyBird',
+    indexMetaDescription: 'What each AstrologyBird oracle card means: the 12 signs, 10 planets, Chiron, Lilith and the Nodes. Message, shadow side and a question for each card.',
+    eyebrow: 'Oracle card meanings',
+    indexTitle: 'Every card, light and shadow.',
+    indexLead: 'Tap a card to read it.',
+    suites: { signs: 'The signs', planets: 'The planets', soulpoints: 'Soul points' } as Record<string, string>,
+    cardWord: 'oracle card',
+    meaning: 'meaning',
+    message: 'The message',
+    shadow: 'Shadow side',
+    soul: 'Soul layer',
+    blackLight: 'Black Light',
+    blackLightNote: 'The gift hidden inside the shadow.',
+    tarot: 'Tarot card',
+    element: 'Element',
+    ruler: 'Ruler',
+    dates: 'Dates',
+    elements: { fire: 'Fire', earth: 'Earth', air: 'Air', water: 'Water' } as Record<string, string>,
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    to: 'to',
+    question: 'Ask yourself',
+    affirmation: 'Say it out loud',
+    pull: 'Pull your own card',
+    chart: 'Make my chart, free',
+    all: 'All cards',
+    prev: 'Previous',
+    next: 'Next',
+  },
+  footer: { club: 'Still awake? Night Owls is open.', clubCta: 'Join the chat', privacy: 'No account? We don\'t store your birth data. With one, it stays private in the EU.', back: 'Back to astrologybird.com', terms: 'Terms', privacyPolicy: 'Privacy' },
 };
 
 export type Dictionary = typeof en;
@@ -522,7 +551,7 @@ const nl: Dictionary = {
     title: 'Gratis geboortehoroscoop · AstrologyBird',
     description: 'Bereken je geboortehoroscoop met de precisie van de Swiss Ephemeris: planeten, huizen, aspecten en je zon, maan en ascendant.',
   },
-  nav: { home: 'astrologybird.com', account: 'Maak je gratis account', chart: 'Jouw horoscoop', relationship: 'Jij + die ander', card: 'Trek een kaart', blog: 'Blog', label: 'Hoofdmenu', language: 'Taal' },
+  nav: { home: 'astrologybird.com', account: 'Account maken', freeBadge: 'Gratis', clubBadge: '10 min gratis', chart: 'Jouw horoscoop', relationship: 'Jij + die ander', card: 'Trek een kaart', blog: 'Blog', label: 'Hoofdmenu', language: 'Taal' },
   acct: {
     myAccount: 'Mijn account',
     loginTitle: 'Log in of maak je account',
@@ -540,7 +569,7 @@ const nl: Dictionary = {
     resent: 'Opnieuw verstuurd.',
     otherEmail: 'Ander adres gebruiken',
     ctx: {
-      club: { title: 'Log in om de 11pm Club in te gaan', lead: 'Alleen je e-mailadres, geen wachtwoord. Je eerste 10 minuten in de chat zijn gratis.' },
+      club: { title: 'Log in om bij Night Owls te komen', lead: 'Alleen je e-mailadres, geen wachtwoord. Je eerste 10 minuten in de chat zijn gratis.' },
       membership: { title: 'Log in om lid te worden', lead: 'Alleen je e-mailadres, geen wachtwoord. Daarna kies je maandelijks of jaarlijks.' },
       bird: { title: 'Log in om het de Bird te vragen', lead: 'Alleen je e-mailadres, geen wachtwoord. Je eerste vragen zijn gratis.' },
       save: { title: 'Log in om deze horoscoop te bewaren', lead: 'Alleen je e-mailadres, geen wachtwoord. We bewaren de horoscoop die je net bekeek.' },
@@ -651,7 +680,7 @@ const nl: Dictionary = {
     },
   },
   rel: {
-    saveBoth: 'Bewaar ze allebei in mijn account',
+    saveBoth: 'Bewaar allebei',
     metaTitle: 'Relatiehoroscoop: synastrie en composiet · AstrologyBird',
     metaDescription: 'Vergelijk twee geboortehoroscopen. Zie de aspecten tussen jullie, in welke huizen jullie planeten bij elkaar vallen en de composiethoroscoop van jullie relatie.',
     eyebrow: 'Relatiehoroscoop',
@@ -770,7 +799,7 @@ const nl: Dictionary = {
     warnFallback: 'Placidus-huizen werken niet zo dicht bij de pool, daarom gebruikten we Porphyrius-huizen.',
     next: 'Nu die van hen.',
     nextText: 'Degene aan wie je vannacht denkt. Leg hun horoscoop naast de jouwe en zie wat er tussen jullie gebeurt.',
-    nextCta: 'Jouw horoscoop + die van hen, gratis',
+    nextCta: 'Vergelijk met iemand',
     save: 'Bewaar deze horoscoop',
     saveText: 'Maak een gratis AstrologyBird-account om je horoscoop te bewaren, je dierbaren toe te voegen voor relatie-duidingen en de maandelijkse AstrologyBird-mail te krijgen.',
     saveTextSignedIn: 'Voeg deze horoscoop toe aan je mensen, zodat je hem altijd kunt openen of met de jouwe kunt vergelijken.',
@@ -814,7 +843,7 @@ const nl: Dictionary = {
   clubCta: {
     title: `Wakker met deze horoscoop? Kom bij ${CLUB}.`,
     text: 'Praat live met andere birds die nu ook nog op zijn. Zelfde hemel, andere nacht.',
-    cta: 'Kom binnen, eerste 10 minuten gratis',
+    cta: 'Kom binnen',
     ctaSoon: 'Houd een plek vrij',
   },
   lounge: {
@@ -1020,7 +1049,36 @@ const nl: Dictionary = {
     cta: 'Terug naar mijn horoscoop',
     account: 'Mijn account',
   },
-  footer: { club: 'Nog wakker? De 11pm Club is open.', clubCta: 'Ga naar de chat', privacy: 'Geen account? Dan bewaren we je geboortegegevens niet. Met account blijven ze privé in de EU.', back: 'Terug naar astrologybird.com', terms: 'Voorwaarden', privacyPolicy: 'Privacy' },
+  cards: {
+    indexMetaTitle: 'Betekenis orakelkaarten: alle 26 kaarten · AstrologyBird',
+    indexMetaDescription: 'Wat elke AstrologyBird-orakelkaart betekent: de 12 tekens, 10 planeten, Chiron, Lilith en de maansknopen. Boodschap, schaduwkant en een vraag per kaart.',
+    eyebrow: 'Betekenis orakelkaarten',
+    indexTitle: 'Elke kaart, licht en schaduw.',
+    indexLead: 'Tik op een kaart om hem te lezen.',
+    suites: { signs: 'De tekens', planets: 'De planeten', soulpoints: 'Zielspunten' },
+    cardWord: 'orakelkaart',
+    meaning: 'betekenis',
+    message: 'De boodschap',
+    shadow: 'Schaduwkant',
+    soul: 'Zielslaag',
+    blackLight: 'Black Light',
+    blackLightNote: 'Het geschenk dat in de schaduw verstopt zit.',
+    tarot: 'Tarotkaart',
+    element: 'Element',
+    ruler: 'Heerser',
+    dates: 'Data',
+    elements: { fire: 'Vuur', earth: 'Aarde', air: 'Lucht', water: 'Water' },
+    months: ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
+    to: 'tot',
+    question: 'Vraag jezelf',
+    affirmation: 'Zeg het hardop',
+    pull: 'Trek je eigen kaart',
+    chart: 'Maak mijn horoscoop, gratis',
+    all: 'Alle kaarten',
+    prev: 'Vorige',
+    next: 'Volgende',
+  },
+  footer: { club: 'Nog wakker? Night Owls is open.', clubCta: 'Ga naar de chat', privacy: 'Geen account? Dan bewaren we je geboortegegevens niet. Met account blijven ze privé in de EU.', back: 'Terug naar astrologybird.com', terms: 'Voorwaarden', privacyPolicy: 'Privacy' },
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, nl };

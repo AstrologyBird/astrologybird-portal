@@ -69,7 +69,7 @@ redirect URLs `https://app.astrologybird.com/**`, `https://*-astrology-bird.verc
 - Schema: `supabase/migrations/20261107100000_reader_directory.sql` (applied 2026-11-11): reader directory tables for marketplace phase 1.
 - Card art for the web: `public/cards/*.jpg` (360 px wide, made from the deck PNGs).
 
-## The 11pm Club chat
+## Night Owls chat
 
 - `/club`: chat between signed-in people in four rooms (`ROOMS` in `lib/lounge.ts`). First visit asks for a room name,
   an optional sign, 18+ and the house rules. Others only ever see that name, the sign and the messages: no real name,
@@ -92,7 +92,7 @@ redirect URLs `https://app.astrologybird.com/**`, `https://*-astrology-bird.verc
   under `/api/lounge` touch them, with `SUPABASE_SECRET_KEY`.
 - The club name lives in one place: `CLUB` in `lib/i18n.ts`.
 
-## The 11pm Club membership (Stripe)
+## Night Owls membership (Stripe)
 
 - `/membership`: plans (monthly €9.99, yearly €89; no VAT, KOR small business scheme), a required
   "start now, I waive my 14-day withdrawal right" checkbox, then Stripe Checkout (`/api/checkout`, iDEAL/card,

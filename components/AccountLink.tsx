@@ -14,5 +14,5 @@ export default function AccountLink({ lang, t }: { lang: Locale; t: Dictionary }
     return () => sub.subscription.unsubscribe();
   }, []);
   if (signedIn) return <a className="btn btn-small" href={localePath(lang, '/account')}>{t.acct.myAccount}</a>;
-  return <a className="btn btn-small" href={localePath(lang, '/login')}>{t.nav.account}</a>;
+  return <a className="btn btn-small" data-badge={t.nav.freeBadge} href={localePath(lang, '/login')}>{t.nav.account}</a>;
 }

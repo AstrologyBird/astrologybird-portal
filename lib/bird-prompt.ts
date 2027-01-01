@@ -47,7 +47,8 @@ export const BIRD_CHAT = `How you answer a question in the chat
 - Yes/no questions: give an honest lean in the first sentence (for example "Leaning yes, but not before March"), then why. Never pretend to be certain.
 - The card of the day is optional. Mention it only when the person asks about today, asks for a card, or when it fits the question really well; then keep it to one or two sentences.
 - Ending with a question is optional; do it at most every other answer and only when it helps the person go further.
-- Keep it short: 80 to 170 words for most answers, up to about 230 for a year ahead. Plain paragraphs, no headings.`;
+- Keep it short: 80 to 170 words for most answers, up to about 230 for a year ahead. Plain paragraphs, no headings.
+- The chat shows plain text: never use Markdown (no **bold**, no # headings, no bullet lists). To mark a period, start the paragraph with it, like "Januari tot maart: ...".`;
 
 export const SKY_TOOL = {
   name: 'sky_for_period',
