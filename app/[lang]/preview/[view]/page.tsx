@@ -6,6 +6,7 @@ import type { PersonRow, ProfileRow } from '../../../../lib/people';
 import { loadSky } from '../../../../lib/constellation-server';
 import ConstellationSky from '../../../../components/ConstellationSky';
 import MembershipClient from '../../../../components/MembershipClient';
+import AccountClient from '../../../../components/AccountClient';
 import ClubChat from '../../../../components/ClubChat';
 import ReaderEditor from '../../../../components/ReaderEditor';
 import ReaderProfileView from '../../../../components/ReaderProfileView';
@@ -50,6 +51,9 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
   if (view === 'membership' || view === 'member') {
     const row = view === 'member' ? { status: 'active' as const, plan: 'yearly' as const, current_period_end: '2027-12-03T12:00:00Z', stripe_customer_id: 'cus_preview' } : null;
     return <main><section className="hero"><div className="eyebrow">{t.mem.eyebrow}</div><h1>{t.mem.title}</h1><p className="lead">{t.mem.lead}</p></section><MembershipClient lang={lang} t={t} row={row} open welcome={false} /></main>;
+  }
+  if (view === 'account') {
+    return <main><section className="hero"><div className="eyebrow">{t.acct.myAccount}</div><h1>{t.acct.hi.replace('{name}', 'Luna')}</h1><p className="lead">{t.acct.signedInAs} luna@example.com</p></section><AccountClient lang={lang} t={t} userId="preview" initialProfile={{ ...PROFILE, display_name: 'Luna' }} initialPeople={PEOPLE} /></main>;
   }
   if (view === 'club') {
     // The chat polls /api/lounge; for a design preview, mock that in the browser.

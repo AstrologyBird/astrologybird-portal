@@ -25,9 +25,8 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
     <main>
       <section className="hero">
         <div className="eyebrow">{t.acct.myAccount}</div>
-        <h1>{t.acct.accountTitle}</h1>
+        <h1>{profile?.display_name ? t.acct.hi.replace('{name}', profile.display_name) : t.acct.accountTitle}</h1>
         <p className="lead">{t.acct.signedInAs} {user.email}</p>
-        <p style={{ marginTop: 16 }}><a className="btn btn-ghost btn-small" href={localePath(lang, '/membership')}>{t.mem.nav}</a></p>
       </section>
       <AccountClient
         lang={lang}
