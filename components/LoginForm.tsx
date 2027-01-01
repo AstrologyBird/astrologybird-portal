@@ -53,7 +53,7 @@ export default function LoginForm({ lang, t, linkError, next }: { lang: Locale; 
       <div className="form card login-sent" role="status">
         <div className="login-sent-icon" aria-hidden="true">✉</div>
         <h2>{a.sentTitle}</h2>
-        <p>{a.sentText.replace('{email}', email.trim())}</p>
+        <p>{a.sentText.replace('{email}', email.trim())} {a.sentSpam}</p>
         <form className="login-code" onSubmit={verifyCode}>
           <label htmlFor="login-code">{a.codeLabel}</label>
           <div className="login-code-row">
@@ -63,7 +63,6 @@ export default function LoginForm({ lang, t, linkError, next }: { lang: Locale; 
           </div>
           {codeState === 'error' && <p className="error" role="alert">{a.codeError}</p>}
         </form>
-        <p className="hint">{a.sentSpam}</p>
         <div className="login-sent-actions">
           <button type="button" className="btn btn-ghost btn-small" disabled={resent} onClick={async () => { if (await send()) setResent(true); }}>
             {resent ? `✓ ${a.resent}` : a.resend}

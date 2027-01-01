@@ -304,14 +304,8 @@ export default function ClubChat({ lang, t, membershipOpen }: { lang: Locale; t:
         <div className="card club-locked">
           <div className="eyebrow">{c.eyebrow}</div>
           <h2>{c.lockedTitle}</h2>
-          <p>{c.lockedLead}</p>
-          {membershipOpen ? (
-            <>
-              <a className="btn" href={localePath(lang, '/membership')}>{c.lockedCta}</a>
-              <p className="hint">{c.lockedPrice}</p>
-            </>
-          ) : <p className="hint">{c.lockedSoon}</p>}
-          {poll.freeReset === 'daily' && <p className="hint">{c.lockedDaily.replace('{m}', String(poll.freeMinutes))}</p>}
+          <p>{c.lockedLead}{membershipOpen ? ` ${c.lockedPrice}.` : ''}{poll.freeReset === 'daily' ? ` ${c.lockedDaily.replace('{m}', String(poll.freeMinutes))}` : ''}</p>
+          {membershipOpen ? <a className="btn" href={localePath(lang, '/membership')}>{c.lockedCta}</a> : <p className="hint">{c.lockedSoon}</p>}
         </div>
       ) : (
         <>

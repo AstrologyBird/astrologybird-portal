@@ -139,6 +139,7 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
       )}
       {role === 'client' && b.status === 'delivered' && (
         <section className="card form booking-actions">
+          <p className="hint">No answer within 48 hours counts as all good.</p>
           {!showIssue ? (
             <div className="save-actions">
               <button className="btn" type="button" disabled={busy} onClick={() => act('confirm')}>All good</button>
@@ -150,7 +151,6 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
               <div className="save-actions"><button className="btn" type="button" disabled={busy || !issue.trim()} onClick={() => act('issue', { body: issue })}>Tell AstrologyBird</button></div>
             </>
           )}
-          <p className="hint">No answer within 48 hours counts as all good.</p>
         </section>
       )}
       {role === 'client' && b.status === 'accepted' && isTimed && start !== null && now > start && (
@@ -174,13 +174,13 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
             <p>{m.body}</p>
           </div>
         ))}
+        <p className="hint">Keep everything here: links and contact details are blocked, and that protects your money.</p>
         {open && (
           <form className="booking-send" onSubmit={(e) => { e.preventDefault(); if (text.trim()) act('message', { body: text }); }}>
             <textarea rows={2} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} placeholder={`Write to ${first}`} />
             <button className="btn btn-small" type="submit" disabled={busy || !text.trim()}>Send</button>
           </form>
         )}
-        <p className="hint">Keep everything here: links and contact details are blocked, and that protects your money.</p>
       </section>
       {error && <p className="error booking-error" role="alert">{error}</p>}
     </div>

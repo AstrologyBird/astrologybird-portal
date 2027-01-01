@@ -27,8 +27,8 @@ export function SkyToday({ day }: { day: DaySky }) {
 export function ChartCta() {
   return (
     <aside className="card love-cta">
-      <h3>Dit was je zonneteken</h3>
-      <p>Je eigen horoscoop laat ook je maan en ascendant zien.</p>
+      <h3>Jouw eigen horoscoop</h3>
+      <p>Met je geboortedag, tijd en plaats zie je ook je maan en ascendant.</p>
       <a className="btn" data-badge="Gratis" href="/nl">Bereken mijn horoscoop</a>
     </aside>
   );
