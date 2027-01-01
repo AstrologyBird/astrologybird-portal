@@ -63,11 +63,19 @@ export default async function LangLayout({ children, params }: { children: React
             <NavLinks
               lang={lang}
               label={t.nav.label}
+              menuLabel={t.nav.menu}
+              closeLabel={t.nav.close}
               items={[
-                { path: '/', label: t.nav.chart },
-                { path: '/relationship', label: t.nav.relationship },
-                { path: 'card', label: t.nav.card, href: `${SITE}/oracle` },
-                ACCOUNTS_OPEN ? { path: '/club', label: t.lounge.nav } : { path: 'club', label: t.lounge.nav, href: `${SITE}/#club` },
+                { path: '/relationship', label: t.nav.relationship, hint: t.nav.relationshipHint },
+                { path: '/', label: t.nav.chart, hint: t.nav.chartHint },
+                { path: 'card', label: t.nav.card, hint: t.nav.cardHint, href: `${SITE}/oracle` },
+                ACCOUNTS_OPEN
+                  ? { path: '/club', label: t.lounge.nav, hint: t.nav.clubHint }
+                  : { path: 'club', label: t.lounge.nav, hint: t.nav.clubHint, href: `${SITE}/#club` },
+                { path: '/readers', label: t.nav.readers, hint: t.nav.readersHint },
+              ]}
+              extra={[
+                { path: 'read-with-us', label: t.nav.becomeReader, href: `${SITE}/read-with-us` },
                 { path: 'blog', label: t.nav.blog, href: `${SITE}/blog` },
               ]}
             />

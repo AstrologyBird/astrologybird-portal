@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { isLocale } from '../../../lib/i18n';
 import { supabaseAdmin } from '../../../lib/supabase/admin';
 
-// All live readers. Not in the menu yet and not indexed, until bookings open.
+// All live readers. In the menu, not indexed until bookings open.
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { robots: { index: false }, title: 'Readers · AstrologyBird' };
 
@@ -19,7 +19,7 @@ export default async function ReadersPage({ params }: { params: Promise<{ lang: 
     <main>
       <section className="hero">
         <h1>Ask a reader.</h1>
-        <p className="lead">Real people, booked and paid here.</p>
+        <p className="lead">Real people who read cards and charts. Booking isn't open yet.</p>
       </section>
       {rows.length === 0 ? <p className="lead" style={{ textAlign: 'center' }}>No readers listed yet.</p> : (
         <div className="reader-grid">
