@@ -44,7 +44,7 @@ const schema = {
 let client: Anthropic | null = null;
 
 /** Classifies a message. Fails open ("ok") when the AI check is not configured or not reachable. */
-export async function checkMessage(text: string): Promise<Verdict> {
+export async function checkMessage(text: string, note?: string): Promise<Verdict> {
   if (!process.env.ANTHROPIC_API_KEY) return 'ok';
   client ??= new Anthropic({ timeout: 8000, maxRetries: 1 });
   try {
@@ -53,7 +53,7 @@ export async function checkMessage(text: string): Promise<Verdict> {
       max_tokens: 1024,
       output_config: { effort: 'low', format: jsonSchemaOutputFormat(schema) },
       system: [{ type: 'text', text: RULES, cache_control: { type: 'ephemeral' } }],
-      messages: [{ role: 'user', content: `Message:\n"""\n${text}\n"""` }],
+      messages: [{ role: 'user', content: `${note ? `${note}\n\n` : ''}Message:\n"""\n${text}\n"""` }],
     });
     if (res.stop_reason !== 'end_turn' || !res.parsed_output) return 'ok';
     return res.parsed_output.verdict as Verdict;

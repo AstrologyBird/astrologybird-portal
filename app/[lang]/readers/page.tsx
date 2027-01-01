@@ -20,6 +20,7 @@ export default async function ReadersPage({ params }: { params: Promise<{ lang: 
       <section className="hero">
         <h1>Ask a reader.</h1>
         <p className="lead">Real people who read cards and charts. Booking isn't open yet.</p>
+        <p style={{ marginTop: 16 }}><a className="btn btn-small" data-badge="Free" href="/questions">Ask them a question</a></p>
       </section>
       {rows.length === 0 ? <p className="lead" style={{ textAlign: 'center' }}>No readers listed yet.</p> : (
         <div className="reader-grid">

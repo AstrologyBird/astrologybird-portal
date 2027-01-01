@@ -8,6 +8,7 @@ import { PAYOUT_COUNTRIES, refreshPayouts } from '../../../lib/reader-payouts';
 import { STATUS_SHORT } from '../../../lib/bookings-shared';
 import ReaderEditor from '../../../components/ReaderEditor';
 import ReaderTaxForm from '../../../components/ReaderTaxForm';
+import { waitingCount } from '../../../lib/questions';
 
 // A reader's own profile and bookings, opened through the private link from their welcome e-mail.
 export const dynamic = 'force-dynamic';
@@ -39,6 +40,7 @@ export default async function ReaderEditPage({ params, searchParams }: { params:
     admin.from('bookings').select(BOOKING_COLUMNS).eq('reader_id', found.reader.id).neq('status', 'pending_payment').order('created_at', { ascending: false }).limit(50),
     admin.from('reader_private').select('legal_name, address, birth_date, tin, tin_country, vat_id, business_number, iban, tax_saved_at').eq('reader_id', found.reader.id).single(),
   ]);
+  const waiting = found.reader.status === 'listed' ? await waitingCount(admin) : 0;
   const v = (k: string) => ((tax as Record<string, string | null> | null)?.[k] ?? '');
   const list = (bookings ?? []) as Booking[];
   return (
@@ -54,6 +56,13 @@ export default async function ReaderEditPage({ params, searchParams }: { params:
               </li>
             ))}
           </ul>
+        </section>
+      )}
+      {found.reader.status === 'listed' && (
+        <section className="card reader-bookings">
+          <h2>{waiting > 0 ? `${waiting === 1 ? '1 question is' : `${waiting} questions are`} waiting for a reader` : 'Questions from clients'}</h2>
+          <p className="hint" style={{ margin: '0 0 12px' }}>Answer for free. Your name, photo and profile show with every answer, so the person who asked can find you. Sign in with the e-mail address you applied with.</p>
+          <a className="btn btn-small" href="/questions">Answer a question</a>
         </section>
       )}
       <section className="card reader-bookings">
