@@ -17,6 +17,8 @@ import ReaderEditor from '../../../../components/ReaderEditor';
 import ReaderProfileView from '../../../../components/ReaderProfileView';
 import { CRAFTS, LANGUAGES, type Reader } from '../../../../lib/readers';
 import ChartLibrary from '../../../../components/ChartLibrary';
+import { AskForm, QuestionList } from '../../../../components/QuestionsClient';
+import type { FeedQuestion } from '../../../../lib/questions';
 import { libraryText } from '../../../../lib/library-i18n';
 import type { LibraryRow } from '../../../../lib/library';
 import { famousRows } from '../../../../lib/famous';
@@ -75,6 +77,27 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
     return <main className="booking-page">{view === 'booking-reader'
       ? <BookingView role="reader" booking={b} messages={msgs} otherName="Sam" k="x" fee={feeFor(5500)} />
       : <BookingView role="client" booking={{ ...b, status: 'accepted', scheduled_at: '2027-01-05T19:30:00Z' }} messages={[...msgs, { id: 2, sender: 'system', body: 'Accepted. The session is on Tuesday 5 January 2027 at 20:30 CET.', created_at: '2027-01-01T13:00:00Z' }]} otherName="Luna Vermeer" />}</main>;
+  }
+  if (view === 'questions' || view === 'questions-reader') {
+    const luna = { id: 'r1', slug: 'luna-vermeer', display_name: 'Luna Vermeer', photo_url: null, modalities: ['Astrology', 'Tarot'], bookable: false };
+    const items: FeedQuestion[] = [
+      { id: 3, topic: 'love', body: 'We broke up in October and he still watches every story I post. Is this over, or is something still open between us?', created_at: new Date(Date.now() - 3 * 3600_000).toISOString(), mine: false, answers: [] },
+      { id: 2, topic: 'self', body: 'Saturn return started and everything feels heavy. What is it asking of me?', created_at: '2026-12-30T21:10:00Z', mine: false, answers: [
+        { id: 9, created_at: '2026-12-31T09:00:00Z', reader: luna, body: 'Saturn returns feel like a wall, but they are more like a doorway with a high step. It asks what you built because it was expected, and what you build because it is yours. Look at the house Saturn sits in: that is where the clearing-out happens first.' },
+      ] },
+    ];
+    const reader = view === 'questions-reader';
+    const lng = lang as 'en' | 'nl';
+    return (
+      <main className="questions-page">
+        <section className="hero"><h1>{lng === 'nl' ? 'Vraag het de readers.' : 'Ask the readers.'}</h1><p className="lead">{lng === 'nl' ? 'Echte readers antwoorden, gratis.' : 'Real readers answer, for free.'}</p></section>
+        {reader
+          ? <section className="card q-reader"><strong>You’re in as Luna. 1 question is waiting for an answer.</strong><p className="hint">Your name, photo and profile show with every answer.</p></section>
+          : <AskForm lang={lng} min={15} max={600} />}
+        <QuestionList lang={lng} items={items} readerId={reader ? 'r2' : null} signedIn min={40} max={2000} profileBase="" />
+        {!reader && <section className="q-join"><p>Do you read cards or charts? 1 person is waiting for an answer.</p><a className="btn btn-small" href="#">Become a reader</a></section>}
+      </main>
+    );
   }
   if (view === 'constellation') {
     const sky = await loadSky(PROFILE, PEOPLE, false, t.con.you);

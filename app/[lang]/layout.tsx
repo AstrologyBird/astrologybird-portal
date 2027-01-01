@@ -74,6 +74,7 @@ export default async function LangLayout({ children, params }: { children: React
                   ? { path: '/club', label: t.lounge.nav, hint: t.nav.clubHint }
                   : { path: 'club', label: t.lounge.nav, hint: t.nav.clubHint, href: `${SITE}/#club` },
                 { path: '/readers', label: t.nav.readers, hint: t.nav.readersHint },
+                { path: '/questions', label: t.nav.questions, hint: t.nav.questionsHint },
                 { path: 'read-with-us', label: t.nav.becomeReader, hint: t.nav.becomeReaderHint, href: `${SITE}/read-with-us` },
               ]}
               extra={[

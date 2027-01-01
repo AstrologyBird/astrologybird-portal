@@ -771,3 +771,32 @@ label > .error { display: block; margin-top: 4px; }
 /* Header: "Log in" and "Menu" on exactly the same line and the same height */
 .menu-wrap { display: flex; align-items: center; }
 .topbar .login-btn, .menu-toggle { min-height: 36px; box-sizing: border-box; line-height: 1; }
+
+/* Ask the readers (/questions) */
+.questions-page { max-width: 720px; margin: 0 auto; }
+.q-ask { display: grid; gap: 12px; margin: 0 0 28px; max-width: none; }
+.q-ask textarea, .q-answer-form textarea { width: 100%; }
+.q-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-topic { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.q-topic.on { border-color: var(--gold); color: var(--gold); }
+.q-done, .q-reader { margin-bottom: 28px; text-align: center; }
+.q-reader .hint { margin: 6px 0 0; }
+.q-login { text-align: center; margin: 4px 0 32px; }
+.q-list { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 14px; }
+.q-item { scroll-margin-top: 90px; }
+.q-item:target { border-color: var(--gold); }
+.q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--quiet, var(--muted)); font-size: 13px; }
+.q-pill { color: var(--gold); border: 1px solid rgba(240, 211, 138, .4); border-radius: 999px; padding: 1px 10px; }
+.q-body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.35; margin: 10px 0 4px; white-space: pre-wrap; }
+.q-a { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.q-a-who { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
+.q-a-who .hint { display: block; margin: 2px 0 0; font-size: 13px; }
+.q-a-photo { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); flex: none; display: grid; place-items: center; font-size: 18px; }
+.q-a-body { margin: 12px 0; line-height: 1.6; white-space: pre-wrap; }
+.q-a-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.q-meta-end { margin-left: auto; }
+.q-answer-form .btn-small { justify-self: start; }
+.q-report { background: none; border: 0; color: var(--quiet, var(--muted)); font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; padding: 0; }
+.q-answer-form { display: grid; gap: 10px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.q-join { text-align: center; margin: 8px auto 40px; color: var(--muted); }
+.q-join p { margin: 0 0 12px; }
