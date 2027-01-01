@@ -135,7 +135,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 export async function mailReport(r: { messageId: number; room: string; handle: string; body: string; reason: string; reports: number; hidden: boolean }) {
   if (!process.env.RESEND_API_KEY) return;
   const to = (process.env.LOUNGE_REPORTS_TO || 'info@astrologybird.com').split(',').map((s) => s.trim()).filter(Boolean);
-  const subject = `${r.hidden ? 'Hidden after reports' : 'Report'} in the 11pm Club chat: ${r.reason}`;
+  const subject = `${r.hidden ? 'Hidden after reports' : 'Report'} in the Night Owls chat: ${r.reason}`;
   const text = `Message ${r.messageId} in room "${r.room}" by ${r.handle}\nReason: ${r.reason}\nReports so far: ${r.reports}${r.hidden ? ' (now hidden)' : ''}\n\n${r.body}\n\nTo keep someone out: set banned_at on their row in the lounge_members table in Supabase.`;
   const html = `<p>Message ${r.messageId} in room <b>${esc(r.room)}</b> by <b>${esc(r.handle)}</b><br>Reason: ${esc(r.reason)}<br>Reports so far: ${r.reports}${r.hidden ? ' (now hidden)' : ''}</p><blockquote style="white-space:pre-wrap">${esc(r.body)}</blockquote><p style="color:#666">To keep someone out: set <code>banned_at</code> on their row in the <code>lounge_members</code> table in Supabase.</p>`;
   try {

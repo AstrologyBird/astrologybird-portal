@@ -18,7 +18,7 @@ export const STRIKES_TO_REMOVE = 2;
 
 const MODEL = process.env.MODERATION_MODEL || 'claude-sonnet-5-6';
 
-const RULES = `You check messages in "The 11pm Club", a late-night chat where adults talk about astrology, tarot, love, exes and their inner life. Classify ONE message.
+const RULES = `You check messages in "Night Owls", a late-night chat where adults talk about astrology, tarot, love, exes and their inner life. Classify ONE message.
 
 Return "ok" unless the message clearly does one of these:
 - hate: attacks or demeans people for race, ethnicity, religion, nationality, gender, sexual orientation, disability or similar. Slurs aimed at people.
@@ -96,9 +96,9 @@ export async function mailModeration(m: {
 }) {
   if (!process.env.RESEND_API_KEY) return;
   const to = (process.env.LOUNGE_REPORTS_TO || 'info@astrologybird.com').split(',').map((s) => s.trim()).filter(Boolean);
-  const subject = m.kind === 'distress' ? `Someone may need help in the 11pm Club (${m.handle})`
-    : m.kind === 'removed' ? `Removed from the 11pm Club after ${m.strikes} strikes: ${m.handle}`
-    : `Warning in the 11pm Club: ${m.handle} (${m.category})`;
+  const subject = m.kind === 'distress' ? `Someone may need help in Night Owls (${m.handle})`
+    : m.kind === 'removed' ? `Removed from Night Owls after ${m.strikes} strikes: ${m.handle}`
+    : `Warning in Night Owls: ${m.handle} (${m.category})`;
   const lines = [
     m.kind === 'distress'
       ? 'This message was posted. The writer was shown where to find help (113 / findahelpline.com). No strike was given.'

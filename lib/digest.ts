@@ -1,5 +1,5 @@
 // The AstrologyBird e-mail. Free accounts get it once a month: the new and full Moons,
-// their card of the month, its question and a strong invitation to The 11pm Club.
+// their card of the month, its question and a strong invitation to Night Owls.
 // Members get a weekly recap instead: the Moon this week, their card of the week with its
 // Black Light side, their personal transits and a recap note from the Bird.
 import Anthropic from '@anthropic-ai/sdk';

@@ -264,7 +264,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
             <section className="card next">
               <h2>{t.result.next}</h2>
               <p>{t.result.nextText}</p>
-              <a className="btn" href={localePath(lang, '/relationship')}>{t.result.nextCta}</a>
+              <a className="btn" data-badge={t.nav.freeBadge} href={localePath(lang, '/relationship')}>{t.result.nextCta}</a>
             </section>
           )}
 
