@@ -55,6 +55,15 @@ const en = {
   errorPlace: 'Choose a place of birth from the list.',
   errorName: 'Give the chart a name.',
   saved: 'Saved.',
+  famousTitle: 'Famous women in history',
+  famousLead: '{n} charts, from Marie Curie to Frida Kahlo. Birth data from Astro-Databank, with the source rating.',
+  famousAdd: 'Add to my library',
+  famousIn: '{n} famous women are in your library.',
+  famousRemove: 'Remove them all',
+  famousConfirm: 'Remove all {n} famous women from your library? Your own charts stay.',
+  famousAdded: '{n} famous women added. Find them under the tag “Famous women”.',
+  famousRemoved: 'Famous women removed.',
+  famousTag: 'Famous women',
 };
 export type LibraryText = typeof en;
 
@@ -112,6 +121,15 @@ const nl: LibraryText = {
   errorPlace: 'Kies een geboorteplaats uit de lijst.',
   errorName: 'Geef de horoscoop een naam.',
   saved: 'Opgeslagen.',
+  famousTitle: 'Bekende vrouwen uit de geschiedenis',
+  famousLead: '{n} horoscopen, van Marie Curie tot Frida Kahlo. Geboortegegevens uit Astro-Databank, met betrouwbaarheid.',
+  famousAdd: 'Zet in mijn bibliotheek',
+  famousIn: '{n} bekende vrouwen staan in je bibliotheek.',
+  famousRemove: 'Haal ze allemaal weg',
+  famousConfirm: 'Alle {n} bekende vrouwen uit je bibliotheek halen? Je eigen horoscopen blijven staan.',
+  famousAdded: '{n} bekende vrouwen toegevoegd. Je vindt ze onder de tag “Famous women”.',
+  famousRemoved: 'Bekende vrouwen weggehaald.',
+  famousTag: 'Famous women',
 };
 
 export const libraryText = (lang: Locale): LibraryText => (lang === 'nl' ? nl : en);
