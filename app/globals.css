@@ -718,3 +718,46 @@ label > .error { display: block; margin-top: 4px; }
   .menu-toggle { padding: 8px 12px; font-size: 13px; }
   .mobile-menu { left: 0; right: 0; width: auto; top: 100%; }
 }
+
+/* Love guides (/compatibility, /venus, /synastry-aspects) */
+.love-signs { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.love-signs a { display: grid; gap: 4px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(26, 37, 71, 0.5); text-decoration: none; color: var(--ivory); transition: border-color 0.15s ease, transform 0.15s ease; }
+.love-signs a:hover { border-color: var(--gold); transform: translateY(-2px); }
+.love-signs strong { font-family: var(--serif); font-size: 22px; }
+.love-signs span { color: var(--muted); font-size: 13px; }
+.love-signs .love-glyph { font-size: 26px; color: var(--gold); font-family: var(--symbol); }
+.love-head { max-width: 720px; margin: 20px 0 0; }
+.love-head h1 { margin: 8px 0 12px; }
+.love-essence { font-family: var(--serif); font-size: 23px; line-height: 1.4; color: var(--ivory); margin: 0 0 20px; }
+.love-body { max-width: 720px; margin: 28px 0 0; }
+.love-body h2 { font-size: 28px; color: var(--gold); margin: 44px 0 10px; }
+.love-body p { color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+.love-body a:not(.btn) { color: var(--gold); }
+.love-list { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.8; }
+.love-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.love-jump a { font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; }
+.love-jump a:hover { color: var(--gold); border-color: var(--gold); }
+.love-pair { padding: 22px 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.love-pair-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.love-pair h3 { color: var(--ivory); font-size: 24px; }
+.love-tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.love-body .love-pair-title { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ivory); margin: 6px 0 8px; }
+.love-body .love-tip { color: var(--ivory); }
+.love-tip strong { color: var(--gold); font-weight: 600; }
+.love-more { font-size: 13px; text-decoration: none; }
+.love-cta { margin: 40px 0 0; display: grid; gap: 10px; justify-items: start; }
+.love-cta h3 { color: var(--gold); }
+.love-faq details { border-top: 1px solid var(--line); padding: 14px 0; }
+.love-faq details:last-child { border-bottom: 1px solid var(--line); }
+.love-faq summary { cursor: pointer; color: var(--ivory); font-size: 17px; font-weight: 500; list-style: none; }
+.love-faq summary::after { content: '+'; float: right; color: var(--gold); }
+.love-faq details[open] summary::after { content: '–'; }
+.love-faq details p { margin: 10px 0 0; }
+.love-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.love-grid .card h3 { color: var(--gold); font-size: 20px; margin-bottom: 6px; }
+.love-grid .card p { margin: 0; }
+.love-types { display: grid; gap: 12px; margin: 0; }
+.love-types dt { color: var(--ivory); font-weight: 600; }
+.love-types dt span { color: var(--gold); font-weight: 400; margin-left: 6px; }
+.love-types dd { margin: 2px 0 0; color: var(--muted); }
+@media (max-width: 600px) { .love-essence { font-size: 20px; } }

@@ -1,12 +1,14 @@
 # AstrologyBird
 
-> AstrologyBird is an astrology site for the questions that keep people up at night: who you are when nobody is watching, why one person still gets under your skin, what to do with the part of yourself you would rather not look at. It offers a free birth chart, a free relationship chart (synastry and composite) for you and someone else, a free 26-card astrology oracle, an AI astrologer called Ask the Bird, and Night Owls, a members' chat for astrology lovers.
+> AstrologyBird looks at life and love from the stars' side: astrology, cards and real readers. It offers a free birth chart, a free relationship chart (synastry and composite) for you and someone else, free guides to zodiac compatibility and Venus signs, a 26-card astrology oracle and a classic 78-card tarot to draw from, an AI astrologer called Ask the Bird, a directory of human readers, and Night Owls, a live chat for astrology lovers.
 
 Key facts:
 - Birth charts and relationship charts are free, with or without an account. Charts are calculated with the Swiss Ephemeris (Placidus houses by default, Whole Sign as an option). Without an exact birth time, the rising sign and houses are left out.
-- The relationship chart shows synastry (two charts overlaid, with aspects between them) and a composite chart (midpoints of both charts) for any two people.
-- The AstrologyBird Oracle has 26 cards: 12 zodiac signs and 10 planets, each paired with a Major Arcana tarot card, plus 4 soul points: Chiron, Black Moon Lilith, the North Node and the South Node. Every card has a message, a soul layer, a shadow side and a "Black Light": the gift hidden inside the shadow.
+- The relationship chart shows synastry (two charts overlaid, with every aspect between them) and a composite chart (midpoints of both charts) for any two people.
+- Compatibility guides cover all 12 signs and all 78 sign pairings, plus how each Venus sign loves and the synastry aspects that matter most. They never give compatibility percentages: the full answer is in both birth charts.
+- The AstrologyBird Oracle has 26 cards: 12 zodiac signs and 10 planets, each paired with a Major Arcana tarot card, plus 4 soul points: Chiron, Black Moon Lilith, the North Node and the South Node. Every card has a message, a soul layer, a shadow side and a "Black Light": the gift hidden inside the shadow. On Pull a card you can also draw from a classic 78-card tarot deck.
 - Ask the Bird is an AI that reads your calculated chart. The AI interprets; it does not calculate. Free accounts get 3 questions a month.
+- Readers: astrologers and card readers have a public profile at https://app.astrologybird.com/readers. Readers can apply at https://www.astrologybird.com/read-with-us and keep their clients' charts in a private chart library.
 - Night Owls is a live chat with other people (not an AI). The first 10 minutes are free once with a free account; membership is EUR 9.99 a month or EUR 89 a year, and includes unlimited questions to the Bird and a weekly recap e-mail.
 - Accounts use a sign-in link by e-mail, no password. Birth data is stored privately in the EU.
 - Astrology and card readings are for reflection, not fixed predictions, and are not medical, legal, financial or psychological advice.
@@ -14,18 +16,25 @@ Key facts:
 
 ## Start here
 
-- [Free birth chart](https://app.astrologybird.com/): planets, houses, aspects and your Sun, Moon and rising sign
 - [You + them: free relationship chart](https://app.astrologybird.com/relationship): synastry and composite chart for you and someone else
-- [Pull a card](https://www.astrologybird.com/oracle): draw a free oracle card or a spread
+- [Free birth chart](https://app.astrologybird.com/): planets, houses, aspects and your Sun, Moon and rising sign
+- [Pull a card](https://www.astrologybird.com/oracle): draw from the AstrologyBird Oracle or a classic tarot deck, one card or a spread
 - [Oracle card meanings](https://app.astrologybird.com/cards): all 26 cards, each with its own page
-- [Night Owls](https://www.astrologybird.com/#club): the members' chat for astrology lovers
-- [About](https://www.astrologybird.com/about)
+- [Find a reader](https://app.astrologybird.com/readers): profiles of astrologers and card readers
+- [Become a reader](https://www.astrologybird.com/read-with-us)
+- [Night Owls](https://app.astrologybird.com/club): live chat for astrology lovers
 - [Blog](https://www.astrologybird.com/blog): guides to astrology and the oracle
 
 # FAQ
 
 ## What is AstrologyBird?
-An astrology site for the questions that keep you up at night. You can make your birth chart and a relationship chart for free, pull a card from the AstrologyBird Oracle, ask an AI astrologer about your chart, and talk with other astrology lovers in Night Owls.
+An astrology site that looks at life and love from the stars' side. You can make your birth chart and a relationship chart for free, read how any two signs match, pull a card from the AstrologyBird Oracle or a classic tarot deck, ask an AI astrologer about your chart, find a human reader, and talk with other astrology lovers in Night Owls.
+
+## How do I check compatibility with someone?
+Enter both birth dates, and ideally birth times and places, in the free relationship chart at https://app.astrologybird.com/relationship. It shows every aspect between your charts and a composite chart. For a quick start, read your two signs at https://app.astrologybird.com/compatibility.
+
+## How do I find my Venus sign?
+Make your free birth chart at https://app.astrologybird.com. Venus is always within two signs of your Sun sign; what each Venus sign means is at https://app.astrologybird.com/venus.
 
 ## Is the birth chart really free?
 Yes. The birth chart and the relationship chart (synastry and composite) are free, without an account. With a free account you can save your chart and the people you compare it with.
@@ -49,7 +58,7 @@ Every card has a shadow side and a Black Light. The shadow is how the card's ene
 Card of the day (1 card), Light & Black Light (2 cards), Body, Mind, Soul (3 cards) and Soul Path (3 cards: where you come from, where you stand, where you are going).
 
 ## What is Ask the Bird?
-An AI astrologer that reads your own calculated chart and answers your questions about it. Free accounts get 3 questions a month; members of Night Owls have no limit. It is clearly labelled as AI.
+An AI astrologer that reads your own calculated chart and answers your questions about it. Free accounts get 3 questions a month; Night Owls members have no limit. It is clearly labelled as AI.
 
 ## What is Night Owls?
 A live chat with other people who love astrology, with rooms per placement, private chats and small circles. The first 10 minutes are free once. After that, membership is EUR 9.99 a month or EUR 89 a year, cancel any time.
@@ -60,8 +69,764 @@ No. You sign in with a link sent to your e-mail.
 ## Can astrology or AI predict my future?
 No. Astrology and card readings describe tendencies and timing and invite reflection. They do not predict fixed events and do not replace medical, legal, financial or psychological advice.
 
+## Can I talk to a real reader?
+Yes, astrologers and card readers have profiles at https://app.astrologybird.com/readers. Astrologers and card readers who want to join can apply at https://www.astrologybird.com/read-with-us.
+
 ## Where can I watch AstrologyBird readings?
 Free Night Flight readings are on the AstrologyBird YouTube channel.
+
+# Zodiac compatibility
+
+Hub: https://app.astrologybird.com/compatibility. Sun sign compatibility gives the broad flavour; for the real picture compare both full birth charts (free at https://app.astrologybird.com/relationship).
+
+## Aries in love
+Page: https://app.astrologybird.com/compatibility/aries
+21 March to 19 April · fire · cardinal · Ruler: Mars
+
+Aries falls fast and says so. Love is something you do, not something you wait for: the first message, the spontaneous plan, the fight for the relationship when it matters. What kills it is boredom and being handled like a project.
+
+**Needs.** Honesty, even when it stings; Room to lead sometimes, and to lose sometimes; A partner who has their own fire; Quick repair after a fight, no cold war
+
+**How to tell Aries is into you.** They make the first move, then the second. They tease you, challenge you, and show up with a plan instead of asking what you want to do.
+
+**The hard part.** Impatience. Aries can read a slow reply as a no and leave before the other person has even warmed up. Anger flares fast and is gone just as fast, which is not always true for the person on the receiving end.
+
+**Who is the best match for Aries?** Leo and Sagittarius share the fire and the pace, so it feels easy. Gemini and Aquarius keep Aries curious. Libra, the opposite sign, is the strongest pull and the biggest lesson in give and take.
+
+**Who is the hardest match for Aries?** Cancer and Capricorn square Aries, so the rhythm clashes: Cancer wants safety first, Capricorn wants a plan first, Aries wants to go now. It can work well, but only when both stop trying to win.
+
+**How do you keep an Aries interested?** Stay a little unpredictable and say what you want directly. Aries loses interest in games it cannot win and in people who never push back.
+
+### Aries and Aries: Two sparks, one match
+Fast, physical and fun. You understand each other’s need to move and to win. The trouble is that nobody wants to be the one who slows down, so fights flare quickly. Tip: Take turns leading, and make up fast.
+
+### Aries and Taurus: The gas and the brake
+Aries wants it now, Taurus wants it right. There is real attraction between fire and earth, and Taurus can ground Aries beautifully, but only if Aries stops pushing and Taurus stops digging in. Tip: Aries: slow down. Taurus: say yes to one new thing a week.
+
+### Aries and Gemini: Playmates
+Quick, witty and restless together. Gemini keeps Aries curious and Aries gives Gemini courage. This pair rarely gets bored, though it can skip the deeper feelings. Tip: Make space for the slow talk, not only the fast one.
+
+### Aries and Cancer: Fire meets the tide
+Aries acts, Cancer feels. Aries can make Cancer feel protected; Cancer can teach Aries tenderness. But Aries’ bluntness can hurt, and Cancer’s retreat can feel like a wall. Tip: Say what you feel before you act on it.
+
+### Aries and Leo: A bonfire
+Two fire signs who love big, play hard and admire each other’s courage. Passion is easy. The only question is who gets the spotlight, so share it generously. Tip: Cheer for each other out loud.
+
+### Aries and Virgo: The rush and the plan
+Aries jumps, Virgo checks. It is an unusual pair that can work well in daily life, because Virgo handles what Aries forgets. It needs patience with very different rhythms. Tip: Aries: listen to the details. Virgo: let some things be messy.
+
+### Aries and Libra: Me and we
+Opposite signs with a strong pull. Aries brings directness, Libra brings grace. Together you learn the balance between getting what you want and making room for the other. Magnetic when it works. Tip: Aries: ask. Libra: say what you actually want.
+
+### Aries and Scorpio: Two warriors
+Both ruled by Mars, so the chemistry is intense and so are the fights. Aries fights in the open, Scorpio fights in silence. Loyalty and passion are strong; trust must be earned. Tip: No games, no silent treatment.
+
+### Aries and Sagittarius: The road trip
+Two fire signs who love freedom, laughter and adventure. Easy, honest and full of plans. This pair needs shared goals, or it stays one big, fun weekend. Tip: Plan the adventure, then the life.
+
+### Aries and Capricorn: The sprinter and the climber
+Both ambitious, both stubborn. Capricorn respects Aries’ drive; Aries admires Capricorn’s staying power. Friction comes from pace and control. A strong team when the goal is shared. Tip: Agree on who leads what.
+
+### Aries and Aquarius: The rebels
+Independent, original and quick to act. You give each other freedom, and that is exactly why it works. It can feel more like best friends than lovers unless you make room for feeling. Tip: Let it get personal, not only clever.
+
+### Aries and Pisces: The knight and the dreamer
+Aries wants to protect, Pisces wants to be understood. Sweet and romantic, but Aries can overwhelm Pisces, and Pisces can feel too vague for Aries. Tip: Aries: be gentle. Pisces: be clear.
+
+## Taurus in love
+Page: https://app.astrologybird.com/compatibility/taurus
+20 April to 20 May · earth · fixed · Ruler: Venus
+
+Taurus loves slowly and then for a very long time. Trust is built with your body and your days: good food, the same side of the bed, someone who turns up when they said they would. Once Taurus is in, they are really in.
+
+**Needs.** Consistency over grand gestures; Touch, lots of it; Time to decide without pressure; A partner who enjoys the simple good things
+
+**How to tell Taurus is into you.** They cook for you, remember what you like and keep inviting you into their routine. Taurus shows love by making your life more comfortable.
+
+**The hard part.** Stubbornness. Taurus can stay too long in something that stopped working because change feels worse than discomfort, and can go silent instead of saying what hurts.
+
+**Who is the best match for Taurus?** Virgo and Capricorn share the earth and the wish to build something real. Cancer and Pisces bring the tenderness Taurus loves. Scorpio, the opposite sign, is the deepest and most intense pull.
+
+**Who is the hardest match for Taurus?** Leo and Aquarius square Taurus. Leo wants more drama, Aquarius wants more freedom, and Taurus wants things to stay as they are. All three are fixed signs, so nobody moves first.
+
+**How do you know a Taurus loves you?** They make you part of their routine. Meals, weekends, the people they see: if you are in it, you matter.
+
+### Taurus and Taurus: Slow and sure
+Comfort, loyalty, good food and a shared love of routine. Very stable and very sensual. The risk is a rut, and two stubborn people who will not change first. Tip: Schedule something new. Then do it.
+
+### Taurus and Gemini: Roots and wings
+Taurus wants to stay, Gemini wants to see everything. Gemini lightens Taurus up; Taurus gives Gemini a place to land. It works with humour and clear agreements. Tip: Taurus: be curious. Gemini: be consistent.
+
+### Taurus and Cancer: Home
+One of the coziest pairs in the zodiac. Both value safety, loyalty and home, and both show love through care. Just watch out for sulking instead of talking. Tip: Say the hard thing at the kitchen table, not in silence.
+
+### Taurus and Leo: The lion and the bull
+Both fixed, both loyal, both love luxury. Strong attraction and strong stubbornness. Leo wants applause, Taurus wants peace. Generosity on both sides is the key. Tip: Compliment more, compete less.
+
+### Taurus and Virgo: Good earth
+Two earth signs who understand reliability, practical love and quiet devotion. Easy to build a life together. Keep romance alive so it does not become only logistics. Tip: Plan a date like you plan the groceries.
+
+### Taurus and Libra: Two lovers of beauty
+Both ruled by Venus: art, pleasure and good taste. Taurus loves through the senses, Libra through charm. Taurus may find Libra indecisive; Libra may find Taurus stuck. Tip: Enjoy beauty together, decide together.
+
+### Taurus and Scorpio: Magnetic opposites
+Opposite signs with deep, possessive, sensual chemistry. Both are loyal and both hate letting go. Intensely bonding, but jealousy and stubbornness need honest handling. Tip: Trust out loud, not only in your head.
+
+### Taurus and Sagittarius: The homebody and the traveller
+Taurus wants roots, Sagittarius wants the horizon. Sagittarius shows Taurus the world; Taurus shows Sagittarius the pleasure of staying. Needs a lot of give and take. Tip: Alternate: one trip, one cozy weekend.
+
+### Taurus and Capricorn: Built to last
+Earth with earth: loyal, ambitious and patient. You share values around money, work and family. Capricorn brings direction, Taurus brings pleasure. A long-term pair. Tip: Do not forget to play.
+
+### Taurus and Aquarius: Tradition and revolution
+Both fixed and both sure they are right. Taurus loves the familiar, Aquarius loves the new. Fascinating, but change must come from both sides. Tip: Each keep one thing the other may not change.
+
+### Taurus and Pisces: The shore and the sea
+Taurus grounds Pisces; Pisces softens Taurus. Sensual, romantic and gentle. Taurus gives structure, Pisces gives magic. Just keep it honest, not only dreamy. Tip: Dream together, then make it real.
+
+## Gemini in love
+Page: https://app.astrologybird.com/compatibility/gemini
+21 May to 20 June · air · mutable · Ruler: Mercury
+
+Gemini falls for a mind first. Love lives in the conversation: the late messages, the inside jokes, the feeling that you can talk about anything and never run out. If it gets dull, Gemini drifts, not out of coldness but out of restlessness.
+
+**Needs.** Talk, play and wit; Freedom to have their own friends and plans; A partner who changes a little too; Lightness, even in serious moments
+
+**How to tell Gemini is into you.** They text a lot, send you links, ask a thousand questions and introduce you to their friends early. Their attention is the gift.
+
+**The hard part.** Gemini can avoid heavy feelings by talking around them, and may send mixed signals because they genuinely feel two things at once.
+
+**Who is the best match for Gemini?** Libra and Aquarius share the air and the love of ideas. Aries and Leo bring energy and fun. Sagittarius, the opposite sign, is a strong match of two restless minds.
+
+**Who is the hardest match for Gemini?** Virgo and Pisces square Gemini. Virgo wants precision, Pisces wants depth, and Gemini wants variety. It can work beautifully when Gemini slows down enough to really listen.
+
+**Are Geminis unfaithful?** No sign is unfaithful by nature. Gemini does need mental stimulation and variety, so a relationship that keeps growing and talking is the best protection.
+
+### Gemini and Gemini: The endless conversation
+Twice the talk, twice the fun, twice the restlessness. You never get bored, but you might never land either. Great friends; great partners if someone remembers to go deeper. Tip: One serious talk a week, phones away.
+
+### Gemini and Cancer: Head and heart
+Gemini thinks about feelings, Cancer feels them. Gemini brings lightness, Cancer brings care. Cancer may feel Gemini is too detached; Gemini may feel Cancer is too heavy. Tip: Gemini: ask how it feels, not only what happened.
+
+### Gemini and Leo: The party
+Fun, flirty and sociable. Gemini entertains Leo; Leo adores Gemini’s wit. Lots of laughter and charm. Keep it real by giving Leo devotion and Gemini freedom. Tip: Leo: give space. Gemini: give loyalty.
+
+### Gemini and Virgo: Two minds ruled by Mercury
+Both clever, both talkative. Gemini brainstorms, Virgo edits. Stimulating, but it can become nervous and critical. Warmth matters more here than being right. Tip: Compliment before you correct.
+
+### Gemini and Libra: Easy air
+Two air signs who love conversation, people and ideas. Light, charming and social. This pair often feels effortless. It needs depth to last when life gets hard. Tip: Make plans, not only conversations.
+
+### Gemini and Scorpio: The open book and the locked diary
+Gemini is curious, Scorpio is secret. Scorpio wants depth, Gemini wants variety. The mystery can be thrilling, but trust breaks quickly if Gemini is too casual. Tip: Gemini: be reliable. Scorpio: be open.
+
+### Gemini and Sagittarius: Curious opposites
+Opposite signs who love freedom, ideas and travel. Gemini asks questions, Sagittarius seeks answers. Fun and lively, but commitment needs to be chosen consciously. Tip: Decide what you are building together.
+
+### Gemini and Capricorn: The joker and the boss
+Gemini is light, Capricorn is serious. Capricorn can give Gemini focus; Gemini can make Capricorn laugh. Works if respect runs both ways. Tip: Take each other’s strengths seriously.
+
+### Gemini and Aquarius: Kindred minds
+Two air signs who love ideas, freedom and strange conversations. Lots of mental chemistry and very little jealousy. Remember that feelings need words too. Tip: Say "I love you" as often as "did you see this".
+
+### Gemini and Pisces: Words and dreams
+Both mutable, both imaginative. Gemini talks, Pisces feels. Creative and sweet, but it can get confusing: Gemini can seem flippant, Pisces can seem vague. Tip: Say what you mean, gently.
+
+## Cancer in love
+Page: https://app.astrologybird.com/compatibility/cancer
+21 June to 22 July · water · cardinal · Ruler: the Moon
+
+Cancer loves like family. Once you are in, you are looked after: fed, remembered, protected. But first Cancer has to feel safe, and that takes time, because the soft inside is kept behind a very good shell.
+
+**Needs.** Emotional safety and reassurance; Someone who notices how they feel; Home, in whatever form; Loyalty to them and the people they love
+
+**How to tell Cancer is into you.** They take care of you before you ask, remember the small things and bring you into their inner circle of family and old friends.
+
+**The hard part.** Moodiness and indirectness. Cancer may retreat or sulk instead of saying what hurt, and can hold on to old wounds for a long time.
+
+**Who is the best match for Cancer?** Scorpio and Pisces share the water and understand feelings without words. Taurus and Virgo offer the steadiness Cancer craves. Capricorn, the opposite sign, is the classic home-and-structure pair.
+
+**Who is the hardest match for Cancer?** Aries and Libra square Cancer. Aries is too fast, Libra too cool in conflict. Both can work when feelings are named clearly and early.
+
+**How do you make a Cancer feel loved?** Be consistent and warm. Check in, remember what they told you, and show that you are not going anywhere when they are having a hard day.
+
+### Cancer and Cancer: Two shells
+Deep understanding, loyalty and care. You both know what it means to need safety. The risk is mood swings in stereo, and both waiting for the other to open up first. Tip: Take turns being the brave one.
+
+### Cancer and Leo: The heart and the crown
+Cancer nurtures, Leo protects. Warm and loyal, with a shared love of family and romance. Cancer needs reassurance, Leo needs admiration. Give both freely. Tip: Leo: be tender. Cancer: be proud of them out loud.
+
+### Cancer and Virgo: The carers
+Both show love by taking care of each other. Gentle, loyal and practical. Cancer brings feeling, Virgo brings order. Be careful not to worry together instead of enjoying. Tip: Let one evening be about fun, not fixing.
+
+### Cancer and Libra: Feeling and fairness
+Cancer wants closeness, Libra wants balance. Both want a lovely home and a real partnership, but Cancer feels more than Libra says, and Libra avoids what Cancer needs to discuss. Tip: Talk about feelings, not only about plans.
+
+### Cancer and Scorpio: Deep water
+Two water signs with an almost psychic bond. Loyal, protective and intense. Trust comes easily, and so does hurt. Keep communicating, even when you think they already know. Tip: Say it, even if you think they feel it.
+
+### Cancer and Sagittarius: Home and the horizon
+Cancer wants to nest, Sagittarius wants to roam. Sagittarius brings optimism, Cancer brings care. It works when freedom and closeness are both respected. Tip: Sagittarius: check in. Cancer: let go a little.
+
+### Cancer and Capricorn: The classic pair
+Opposite signs of home and career. Cancer cares, Capricorn provides. Strong potential for a long, committed partnership. Warmth must be shown, not only assumed. Tip: Capricorn: soften. Cancer: trust the plan.
+
+### Cancer and Aquarius: Close and free
+Cancer wants emotional closeness, Aquarius wants space. It is an unusual mix that can teach both a lot, but it needs patience and very clear words. Tip: Agree on how much space and how much closeness.
+
+### Cancer and Pisces: Soft and sweet
+Two water signs who love with their whole heart. Romantic, intuitive and caring. Beautiful, as long as you both keep your feet on the ground. Tip: Make one practical plan together.
+
+## Leo in love
+Page: https://app.astrologybird.com/compatibility/leo
+23 July to 22 August · fire · fixed · Ruler: the Sun
+
+Leo loves out loud. Big gestures, big warmth, big loyalty. Leo wants to be proud of you and wants you to be proud of them. Underneath the show is a very open heart that needs to know it is chosen.
+
+**Needs.** Admiration, said and shown; Fun, play and romance; Loyalty without games; A partner who shines too, but not against them
+
+**How to tell Leo is into you.** They show you off, plan something special and make you feel like the only person in the room.
+
+**The hard part.** Pride. Leo can take criticism as rejection, and may need more attention than a tired partner can give. Wounded Leos turn cold and dramatic.
+
+**Who is the best match for Leo?** Aries and Sagittarius share the fire and the joy. Gemini and Libra bring charm and conversation. Aquarius, the opposite sign, is the magnetic pair of heart and mind.
+
+**Who is the hardest match for Leo?** Taurus and Scorpio square Leo. All are fixed signs, so power struggles are likely. When they work, they are among the most loyal pairs in the zodiac.
+
+**How do you win a Leo’s heart?** Give sincere compliments, show up with warmth and enthusiasm, and never make them feel like a second choice.
+
+### Leo and Leo: Two suns
+Warm, generous and dramatic. You adore each other and love the show. The danger is competing for the stage. Applaud each other, and there is light enough for two. Tip: Take turns in the spotlight.
+
+### Leo and Virgo: The star and the stage manager
+Leo shines, Virgo makes it work behind the scenes. Virgo can feel unseen, Leo can feel criticised. With appreciation on both sides, it is a very capable pair. Tip: Leo: thank them. Virgo: praise before advice.
+
+### Leo and Libra: Glamour
+Leo brings warmth, Libra brings charm. Romantic, social and beautiful together. You enjoy the good life and each other. Watch for vanity and avoiding hard topics. Tip: Be honest, not only pleasant.
+
+### Leo and Scorpio: Fire and depth
+Two fixed signs with serious chemistry. Leo is open, Scorpio is private. Both are loyal and proud, so power struggles can get intense. When trust is there, it is unforgettable. Tip: Never use jealousy as a test.
+
+### Leo and Sagittarius: Joy
+Two fire signs who love fun, travel and big experiences. Optimistic and generous together. Leo wants devotion, Sagittarius wants freedom, and both can have it. Tip: Make room for both loyalty and space.
+
+### Leo and Capricorn: The king and the CEO
+Both ambitious and image-aware. Capricorn respects Leo’s presence; Leo respects Capricorn’s success. Warmth versus reserve is the main lesson. Tip: Capricorn: show the feeling. Leo: respect the plan.
+
+### Leo and Aquarius: Heart and mind
+Opposite signs with a magnetic pull. Leo is personal, Aquarius is universal. Fascinating and creative together, but Leo may feel Aquarius is too cool. Tip: Aquarius: make it personal. Leo: give space.
+
+### Leo and Pisces: The romance
+Leo loves grand gestures, Pisces loves romance. Sweet and dreamy, but Leo may need more applause than Pisces can give, and Pisces may need more gentleness. Tip: Be kind about each other’s needs.
+
+## Virgo in love
+Page: https://app.astrologybird.com/compatibility/virgo
+23 August to 22 September · earth · mutable · Ruler: Mercury
+
+Virgo loves in the details. Not with fireworks, but with the charger they bring, the appointment they remember, the problem they quietly fix. Virgo takes time to trust and wants to be sure before saying it.
+
+**Needs.** Reliability and clean communication; Appreciation for the small things they do; A calm, grounded rhythm; Patience with their worry
+
+**How to tell Virgo is into you.** They help. Constantly. Advice, errands, a list of places you mentioned once. If a Virgo is improving your life, they like you.
+
+**The hard part.** Criticism and overthinking. Virgo can pick at a partner or at themselves, and may keep love at a safe distance by analysing it.
+
+**Who is the best match for Virgo?** Taurus and Capricorn share the earth and the practical love. Cancer and Scorpio bring depth and loyalty. Pisces, the opposite sign, is the soft, healing pair of order and dream.
+
+**Who is the hardest match for Virgo?** Gemini and Sagittarius square Virgo. Both are restless and big-picture; Virgo wants the plan and the details. It works with humour and clear agreements.
+
+**How do you know a Virgo likes you?** They notice what you need and take care of it without making a show of it. Acts of service are Virgo’s love language.
+
+### Virgo and Virgo: Perfectly organised
+Reliable, thoughtful and very caring in practical ways. You get each other’s standards. The risk is nitpicking and forgetting to enjoy the relationship you worked so hard on. Tip: Celebrate, do not only improve.
+
+### Virgo and Libra: The editor and the artist
+Both value order and beauty. Virgo analyses, Libra harmonises. Polite and refined, but feelings can stay unspoken. Warmth is the missing ingredient. Tip: Say it messy. Say it anyway.
+
+### Virgo and Scorpio: Quiet loyalty
+Virgo is careful, Scorpio is deep. Both value loyalty and privacy. You trust each other slowly and then completely. A strong, quiet pair. Tip: Let some intensity in. Let some doubt go.
+
+### Virgo and Sagittarius: The map and the compass
+Virgo wants the plan, Sagittarius wants the journey. Both mutable and curious. It can be very growing, but criticism and restlessness need to be handled with humour. Tip: Laugh at your differences.
+
+### Virgo and Capricorn: Steady ground
+Earth with earth: practical, ambitious and loyal. You build something solid together. Just remember that romance is also a task worth doing well. Tip: Put romance on the list.
+
+### Virgo and Aquarius: Practical and visionary
+Virgo fixes the details, Aquarius sees the big picture. An unusual pair with interesting conversations. Emotional warmth needs extra attention here. Tip: Be affectionate, on purpose.
+
+### Virgo and Pisces: The healer pair
+Opposite signs of service and compassion. Virgo brings order to Pisces’ dream; Pisces brings softness to Virgo’s worry. Deeply caring when both feel appreciated. Tip: Virgo: do not fix. Pisces: do not vanish.
+
+## Libra in love
+Page: https://app.astrologybird.com/compatibility/libra
+23 September to 22 October · air · cardinal · Ruler: Venus
+
+Libra is built for partnership. They love beauty, fairness and the feeling of being a good team. Libra courts with charm and good taste, and wants a relationship that feels balanced, elegant and kind.
+
+**Needs.** Harmony and respectful conflict; Romance and beauty in daily life; A partner who meets them halfway; Time to make up their mind
+
+**How to tell Libra is into you.** They mirror you, ask your opinion, and start planning things as a "we" surprisingly early.
+
+**The hard part.** Avoidance. Libra can keep the peace at the cost of the truth, and may say yes while meaning maybe. Indecision can leave a partner waiting.
+
+**Who is the best match for Libra?** Gemini and Aquarius share the air and the love of ideas and people. Leo and Sagittarius bring warmth and fun. Aries, the opposite sign, is the strong pull between me and we.
+
+**Who is the hardest match for Libra?** Cancer and Capricorn square Libra. Cancer needs more emotional depth, Capricorn more structure. It works when Libra says what it really thinks.
+
+**What does a Libra want in a relationship?** Partnership in the real sense: fairness, beauty, good conversation and a partner who treats them as an equal.
+
+### Libra and Libra: Harmony squared
+Romantic, social and beautiful. You love peace, art and each other. The risk is that nobody makes a decision or says the uncomfortable thing. Tip: Take turns deciding.
+
+### Libra and Scorpio: Charm and intensity
+Libra seeks balance, Scorpio seeks depth. Very attractive to each other. Libra can feel overwhelmed, Scorpio can feel Libra is holding back. Honesty keeps it alive. Tip: Scorpio: loosen up. Libra: go deeper.
+
+### Libra and Sagittarius: Fun and fair
+Sociable, optimistic and adventurous. Sagittarius brings excitement, Libra brings grace. Easy company and lots of laughter. Commitment needs a clear yes. Tip: Say what you want the future to look like.
+
+### Libra and Capricorn: Taste and structure
+Both cardinal, both ambitious in their own way. Libra wants harmony, Capricorn wants results. It works as a power couple when both respect each other’s strengths. Tip: Make decisions together, early.
+
+### Libra and Aquarius: Air and light
+Two air signs who share ideals, friends and great conversations. Free, fair and intellectually alive. Make sure the heart gets as much attention as the mind. Tip: Talk about us, not only about the world.
+
+### Libra and Pisces: The romantics
+Both idealistic and gentle. Libra brings charm, Pisces brings soul. Very romantic, but both avoid conflict, so problems can quietly grow. Tip: Have the awkward talk early.
+
+## Scorpio in love
+Page: https://app.astrologybird.com/compatibility/scorpio
+23 October to 21 November · water · fixed · Ruler: Pluto and Mars
+
+Scorpio does not do casual, even when it says it does. Love is all or nothing: total trust, total honesty, total intimacy. Scorpio wants to know you completely, and will test whether you can be trusted with the same.
+
+**Needs.** Depth and emotional honesty; Loyalty without exceptions; Privacy for the relationship; A partner who does not flinch at intensity
+
+**How to tell Scorpio is into you.** They look at you for a long time, ask the real questions and remember every answer. Scorpio’s attention is intense and focused.
+
+**The hard part.** Jealousy and control. Scorpio can keep score, test partners, or go cold to protect itself. Betrayal is rarely forgiven.
+
+**Who is the best match for Scorpio?** Cancer and Pisces share the water and the depth. Virgo and Capricorn offer loyalty and steadiness. Taurus, the opposite sign, is the most magnetic and possessive pair.
+
+**Who is the hardest match for Scorpio?** Leo and Aquarius square Scorpio. All are fixed signs with strong wills. It can be electric, but only with honesty about power and jealousy.
+
+**How do you earn a Scorpio’s trust?** Be consistent, keep their secrets and tell the truth, even the uncomfortable parts. Scorpio trusts people who do not play games.
+
+### Scorpio and Scorpio: All or nothing
+Intense, loyal and deeply passionate. You understand each other completely, including the dark parts. The risk is power games, jealousy and never letting anything go. Tip: Forgive on purpose.
+
+### Scorpio and Sagittarius: Depth and freedom
+Scorpio wants to merge, Sagittarius wants to explore. Attractive and challenging. Sagittarius’ honesty suits Scorpio, but their need for space can feel like a threat. Tip: Talk about jealousy before it talks for you.
+
+### Scorpio and Capricorn: The power pair
+Both serious, loyal and determined. Scorpio brings depth, Capricorn brings structure. Slow to start, strong to last. A very committed pairing. Tip: Show softness, not only strength.
+
+### Scorpio and Aquarius: The unstoppable and the unmovable
+Two fixed signs with opposite needs: Scorpio wants emotional closeness, Aquarius wants independence. Electric and stubborn. Honesty and respect are non-negotiable. Tip: Agree to disagree, then stay.
+
+### Scorpio and Pisces: Soul deep
+Two water signs with a strong emotional and spiritual bond. Scorpio protects, Pisces softens. Romantic and intuitive, with lots of understanding without words. Tip: Keep some words for the practical things.
+
+## Sagittarius in love
+Page: https://app.astrologybird.com/compatibility/sagittarius
+22 November to 21 December · fire · mutable · Ruler: Jupiter
+
+Sagittarius loves like a road trip. They want a partner who is also an adventure: someone to laugh with, travel with, argue about big ideas with. Freedom is not the opposite of love for Sagittarius. It is part of it.
+
+**Needs.** Freedom and trust; Humour and honesty; Shared adventures and growth; A partner with their own life
+
+**How to tell Sagittarius is into you.** They invite you along: to a trip, a class, a plan for next year. Sagittarius shows love by sharing their world.
+
+**The hard part.** Restlessness and bluntness. Sagittarius can run from the boring parts of love, and sometimes says the true thing in the most tactless way.
+
+**Who is the best match for Sagittarius?** Aries and Leo share the fire and the appetite for life. Libra and Aquarius bring ideas and space. Gemini, the opposite sign, is the curious, chatty pair.
+
+**Who is the hardest match for Sagittarius?** Virgo and Pisces square Sagittarius. Virgo wants structure, Pisces wants emotional closeness, and Sagittarius wants the open road. It works when freedom and care are both respected.
+
+**Do Sagittarius commit?** Yes, when commitment feels like a shared adventure instead of a cage. Give a Sagittarius space and they come back by choice.
+
+### Sagittarius and Sagittarius: Two explorers
+Fun, free and always on the move. You share a love of travel, ideas and laughter. The question is who stays when things need attention at home. Tip: Choose a home base together.
+
+### Sagittarius and Capricorn: Faith and facts
+Sagittarius is optimistic, Capricorn is realistic. Capricorn grounds Sagittarius; Sagittarius lightens Capricorn. Works well with shared goals and lots of humour. Tip: Dream big, plan well.
+
+### Sagittarius and Aquarius: Free spirits
+Independent, curious and idealistic. You give each other space and share big ideas. Easygoing and lively. Emotional closeness needs to be chosen, not assumed. Tip: Make time for closeness, not only for plans.
+
+### Sagittarius and Pisces: Seekers
+Both ruled by Jupiter in older astrology: generous, spiritual and idealistic. Sagittarius seeks truth, Pisces seeks meaning. Sweet, but Sagittarius can be too blunt for Pisces. Tip: Honesty, with tenderness.
+
+## Capricorn in love
+Page: https://app.astrologybird.com/compatibility/capricorn
+22 December to 19 January · earth · cardinal · Ruler: Saturn
+
+Capricorn loves like an investment. Slow, serious, built to last. They show love by showing up, making plans and taking responsibility. Under the composure is a dry sense of humour and a big heart that opens only for people who prove they stay.
+
+**Needs.** Respect and reliability; A partner with ambition of their own; Clear commitments; Patience while they let you in
+
+**How to tell Capricorn is into you.** They talk about the future with you in it. They introduce you properly, make time in a busy schedule and keep their word.
+
+**The hard part.** Coldness under stress and work before love. Capricorn can control feelings so well that a partner feels shut out.
+
+**Who is the best match for Capricorn?** Taurus and Virgo share the earth and the long view. Scorpio and Pisces bring the depth and softness Capricorn needs. Cancer, the opposite sign, is the pair of home and world.
+
+**Who is the hardest match for Capricorn?** Aries and Libra square Capricorn. Aries is too impulsive, Libra too indecisive for Capricorn’s taste. It works with respect for each other’s pace.
+
+**How does a Capricorn show love?** Through reliability, planning, practical help and making you part of their long-term plans.
+
+### Capricorn and Capricorn: Two mountains
+Ambitious, loyal and very reliable. You respect each other’s goals and work ethic. Remember to relax, and to let the relationship be more than another project. Tip: Block time for doing nothing together.
+
+### Capricorn and Aquarius: Old and new
+Both connected to Saturn. Capricorn honours structure, Aquarius questions it. Intellectually interesting and surprisingly loyal, but emotions need room. Tip: Be warm, even when you disagree.
+
+### Capricorn and Pisces: The rock and the river
+Capricorn gives stability, Pisces gives softness. A tender, supportive pair where Capricorn feels free to feel and Pisces feels safe. Tip: Capricorn: be gentle. Pisces: be clear.
+
+## Aquarius in love
+Page: https://app.astrologybird.com/compatibility/aquarius
+20 January to 18 February · air · fixed · Ruler: Saturn and Uranus
+
+Aquarius wants to be loved as they are, odd parts included. Friendship comes first, then everything else. They need a partner who is also a fellow thinker, and a relationship with room for both people to stay themselves.
+
+**Needs.** Freedom and individuality; Friendship and shared ideas; Honesty without drama; A partner who is not threatened by their difference
+
+**How to tell Aquarius is into you.** They share their strange interests with you, make you part of their group and talk to you about the future of everything.
+
+**The hard part.** Detachment. Aquarius can retreat into the head when feelings get big and may seem distant exactly when a partner needs warmth.
+
+**Who is the best match for Aquarius?** Gemini and Libra share the air and the love of ideas. Aries and Sagittarius bring energy and freedom. Leo, the opposite sign, is the pull between the crowd and the spotlight.
+
+**Who is the hardest match for Aquarius?** Taurus and Scorpio square Aquarius. All are fixed signs: Taurus wants routine, Scorpio wants emotional merging, Aquarius wants space.
+
+**How do you get an Aquarius to open up?** Be a friend first. Give them space, respect their independence and let emotional closeness grow at their pace.
+
+### Aquarius and Aquarius: The club of two
+Original, free and unconventional. You understand each other’s need for independence. Lots of friendship; make sure there is also enough warmth and touch. Tip: Hold hands more.
+
+### Aquarius and Pisces: Vision and dream
+Aquarius thinks about the world, Pisces feels it. Both idealistic and a bit otherworldly. Aquarius can seem distant to Pisces; Pisces can seem too emotional to Aquarius. Tip: Meet in the middle: feel, then talk.
+
+## Pisces in love
+Page: https://app.astrologybird.com/compatibility/pisces
+19 February to 20 March · water · mutable · Ruler: Jupiter and Neptune
+
+Pisces loves like a song you cannot stop playing. Romantic, intuitive, tender and completely devoted, Pisces feels what a partner feels before it is said. The risk is loving the dream of someone more than the person.
+
+**Needs.** Tenderness and emotional safety; Romance, music and imagination; A partner who is gentle with their sensitivity; Some structure they do not have to create alone
+
+**How to tell Pisces is into you.** They write to you, make you playlists, remember your dreams and seem to know how you feel without asking.
+
+**The hard part.** Escapism and self-sacrifice. Pisces may avoid conflict, lose itself in a partner or see what it wants to see instead of what is there.
+
+**Who is the best match for Pisces?** Cancer and Scorpio share the water and the emotional depth. Taurus and Capricorn give the grounding Pisces needs. Virgo, the opposite sign, is the pair of care and devotion.
+
+**Who is the hardest match for Pisces?** Gemini and Sagittarius square Pisces. Both are restless and light where Pisces is deep. It works with patience and honest tenderness.
+
+**How do you know a Pisces is in love?** They become softer around you, open up their inner world and make romantic gestures that feel like they came from a dream.
+
+### Pisces and Pisces: The dream
+Deeply romantic, intuitive and kind. You understand each other without words. The risk is drifting away from reality together, or both avoiding hard choices. Tip: One of you needs to keep the calendar.
+
+# Venus signs
+
+Hub: https://app.astrologybird.com/venus. Your Venus sign shows how you love and what attracts you.
+
+## Venus in Aries: Love at first spark
+Page: https://app.astrologybird.com/venus/aries
+
+Venus in Aries loves like a starting shot. Attraction is instant and physical, and you would rather chase than be chased. You want love to feel alive, a little dangerous, and very honest.
+
+**Attracted to.** Confidence, directness and people who are slightly out of reach. A good argument can be foreplay.
+
+**Gives.** Courage, loyalty in a crisis, and the kind of enthusiasm that makes the other person feel chosen.
+
+**Needs.** Excitement that keeps renewing itself, and a partner who does not take your bluntness personally.
+
+**Shadow.** You can lose interest once the chase is over, or pick fights just to feel something move.
+
+**Try this.** Let the slow parts of love count too. Staying is also an act of courage.
+
+**What is Venus in Aries attracted to?** Confidence, independence and a bit of challenge. Venus in Aries is drawn to people who know what they want and say it.
+
+**Is Venus in Aries good in relationships?** Yes, when the relationship stays active. Venus in Aries is passionate and loyal, but needs newness, shared adventures and honest conflict instead of silence.
+
+## Venus in Taurus: Love you can touch
+Page: https://app.astrologybird.com/venus/taurus
+
+Venus is at home in Taurus. You love through the senses: taste, touch, scent, the feeling of safety in someone’s arms. You are not in a hurry, because you are choosing for the long run.
+
+**Attracted to.** Calm confidence, a good voice, good taste and people who are steady in themselves.
+
+**Gives.** Loyalty, patience, physical warmth and a home that feels like a soft landing.
+
+**Needs.** Security, reliability and time. Rushing you is the fastest way to lose you.
+
+**Shadow.** Possessiveness, and holding on to people or habits long after they stopped feeding you.
+
+**Try this.** Say what you need out loud. Comfort is lovely, but it cannot replace a real conversation.
+
+**What does Venus in Taurus want in a partner?** Stability, affection and someone who enjoys life’s simple pleasures. Venus in Taurus values loyalty and physical closeness over drama.
+
+**Is Venus in Taurus jealous?** It can be possessive when it feels insecure. Clear commitment and regular closeness usually calm it down.
+
+## Venus in Gemini: Love as a conversation
+Page: https://app.astrologybird.com/venus/gemini
+
+Venus in Gemini flirts with words. You fall for wit, curiosity and someone who can keep up. A partner has to be your best friend and your favourite person to message, or it will not hold your attention.
+
+**Attracted to.** Quick minds, humour, good stories and a little mystery you can keep asking about.
+
+**Gives.** Playfulness, new ideas, and the rare feeling of being truly listened to and answered.
+
+**Needs.** Variety, space to breathe and a relationship where you can still surprise each other.
+
+**Shadow.** Keeping things light to avoid depth, or losing interest when the talking stops being fun.
+
+**Try this.** Let someone see you when you have nothing clever to say.
+
+**What is Venus in Gemini attracted to?** Intelligence, humour and great conversation. Venus in Gemini needs a partner who is also a friend.
+
+**How does Venus in Gemini show love?** Through attention, messages, shared jokes and curiosity about your life. Talking is how Venus in Gemini gets close.
+
+## Venus in Cancer: Love that takes care of you
+Page: https://app.astrologybird.com/venus/cancer
+
+Venus in Cancer loves by nurturing. You want to feel safe, wanted and at home with someone, and you give that back tenfold. Your love is tender, protective and deeply loyal.
+
+**Attracted to.** Kindness, emotional openness and people who make you feel safe enough to be soft.
+
+**Gives.** Care, memory for every detail, and a home where people feel held.
+
+**Needs.** Reassurance, emotional presence and a partner who does not make fun of your feelings.
+
+**Shadow.** Clinging, mothering, or withdrawing into your shell instead of asking for what you need.
+
+**Try this.** You are allowed to be cared for too. Let someone look after you for once.
+
+**What does Venus in Cancer need in love?** Emotional safety, reassurance and closeness. Venus in Cancer bonds through care and shared home life.
+
+**Is Venus in Cancer clingy?** It can be when it feels insecure. With a steady, affectionate partner it is one of the most loyal placements.
+
+## Venus in Leo: Love with the lights on
+Page: https://app.astrologybird.com/venus/leo
+
+Venus in Leo loves generously and theatrically. You want romance that feels like a film: devotion, gestures, a partner who adores you and whom you can adore back.
+
+**Attracted to.** Confidence, style, warmth and people who light up when they see you.
+
+**Gives.** Loyalty, big-heartedness and the feeling that love is a celebration.
+
+**Needs.** Appreciation, attention and a partner who takes pride in being with you.
+
+**Shadow.** Needing constant proof of love, or sulking when the spotlight moves.
+
+**Try this.** The quiet days are part of the story too. Let small love count.
+
+**What is Venus in Leo attracted to?** Confidence, warmth, creativity and style. Venus in Leo loves partners who are proud to be with them.
+
+**How does Venus in Leo show love?** With grand gestures, generosity, loyalty and lots of affection in public and in private.
+
+## Venus in Virgo: Love in the small things
+Page: https://app.astrologybird.com/venus/virgo
+
+Venus in Virgo loves through devotion and care. You show love by being useful, attentive and honest, and you fall for people who are kind, capable and real.
+
+**Attracted to.** Intelligence, competence, good manners and a quiet kind of kindness.
+
+**Gives.** Thoughtful help, loyalty and the feeling that someone has your back in daily life.
+
+**Needs.** Respect, tidy communication and a partner who notices your efforts.
+
+**Shadow.** Holding back love until everything is perfect, or criticising instead of asking.
+
+**Try this.** You do not have to earn love by being useful. You are already enough.
+
+**What does Venus in Virgo want in a partner?** Reliability, kindness and clear communication. Venus in Virgo is drawn to people who are capable and genuine.
+
+**Is Venus in Virgo cold?** Not cold, just careful. Venus in Virgo shows love through actions and care rather than big declarations.
+
+## Venus in Libra: Love as a fair duet
+Page: https://app.astrologybird.com/venus/libra
+
+Venus is at home in Libra. You love romance, beauty and partnership, and you are at your best with someone who treats you as an equal. Good manners matter. So do flowers.
+
+**Attracted to.** Elegance, charm, kindness and people who are easy to be around.
+
+**Gives.** Grace, attention to the other person’s needs and a talent for making love feel beautiful.
+
+**Needs.** Balance, respect and a relationship without harsh edges.
+
+**Shadow.** People pleasing, avoiding conflict, and losing yourself in what the other person wants.
+
+**Try this.** Harmony that hides what you feel is not harmony. Say the hard thing kindly.
+
+**What is Venus in Libra attracted to?** Charm, beauty, good manners and fairness. Venus in Libra seeks an equal partnership.
+
+**Is Venus in Libra a people pleaser?** It can be. Venus in Libra wants harmony, so it helps to practise saying what you really want.
+
+## Venus in Scorpio: Love that goes all the way down
+Page: https://app.astrologybird.com/venus/scorpio
+
+Venus in Scorpio loves intensely and privately. You want a bond that changes you: deep trust, real intimacy and a partner who sees your darkness and stays.
+
+**Attracted to.** Mystery, depth, emotional honesty and a certain magnetic gaze.
+
+**Gives.** Fierce loyalty, passion and the rare experience of being truly known.
+
+**Needs.** Complete trust, emotional honesty and exclusivity.
+
+**Shadow.** Jealousy, testing partners, and holding on to hurt as a form of protection.
+
+**Try this.** Trust can be given in steps. You do not have to control love to keep it.
+
+**What is Venus in Scorpio attracted to?** Depth, mystery and emotional intensity. Venus in Scorpio wants a soul-level bond, not small talk.
+
+**Is Venus in Scorpio jealous?** It can be, because it loves so deeply. Honesty and clear commitment help Venus in Scorpio feel safe.
+
+## Venus in Sagittarius: Love with the windows open
+Page: https://app.astrologybird.com/venus/sagittarius
+
+Venus in Sagittarius loves freely and generously. You fall for people who make life bigger: new places, new ideas, big laughs. A relationship has to feel like growth, not like a closed room.
+
+**Attracted to.** Humour, optimism, honesty and people from other places and other worlds.
+
+**Gives.** Fun, encouragement and a love that makes the other person braver.
+
+**Needs.** Freedom, trust and a partner who wants to explore with you.
+
+**Shadow.** Leaving when it gets heavy, or promising more than you can keep in the moment.
+
+**Try this.** The biggest adventure can be staying and getting to know one person deeply.
+
+**What is Venus in Sagittarius attracted to?** Adventure, humour, honesty and open minds. Venus in Sagittarius loves partners who expand their world.
+
+**Is Venus in Sagittarius afraid of commitment?** Not of commitment, but of feeling trapped. With enough freedom and trust, Venus in Sagittarius is loyal and generous.
+
+## Venus in Capricorn: Love built to last
+Page: https://app.astrologybird.com/venus/capricorn
+
+Venus in Capricorn loves with intention. You are not interested in games. You want a partner you can build a life with, and you show love through loyalty, effort and keeping your word.
+
+**Attracted to.** Maturity, ambition, competence and people with a quiet, dry wit.
+
+**Gives.** Stability, commitment and a love that grows stronger every year.
+
+**Needs.** Respect, reliability and a partner who takes the relationship seriously.
+
+**Shadow.** Holding back emotion, treating love as a duty, or choosing status over feeling.
+
+**Try this.** Let yourself be soft before it is safe. Love is not a contract.
+
+**What is Venus in Capricorn attracted to?** Maturity, ambition and reliability. Venus in Capricorn is drawn to people with direction and integrity.
+
+**Is Venus in Capricorn romantic?** Yes, in a steady way. Venus in Capricorn shows romance through commitment, effort and planning a shared future.
+
+## Venus in Aquarius: Love with room to breathe
+Page: https://app.astrologybird.com/venus/aquarius
+
+Venus in Aquarius loves as a friend first. You fall for minds, ideals and people who are different. The best relationship for you is two free people choosing each other again and again.
+
+**Attracted to.** Originality, intelligence, independence and people who do not fit the template.
+
+**Gives.** Acceptance, loyalty as a friend and a love that lets the other person be fully themselves.
+
+**Needs.** Space, honesty and a partner who does not try to change you.
+
+**Shadow.** Keeping people at arm’s length, or intellectualising feelings instead of feeling them.
+
+**Try this.** Closeness will not cost you your freedom. Let someone in a little further.
+
+**What is Venus in Aquarius attracted to?** Originality, intelligence and independence. Venus in Aquarius wants a partner who is also a friend.
+
+**Why does Venus in Aquarius seem distant?** Venus in Aquarius needs space and processes feelings through the head first. It is not a lack of love, just a different rhythm.
+
+## Venus in Pisces: Love like a dream
+Page: https://app.astrologybird.com/venus/pisces
+
+Venus is exalted in Pisces: love at its most romantic, forgiving and spiritual. You love unconditionally, feel everything and can see the best in someone even when they cannot.
+
+**Attracted to.** Sensitivity, creativity, kindness and people with a bit of sadness in their eyes.
+
+**Gives.** Compassion, devotion and a love that feels like being understood without words.
+
+**Needs.** Tenderness, emotional safety and a partner who is honest and kind.
+
+**Shadow.** Rescuing people, losing your boundaries, or loving a fantasy instead of a real person.
+
+**Try this.** Love with open eyes. Your kindness deserves someone who gives it back.
+
+**What is Venus in Pisces attracted to?** Sensitivity, creativity and emotional depth. Venus in Pisces is drawn to soulful, gentle people.
+
+**Is Venus in Pisces too idealistic?** It can be. Venus in Pisces loves deeply and sees the best in people, so clear boundaries help it love well.
+
+# Synastry aspects
+
+Page: https://app.astrologybird.com/synastry-aspects
+
+- **Conjunction (0°).** The two planets sit on top of each other. Whatever they are, you feel it strongly and at once.
+- **Trine (120°).** Easy flow. You understand this part of each other without effort.
+- **Sextile (60°).** Friendly support. Good potential that grows when you use it.
+- **Square (90°).** Friction and attraction. It rubs, it sparks, it makes you grow.
+- **Opposition (180°).** A pull from opposite sides. Magnetic, and a lesson in balance.
+
+## Sun conjunct Moon (Home)
+One of the classic marriage aspects. The Sun person’s identity fits the Moon person’s emotional needs. The Moon person feels seen; the Sun person feels supported. Trines and sextiles work the same way, more softly. Watch for: The Moon person can slowly adjust too much to the Sun person’s life.
+
+## Venus conjunct Mars (Chemistry)
+The best-known attraction aspect. Mars desires, Venus is desired, and both know it right away. Strong sexual and romantic pull. In a square or opposition the attraction is just as strong, with more tension. Watch for: Attraction is not the same as compatibility. Look at the Moon and Saturn too.
+
+## Venus conjunct Venus (Same taste)
+You love in the same way and like the same things: music, food, style, how affection is shown. Easy companionship and shared pleasure. Watch for: Comfort can turn lazy if nobody brings challenge.
+
+## Moon conjunct Moon (Understood)
+Your emotional instincts match. You need the same kind of comfort and react to stress in a similar way, which makes living together feel natural. Watch for: When you are both down, nobody lifts the mood.
+
+## Sun conjunct Venus (Adoration)
+Venus finds the Sun person lovely, and shows it; the Sun person feels admired. A warm, affectionate aspect that often appears in happy couples and close friendships. Watch for: It is sweet, but on its own it does not make a relationship.
+
+## Sun conjunct Sun (Twin)
+Same Sun sign, often born close in time. You recognise yourself in each other and share a core drive. Easy understanding, sometimes too much of the same. Watch for: Blind spots are shared too.
+
+## Mercury aspects Mercury (Talk)
+How you think and talk. A conjunction or trine means long conversations and quick understanding; a square means debate, misunderstandings and, at best, sharp minds keeping each other awake. Watch for: With a square, check what the other meant before reacting.
+
+## Mars aspects Mars (Drive)
+How you both act, fight and desire. Harmonious aspects make a great team; squares and oppositions bring heat, competition and arguments that can double as chemistry. Watch for: Agree on how you fight before you need to.
+
+## Saturn conjunct Venus (Commitment)
+A binding aspect. Saturn takes Venus seriously and wants to make it last; Venus feels safe, and sometimes restricted. Common in long marriages, and in relationships that feel heavy. Watch for: The Venus person can feel judged or held back if Saturn is cold.
+
+## Saturn aspects Moon (Duty)
+Saturn can offer the Moon person stability and care, or make them feel criticised and lonely. Much depends on maturity. It is a glue aspect: hard to walk away from. Watch for: The Moon person needs warmth, not only reliability.
+
+## Pluto conjunct Venus (Obsession)
+Intense, transforming and often unforgettable. The Venus person feels pulled in deeply; the Pluto person can feel possessive. This aspect changes both people. Watch for: Jealousy and control. Keep your own life.
+
+## North Node conjunctions (Fate)
+When one person’s planet sits on the other’s North Node, the relationship feels meant to be. The node person grows toward something new; the planet person helps them get there. Watch for: Fated does not mean easy. It means there is something to learn.
+
+## Chiron aspects (Healing)
+Chiron touches the other person where it hurts, sometimes to heal it, sometimes to press on it. Chiron contacts to the Sun, Moon or Venus make a relationship tender and meaningful. Watch for: Do not make your partner your therapist.
+
+## Jupiter aspects (Good luck)
+Jupiter makes the other planet feel bigger, more generous and more hopeful. Jupiter to the Sun, Moon or Venus is a kind, encouraging contact that shows up in happy relationships. Watch for: Too much optimism can skip real problems.
+
+## Planets on the Ascendant (First sight)
+When someone’s Venus, Moon or Sun sits on your Ascendant, they like who you are from the start. This is often the "I noticed you across the room" aspect. Watch for: It needs an exact birth time on both sides to be accurate.
+
+**What is synastry?** Synastry compares two birth charts by placing one on top of the other. Each planet of one person makes aspects to the planets of the other, and those aspects describe how you affect each other.
+
+**Which synastry aspects matter most?** Sun-Moon, Venus-Mars, Moon-Moon, and Saturn to the Sun, Moon or Venus are usually the strongest for love. Aspects to the Ascendant matter a lot when both birth times are known.
+
+**Are square aspects bad in synastry?** No. Squares create friction, and friction is often where the attraction and the growth are. Many lasting couples have several squares. They need awareness, not fear.
+
+**What orb should I use for synastry?** Most astrologers use tight orbs for synastry, around 5 to 8 degrees for the Sun and Moon and smaller for other planets. The tighter the aspect, the stronger you feel it.
+
+**What is the difference between synastry and a composite chart?** Synastry shows how two people affect each other. A composite chart is a third chart made from the midpoints of both charts, describing the relationship itself.
+
+**Do we need exact birth times?** For the planets, no: a birth date is enough for most aspects. For the Ascendant, houses and a reliable Moon position, you need birth times for both people.
 
 # The AstrologyBird Oracle: all 26 card meanings
 
@@ -1189,7 +1954,7 @@ AstrologyBird is a hub for self-knowledge that combines astrology, an oracle dec
 
 - **Calculation stays astronomical.** Your birth chart, synastry and composite charts are calculated from ephemeris data. The AI only interprets the positions that were actually calculated.
 - **The oracle has a fixed foundation.** Every card in the 26-card AstrologyBird Oracle has a written meaning, soul layer, shadow and Black Light. AI can help you relate a card to your question, but the card's meaning does not change.
-- **Humans stay involved.** Our *Night Flight* readings, free on YouTube, are made by people. And in Night Owls you talk with other night owls, not with an AI.
+- **Humans stay involved.** Our *Night Flight* readings, free on YouTube, are made by people. And in Night Owls you talk with other astrology lovers, not with an AI.
 - **You can use it as a guest.** Drawing a card does not require an account.
 
 ## Frequently asked questions

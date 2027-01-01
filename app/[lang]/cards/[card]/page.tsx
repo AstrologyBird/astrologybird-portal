@@ -113,7 +113,7 @@ export default async function CardPage({ params }: { params: Promise<{ lang: str
           <p className="deck-question">{c.question}</p>
           <h2>{t.affirmation}</h2>
           <p className="deck-question">{c.affirmation}</p>
-          <p className="deck-end"><a className="btn" href={localePath(lang, '/')}>{t.chart}</a></p>
+          <p className="deck-end"><a className="btn" data-badge={getDictionary(lang).nav.freeBadge} href={localePath(lang, '/')}>{t.chart}</a></p>
         </div>
       </article>
       <nav className="deck-pager" aria-label={t.all}>

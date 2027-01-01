@@ -89,6 +89,8 @@ export default async function LangLayout({ children, params }: { children: React
             <span className="footer-links">
               <a href={localePath(lang, '/terms')}>{t.footer.terms}</a>
               <a href={localePath(lang, '/cards')}>{t.cards.all}</a>
+              <a href="/compatibility">{lang === 'nl' ? 'Matches per sterrenbeeld' : 'Sign compatibility'}</a>
+              <a href="/venus">{lang === 'nl' ? 'Venus per teken' : 'Venus signs'}</a>
               <a href={localePath(lang, '/privacy')}>{t.footer.privacyPolicy}</a>
               <a href={`${localePath(lang, '/privacy')}?cookies=open`}>Cookies</a>
               <a href={lang === 'nl' ? 'https://www.astrologybird.com/nl' : 'https://www.astrologybird.com'}>{t.footer.back}</a>
