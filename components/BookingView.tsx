@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { Booking, BookingMessage } from '../lib/bookings';
-import { STATUS_SHORT, money } from '../lib/bookings-shared';
+import { STATUS_SHORT, money, timed } from '../lib/bookings-shared';
 
 type Role = 'client' | 'reader';
 
@@ -10,6 +10,7 @@ const ERR: Record<string, string> = {
   contact: 'Links, e-mail, phone numbers and social handles can’t be sent here. Everything stays on AstrologyBird.',
   tax: 'Fill in your tax details on your profile page first (the link in your welcome e-mail). Then you can accept.',
   time: 'Pick a time at least an hour from now.',
+  place: 'Add where you meet: a café, your practice or another public place, with street and town. No phone numbers or links.',
   short: 'The reading needs a bit more than that.',
   early: 'You can mark the session as done once it has started.',
   state: 'This booking changed in the meantime. Reload the page.',
@@ -30,6 +31,9 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
   const [issue, setIssue] = useState('');
   const [showIssue, setShowIssue] = useState(false);
   const [time, setTime] = useState('');
+  const [place, setPlace] = useState('');
+  const isTimed = timed(b.kind);
+  const inPerson = b.kind === 'in_person';
   const [room, setRoom] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const i = setInterval(() => setNow(Date.now()), 30_000); return () => clearInterval(i); }, []);
@@ -60,8 +64,8 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
   };
 
   const headline = role === 'client'
-    ? ({ requested: `Waiting for ${first}.`, accepted: b.kind === 'live' ? 'You’re booked.' : `${first} is on it.`, delivered: b.kind === 'written' ? 'Your reading.' : 'How was it?', completed: 'All done.', issue: 'We’re looking into it.' } as Record<string, string>)[b.status]
-    : ({ requested: `${first} wants a reading.`, accepted: b.kind === 'live' ? 'Booked.' : 'Write the reading.', delivered: 'Delivered.', completed: 'Paid out.', issue: 'Problem reported.' } as Record<string, string>)[b.status];
+    ? ({ requested: `Waiting for ${first}.`, accepted: isTimed ? 'You’re booked.' : `${first} is on it.`, delivered: b.kind === 'written' ? 'Your reading.' : 'How was it?', completed: 'All done.', issue: 'We’re looking into it.' } as Record<string, string>)[b.status]
+    : ({ requested: `${first} wants a reading.`, accepted: isTimed ? 'Booked.' : 'Write the reading.', delivered: 'Delivered.', completed: 'Paid out.', issue: 'Problem reported.' } as Record<string, string>)[b.status];
 
   return (
     <div className="booking">
@@ -71,7 +75,7 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
         {paid && b.status === 'pending_payment' && <p className="lead">Payment is being confirmed. Reload in a moment.</p>}
         {b.status === 'requested' && role === 'client' && <p className="lead">{first} has 48 hours to say yes. If not, you get everything back.</p>}
         {b.status === 'requested' && role === 'reader' && <p className="lead">It’s paid. Say yes or no within 48 hours.</p>}
-        {b.kind === 'live' && b.scheduled_at && ['accepted', 'delivered', 'issue'].includes(b.status) && <p className="lead">{fmt(b.scheduled_at)} · {b.minutes} min</p>}
+        {isTimed && b.scheduled_at && ['accepted', 'delivered', 'issue'].includes(b.status) && <p className="lead">{fmt(b.scheduled_at)} · {b.minutes} min{inPerson ? ' · in person' : ''}</p>}
         {['declined', 'expired', 'canceled', 'refunded'].includes(b.status) && <p className="lead">{STATUS_SHORT[b.status]}. {role === 'client' ? 'The money goes back to how you paid; it can take a few days to show.' : ''}</p>}
       </section>
 
@@ -83,6 +87,14 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
         </section>
       )}
 
+      {inPerson && b.meeting_address && ['accepted', 'delivered', 'issue'].includes(b.status) && (
+        <section className="card booking-place">
+          <div className="reader-legend">Where you meet</div>
+          <p className="offer-title">{b.meeting_address}</p>
+          {b.status === 'accepted' && <p className="hint">Meet in a public place or a practice. Tell a friend where you’re going. If anything feels off, leave and tell AstrologyBird here.</p>}
+        </section>
+      )}
+
       {b.kind === 'written' && b.reading && (
         <section className="card booking-reading"><p className="reader-bio">{b.reading}</p></section>
       )}
@@ -90,14 +102,20 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
       {/* Actions */}
       {role === 'reader' && b.status === 'requested' && (
         <section className="card form booking-actions">
-          {b.kind === 'live' && (
+          {isTimed && (
             <label>When? (your time)
               <input type="datetime-local" value={time} onChange={(e) => setTime(e.target.value)} />
             </label>
           )}
+          {inPerson && (
+            <label>Where do you meet?
+              <input maxLength={200} value={place} onChange={(e) => setPlace(e.target.value)} placeholder={`Café or practice, street and number, ${b.place ?? 'town'}`} />
+              <span className="hint">{first} only sees this after you say yes. Pick a public place or your practice, not your home.</span>
+            </label>
+          )}
           {fee != null && <p className="hint">You give up {money(fee)}; {money(b.price_cents - fee)} goes to you after the session.</p>}
           <div className="save-actions">
-            <button className="btn" type="button" disabled={busy || (b.kind === 'live' && !time)} onClick={() => act('accept', b.kind === 'live' ? { scheduled_at: new Date(time).toISOString() } : {})}>Yes, I’ll do it</button>
+            <button className="btn" type="button" disabled={busy || (isTimed && !time) || (inPerson && place.trim().length < 8)} onClick={() => act('accept', isTimed ? { scheduled_at: new Date(time).toISOString(), ...(inPerson ? { meeting_address: place } : {}) } : {})}>Yes, I’ll do it</button>
             <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => act('decline')}>I can’t take this one</button>
           </div>
         </section>
@@ -108,13 +126,13 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
           <div className="save-actions"><button className="btn" type="button" disabled={busy || reading.trim().length < 50} onClick={() => act('deliver', { reading })}>Send the reading</button></div>
         </section>
       )}
-      {role === 'reader' && b.status === 'accepted' && b.kind === 'live' && (
+      {role === 'reader' && b.status === 'accepted' && isTimed && (
         <section className="save-actions booking-links">
           {start !== null && now > start && <button className="btn" type="button" disabled={busy} onClick={() => act('deliver')}>The session is done</button>}
           <button className="linklike" type="button" disabled={busy} onClick={() => act('cancel')}>Cancel and refund</button>
         </section>
       )}
-      {role === 'client' && (b.status === 'requested' || (b.status === 'accepted' && b.kind === 'live' && start !== null && start - now > 24 * 3600_000)) && (
+      {role === 'client' && (b.status === 'requested' || (b.status === 'accepted' && isTimed && start !== null && start - now > 24 * 3600_000)) && (
         <section className="save-actions booking-links">
           <button className="linklike" type="button" disabled={busy} onClick={() => act('cancel')}>Cancel and get it all back</button>
         </section>
@@ -135,7 +153,7 @@ export default function BookingView({ role, booking: b, messages, otherName, k, 
           <p className="hint">No answer within 48 hours counts as all good.</p>
         </section>
       )}
-      {role === 'client' && b.status === 'accepted' && b.kind === 'live' && start !== null && now > start && (
+      {role === 'client' && b.status === 'accepted' && isTimed && start !== null && now > start && (
         <section className="save-actions booking-links">
           <button className="linklike" type="button" onClick={() => setShowIssue(true)}>{first} didn’t show up?</button>
           {showIssue && (

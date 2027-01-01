@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const list = (v: unknown, allowed: string[]) => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string' && allowed.includes(x)))] : []);
 
-type OfferIn = { id: string | null; kind: 'written' | 'live'; title: string; description: string | null; minutes: number | null; price_cents: number };
+type OfferIn = { id: string | null; kind: 'written' | 'live' | 'in_person'; title: string; description: string | null; minutes: number | null; price_cents: number; place: string | null };
 
 function cleanOffers(v: unknown): { offers: OfferIn[]; bad: boolean; contact: boolean } {
   if (!Array.isArray(v)) return { offers: [], bad: false, contact: false };
@@ -20,17 +20,20 @@ function cleanOffers(v: unknown): { offers: OfferIn[]; bad: boolean; contact: bo
   const offers: OfferIn[] = [];
   for (const raw of v.slice(0, MAX_OFFERS)) {
     const o = (raw ?? {}) as Record<string, unknown>;
-    const kind = o.kind === 'live' ? 'live' : 'written';
+    const kind = o.kind === 'live' || o.kind === 'in_person' ? o.kind : 'written';
     const title = str(o.title, 80);
     const description = str(o.description, 400) || null;
     const price = Math.round(Number(str(o.price, 10).replace(',', '.')) * 100);
-    const minutes = kind === 'live' ? Math.round(Number(o.minutes)) : null;
+    const minutes = kind !== 'written' ? Math.round(Number(o.minutes)) : null;
+    // Only the town shows on the profile; the exact place is shared once the reader accepts.
+    const place = kind === 'in_person' ? str(o.place, 60) || null : null;
     if (!title && !str(o.price, 10)) continue; // empty row
     if (title.length < 2 || !Number.isFinite(price) || price < 1000 || price > 50000) bad = true;
-    if (kind === 'live' && !(minutes && minutes >= 10 && minutes <= 180)) bad = true;
-    if (hasContactDetails(`${title} ${description ?? ''}`)) contact = true;
+    if (kind !== 'written' && !(minutes && minutes >= 10 && minutes <= 180)) bad = true;
+    if (kind === 'in_person' && (!place || place.length < 2 || /\d/.test(place))) bad = true;
+    if (hasContactDetails(`${title} ${description ?? ''} ${place ?? ''}`)) contact = true;
     const id = typeof o.id === 'string' && /^[0-9a-f-]{36}$/.test(o.id) ? o.id : null;
-    offers.push({ id, kind, title, description, minutes, price_cents: price });
+    offers.push({ id, kind, title, description, minutes, price_cents: price, place });
   }
   return { offers, bad, contact };
 }
@@ -104,7 +107,7 @@ export async function POST(req: Request) {
   const drop = (existing ?? []).map((r) => r.id as string).filter((id) => !keep.has(id));
   if (drop.length) await admin.from('reader_offers').delete().in('id', drop).eq('reader_id', reader.id);
   for (const [i, o] of offers.entries()) {
-    const row = { kind: o.kind, title: o.title, description: o.description, minutes: o.minutes, price_cents: o.price_cents, position: i, active: true };
+    const row = { kind: o.kind, title: o.title, description: o.description, minutes: o.minutes, price_cents: o.price_cents, place: o.place, position: i, active: true };
     if (o.id && (existing ?? []).some((r) => r.id === o.id)) await admin.from('reader_offers').update(row).eq('id', o.id).eq('reader_id', reader.id);
     else await admin.from('reader_offers').insert({ ...row, reader_id: reader.id });
   }
@@ -114,7 +117,7 @@ export async function POST(req: Request) {
     const { data: application } = found.applicationId
       ? await admin.from('reader_applications').select('about, sample_reading_url, website, instagram').eq('id', found.applicationId).maybeSingle()
       : { data: null };
-    const lines = ((saved ?? []) as Offer[]).map((o) => `${o.title} · ${o.kind === 'live' ? `${o.minutes} min live` : 'written'} · ${eur(o.price_cents)}`);
+    const lines = ((saved ?? []) as Offer[]).map((o) => `${o.title} · ${o.kind === 'live' ? `${o.minutes} min live` : o.kind === 'in_person' ? `${o.minutes} min in person, ${o.place}` : 'written'} · ${eur(o.price_cents)}`);
     await sendMail({ to: ADMIN_TO, replyTo: found.email, ...mailReview(data as Reader, found.email, application, lines) });
   }
   return Response.json({ ok: true, reader: data, offers: saved ?? [] });

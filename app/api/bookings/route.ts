@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
 
   const { data: offer } = await admin.from('reader_offers').select(OFFER_COLUMNS).eq('id', offerId).eq('active', true).maybeSingle<Offer>();
   if (!offer) return NextResponse.json({ error: 'offer' }, { status: 404 });
-  if (offer.kind === 'live' && !times) fields.push('times');
+  if (offer.kind !== 'written' && !times) fields.push('times');
   if (fields.length) return NextResponse.json({ error: 'missing', fields }, { status: 400 });
   const contact = [hasContactDetails(name) && 'name', hasContactDetails(question) && 'question', hasContactDetails(times) && 'times'].filter(Boolean) as string[];
   if (contact.length) return NextResponse.json({ error: 'contact', fields: contact }, { status: 400 });
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
 
   const { data: booking, error } = await admin.from('bookings').insert({
     reader_id: reader.id, offer_id: offer.id, client_id: user.id, client_name: name, kind: offer.kind, title: offer.title,
-    minutes: offer.minutes, price_cents: offer.price_cents, question, preferred_times: times || null, status: 'pending_payment',
+    minutes: offer.minutes, place: offer.place, price_cents: offer.price_cents, question, preferred_times: times || null, status: 'pending_payment',
   }).select('id').single();
   if (error || !booking) {
     console.error('booking insert failed', error?.message);
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
         price_data: {
           currency: 'eur',
           unit_amount: offer.price_cents,
-          product_data: { name: `${offer.title} with ${reader.display_name}`, description: `${offer.kind === 'live' ? `${offer.minutes} minute live video session` : 'Written reading'}. Sold by ${reader.display_name}; AstrologyBird arranges the booking and payment on their behalf.` },
+          product_data: { name: `${offer.title} with ${reader.display_name}`, description: `${offer.kind === 'live' ? `${offer.minutes} minute live video session` : offer.kind === 'in_person' ? `${offer.minutes} minute session in person${offer.place ? ` in ${offer.place}` : ''}` : 'Written reading'}. Sold by ${reader.display_name}; AstrologyBird arranges the booking and payment on their behalf.` },
         },
       }],
       customer_email: user.email,

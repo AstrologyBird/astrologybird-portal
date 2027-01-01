@@ -5,7 +5,7 @@ import { useState } from 'react';
 const LABEL: Record<string, string> = { name: 'your first name', question: 'your question', times: 'a few times that suit you', consent: 'the box below' };
 
 /** The booking form: it sits right under the title, then Stripe Checkout takes over. */
-export default function BookForm({ offerId, kind, readerFirst, price, defaultName }: { offerId: string; kind: 'written' | 'live'; readerFirst: string; price: string; defaultName: string }) {
+export default function BookForm({ offerId, kind, readerFirst, price, defaultName }: { offerId: string; kind: 'written' | 'live' | 'in_person'; readerFirst: string; price: string; defaultName: string }) {
   const [name, setName] = useState(defaultName);
   const [question, setQuestion] = useState('');
   const [times, setTimes] = useState('');
@@ -41,7 +41,7 @@ export default function BookForm({ offerId, kind, readerFirst, price, defaultNam
     <form className="card form" onSubmit={submit}>
       <label>Your first name<input maxLength={40} value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" aria-invalid={bad.includes('name')} />{err('name')}</label>
       <label>What’s on your mind?<textarea rows={5} maxLength={1500} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="The question that keeps you up at night." aria-invalid={bad.includes('question')} />{err('question')}</label>
-      {kind === 'live' && (
+      {kind !== 'written' && (
         <label>When suits you?<input maxLength={300} value={times} onChange={(e) => setTimes(e.target.value)} placeholder="Weekday evenings, or Sat morning" aria-invalid={bad.includes('times')} />{err('times')}</label>
       )}
       <label className="check">
@@ -50,6 +50,7 @@ export default function BookForm({ offerId, kind, readerFirst, price, defaultNam
       </label>
       {err('consent')}
       <button className="btn" type="submit" disabled={busy}>{busy ? 'Opening payment…' : `Pay ${price}`}</button>
+      {kind === 'in_person' && <p className="hint">You meet in person. {readerFirst} shares the exact place once they say yes.</p>}
       <p className="hint">{readerFirst} has 48 hours to say yes. If not, you get everything back automatically.</p>
       {error && <p className="error" role="alert">{error}</p>}
     </form>
