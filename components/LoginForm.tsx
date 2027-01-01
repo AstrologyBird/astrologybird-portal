@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { supabaseBrowser } from '../lib/supabase/browser';
 import type { Dictionary, Locale } from '../lib/i18n';
 import { localePath } from '../lib/i18n';
@@ -15,12 +15,19 @@ export default function LoginForm({ lang, t, linkError, next }: { lang: Locale; 
   const a = t.acct;
   const target = next && next.startsWith('/') && !next.startsWith('//') ? next : localePath(lang, '/account');
 
+  // One request at a time: a second mail makes the link and code in the first one invalid.
+  const busy = useRef(false);
   const send = async () => {
+    if (busy.current) return true;
+    busy.current = true;
+    try {
     const { error } = await supabaseBrowser().auth.signInWithOtp({
       email: email.trim(),
       options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(target)}`, shouldCreateUser: true },
     });
-    return !error;
+    // 429 = a mail was just sent; the last one is still good.
+    return !error || error.status === 429;
+    } finally { busy.current = false; }
   };
 
   const submit = async (e: React.FormEvent) => {
