@@ -178,3 +178,27 @@ export function describePeriod(p: PeriodTransits, timeKnown: boolean): string {
     timeKnown ? '' : 'Birth time unknown: no houses, ascendant or midheaven.',
   ].filter(Boolean).join('\n');
 }
+
+const SYN: PointKey[] = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'chiron', 'northNode', 'lilith'];
+const SYN_ORB: Partial<Record<PointKey, number>> = { sun: 6, moon: 6, venus: 5, mars: 5 };
+
+/** Main synastry aspects between two charts, tightest first, as text for the model. */
+export function describeSynastry(a: Chart, b: Chart, aName: string, bName: string, limit = 14): string {
+  const pts = (c: Chart) => {
+    const m = new Map<PointKey, Position>(c.points.filter((p) => SYN.includes(p.key)).map((p) => [p.key, p]));
+    if (c.angles) { m.set('asc', c.angles.asc); m.set('mc', c.angles.mc); }
+    return m;
+  };
+  const pa = pts(a);
+  const pb = pts(b);
+  const out: { text: string; orb: number }[] = [];
+  for (const [ka, x] of pa) for (const [kb, y] of pb) {
+    const orbMax = Math.min(SYN_ORB[ka] ?? 4, SYN_ORB[kb] ?? 4);
+    for (const asp of ASPECTS) {
+      const orb = Math.abs(sep(x.longitude, y.longitude) - asp.angle);
+      if (orb <= orbMax) out.push({ text: `${aName}'s ${ka} ${asp.type} ${bName}'s ${kb} (orb ${orb.toFixed(1)})`, orb });
+    }
+  }
+  out.sort((p, q) => p.orb - q.orb);
+  return out.length ? out.slice(0, limit).map((o) => o.text).join('\n') : 'no tight synastry aspects';
+}
