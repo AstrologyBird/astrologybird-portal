@@ -31,6 +31,7 @@ export default function ReaderProfileView({ r, offers = [], bookable = false, pr
       {r.bio && <p className="reader-bio">{r.bio}</p>}
       {offers.length > 0 && (
         <div className="offers">
+          <p className="hint">You pay here. {first} only gets paid after your session, and if {first} can&rsquo;t take it, you get it all back.</p>
           {offers.map((o) => (
             <div key={o.id} className="offer">
               <div>
@@ -45,7 +46,6 @@ export default function ReaderProfileView({ r, offers = [], bookable = false, pr
               </div>
             </div>
           ))}
-          <p className="hint">You pay here. {first} only gets paid after your session, and if {first} can&rsquo;t take it, you get it all back.</p>
         </div>
       )}
     </article>

@@ -3,6 +3,7 @@ import { localePath } from '../lib/i18n';
 import { CARDS, cardPath } from '../lib/cards';
 import { APP_URL } from '../lib/seo';
 import { SIGNS } from '../lib/love/signs';
+import { HOROSCOOP_PATH, NL_SIGNS } from '../lib/horoscoop/signs';
 
 // Public pages only. Account, club, Bird, login and reader pages are noindex.
 const PAGES: { path: string; priority: number }[] = [
@@ -20,7 +21,9 @@ const EN_ONLY = ['/compatibility', ...SIGNS.map((s) => `/compatibility/${s.id}`)
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (lang: 'en' | 'nl', path: string) => `${APP_URL}${localePath(lang, path)}`;
   const en = EN_ONLY.map((path) => ({ url: `${APP_URL}${path}`, changeFrequency: 'monthly' as const, priority: path.split('/').length > 2 ? 0.8 : 0.9 }));
-  return [...en, ...PAGES.flatMap(({ path, priority }) =>
+  // Dutch-only daily horoscope, new every day.
+  const nl = [HOROSCOOP_PATH, ...NL_SIGNS.map((s) => `${HOROSCOOP_PATH}/${s.slug}`)].map((path, i) => ({ url: `${APP_URL}${path}`, changeFrequency: 'daily' as const, priority: i === 0 ? 0.9 : 0.8 }));
+  return [...en, ...nl, ...PAGES.flatMap(({ path, priority }) =>
     (['en', 'nl'] as const).map((lang) => ({
       url: url(lang, path),
       changeFrequency: 'monthly' as const,

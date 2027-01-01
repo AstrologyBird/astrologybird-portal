@@ -91,6 +91,9 @@ export default function MembershipClient({ lang, t, row, open, welcome, canceled
         <input id="mem-waiver" type="checkbox" checked={waiver} onChange={(e) => { setWaiver(e.target.checked); setError(null); }} />
         <span>{m.waiver}</span>
       </label>
+      <p className="hint mem-center">
+        {m.vatNote} {m.termsLine} <a href={localePath(lang, '/terms')}>{m.terms}</a> {m.and} <a href={localePath(lang, '/privacy')}>{m.privacy}</a>.
+      </p>
       {error && <p className="error mem-center" role="alert">{error}</p>}
       <div className="mem-plans">
         {plans.map((plan) => (
@@ -107,9 +110,6 @@ export default function MembershipClient({ lang, t, row, open, welcome, canceled
       </div>
       {error && <p className="error mem-center">{error}</p>}
       {!open && <p className="hint mem-center">{m.unavailable}</p>}
-      <p className="hint mem-center">
-        {m.vatNote} {m.termsLine} <a href={localePath(lang, '/terms')}>{m.terms}</a> {m.and} <a href={localePath(lang, '/privacy')}>{m.privacy}</a>.
-      </p>
     </section>
   );
 }

@@ -167,6 +167,7 @@ export default function ReaderEditor({ token, initial, initialOffers, crafts, la
             </div>
             <div>
               <div className="reader-legend">What clients can book</div>
+              <p className="hint" style={{ margin: '0 0 10px' }}>Joining is free. You give up {fee}. Clients pay up front; your share goes out with your monthly payout after the session.</p>
               <div className="offer-rows">
                 {offers.map((o, i) => (
                   <div key={i} className="offer-row">
@@ -195,7 +196,6 @@ export default function ReaderEditor({ token, initial, initialOffers, crafts, la
                 ))}
               </div>
               {offers.length < 4 && <button type="button" className="btn btn-ghost btn-small" style={{ marginTop: 10 }} onClick={() => setOffers([...offers, { ...EMPTY_OFFER }])}>Add an offer</button>}
-              <p className="hint" style={{ marginTop: 10 }}>Joining is free. You give up {fee}. Clients pay up front; your share goes out with your monthly payout after the session.</p>
             </div>
             <div className="form-row">
               <label>You live in
