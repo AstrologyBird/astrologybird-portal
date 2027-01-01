@@ -21,7 +21,7 @@ export default async function ReadersPage({ params }: { params: Promise<{ lang: 
         <h1>Ask a reader.</h1>
         <p className="lead">Real people, booked and paid here.</p>
       </section>
-      {rows.length === 0 ? <p className="lead" style={{ textAlign: 'center' }}>The first readers arrive soon.</p> : (
+      {rows.length === 0 ? <p className="lead" style={{ textAlign: 'center' }}>No readers listed yet.</p> : (
         <div className="reader-grid">
           {rows.map((r) => (
             <a key={r.slug} className="card reader-tile" href={`/readers/${r.slug}`}>

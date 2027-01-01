@@ -39,7 +39,7 @@ export default function ReaderProfileView({ r, offers = [], bookable = false, pr
               <div className="offer-buy">
                 <span className="offer-price">{price(o.price_cents)}</span>
                 {preview || !bookable
-                  ? <span className={`btn btn-small${bookable ? '' : ' btn-ghost'}`} aria-disabled="true">{bookable ? 'Book' : 'Soon'}</span>
+                  ? <span className={`btn btn-small${bookable ? '' : ' btn-ghost'}`} aria-disabled="true">{bookable ? 'Book' : 'Not yet'}</span>
                   : <a className="btn btn-small" href={`/readers/${r.slug}/book?offer=${o.id}`}>Book</a>}
               </div>
             </div>
