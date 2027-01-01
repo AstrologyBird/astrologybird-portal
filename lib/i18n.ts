@@ -318,7 +318,7 @@ const en = {
     online: '{n} awake right now',
     onlineOne: '1 awake right now',
     rooms: {
-      awake: { name: 'Still awake', line: 'Anything goes. Mostly the 11pm stuff.' },
+      awake: { name: 'Still awake', line: 'Anything goes. Mostly the late-night stuff.' },
       love: { name: 'That one person', line: 'Exes, crushes, synastry, the one who still gets under your skin.' },
       shadow: { name: 'Shadow side', line: 'The parts you would rather not look at. Gently.' },
       charts: { name: 'Charts & transits', line: 'Placements, transits and what they did to your week.' },
@@ -400,7 +400,7 @@ const en = {
     matchShared: 'you both have {x}',
     matchElements: 'your elements get along',
     hide: 'Hide',
-    nightLabel: 'Tonight at 11pm',
+    nightLabel: 'Question of the night',
     nightLabelNow: 'Tonight\'s question',
     nightQuestions: [
       'Which placement of yours do people get wrong the most?',
@@ -408,7 +408,7 @@ const en = {
       'Whose chart do you secretly check more than you would admit?',
       'What is the one transit you are waiting for?',
       'Which part of your chart did you only make peace with later?',
-      'What do you do at 11pm that you would never do at 11am?',
+      'What do you do at night that you would never do in daylight?',
       'Which sign keeps showing up in your love life?',
       'What would your Moon sign need tonight?',
       'What is a placement you used to hate and now love?',
@@ -855,7 +855,7 @@ const nl: Dictionary = {
     online: '{n} nu wakker',
     onlineOne: '1 nu wakker',
     rooms: {
-      awake: { name: 'Nog wakker', line: 'Alles mag. Vooral de 11pm-dingen.' },
+      awake: { name: 'Nog wakker', line: 'Alles mag. Vooral de nachtelijke dingen.' },
       love: { name: 'Die ene persoon', line: 'Exen, crushes, synastrie, degene die je nog steeds raakt.' },
       shadow: { name: 'Schaduwkant', line: 'De delen waar je liever niet naar kijkt. Rustig aan.' },
       charts: { name: 'Horoscopen & transits', line: 'Standen, transits en wat ze met je week deden.' },
@@ -937,7 +937,7 @@ const nl: Dictionary = {
     matchShared: 'jullie hebben allebei {x}',
     matchElements: 'jullie elementen kunnen het goed met elkaar vinden',
     hide: 'Verbergen',
-    nightLabel: 'Vanavond om 23:00',
+    nightLabel: 'Vraag van de nacht',
     nightLabelNow: 'De vraag van vannacht',
     nightQuestions: [
       'Welke plaatsing van jou begrijpen mensen het vaakst verkeerd?',
@@ -945,7 +945,7 @@ const nl: Dictionary = {
       'Wiens chart check je stiekem vaker dan je zou toegeven?',
       'Op welke transit zit je te wachten?',
       'Met welk deel van je chart heb je pas later vrede gesloten?',
-      'Wat doe je om 23:00 wat je om 11:00 nooit zou doen?',
+      'Wat doe je ’s nachts wat je overdag nooit zou doen?',
       'Welk teken duikt steeds weer op in je liefdesleven?',
       'Wat zou je Maanteken vannacht nodig hebben?',
       'Welke plaatsing vond je vroeger vreselijk en nu prachtig?',

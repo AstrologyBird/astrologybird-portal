@@ -49,7 +49,7 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
     };
     const offers: Offer[] = [
       { id: '11111111-1111-1111-1111-111111111111', reader_id: r.id, kind: 'live', title: 'You + them, on the table', description: 'Your synastry and three cards', minutes: 45, price_cents: 5500, active: true, position: 0 },
-      { id: '22222222-2222-2222-2222-222222222222', reader_id: r.id, kind: 'written', title: 'The 11pm question', description: 'One question, answered in writing within 3 days', minutes: null, price_cents: 2500, active: true, position: 1 },
+      { id: '22222222-2222-2222-2222-222222222222', reader_id: r.id, kind: 'written', title: 'The late-night question', description: 'One question, answered in writing within 3 days', minutes: null, price_cents: 2500, active: true, position: 1 },
     ];
     if (view === 'reader-public') return <main className="reader-page"><ReaderProfileView r={{ ...r, status: 'listed' }} offers={offers} bookable /></main>;
     return <main><ReaderEditor token="preview" initial={r} initialOffers={offers} crafts={CRAFTS} languages={LANGUAGES} countries={PAYOUT_COUNTRIES} portal="https://app.astrologybird.com" fee={feeLabel()} /></main>;
