@@ -29,6 +29,10 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [fromAccount, setFromAccount] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  // Which saved record this chart came from ('me' or a person id), so edits can be stored back.
+  const [savedRef, setSavedRef] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const timeRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -49,6 +53,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
         const next = { ...form, ...input };
         setForm(next);
         setFromAccount(true);
+        setSavedRef(ref ?? 'me');
         try { setChart(await calculate(next)); } catch { setError(t.form.errorGeneric); }
       });
       return;
@@ -91,16 +96,51 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
     return data as Chart;
   };
 
+  /** Store edited birth details back on the profile or saved person this chart came from. */
+  const storeEdit = async () => {
+    if (!savedRef || !form.place) return;
+    const sb = supabaseBrowser();
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) throw new Error('signed out');
+    const cols = personColumns(form);
+    const { error: err } = savedRef === 'me'
+      ? await sb.from('profiles').update({
+          display_name: form.name.trim() || null, birth_date: cols.birth_date, birth_time: cols.birth_time, time_unknown: cols.time_unknown,
+          place_name: cols.place_name, lat: cols.lat, lon: cols.lon, timezone: cols.timezone,
+        }).eq('id', session.user.id)
+      : await sb.from('people').update(cols).eq('id', savedRef);
+    if (err) throw err;
+  };
+
+  const startEdit = (focusTime = false) => {
+    setEditing(true);
+    setError(null);
+    if (focusTime) setForm((f) => ({ ...f, timeUnknown: false }));
+    requestAnimationFrame(() => {
+      const el = timeRef.current;
+      el?.closest('form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (focusTime) el?.focus();
+    });
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     if (!form.place) { setTried(true); setError(t.form.errorPlace); return; }
     setBusy(true);
     try {
+      if (editing && fromAccount) {
+        await storeEdit();
+        setChart(await calculate(form));
+        setEditing(false);
+        requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        return;
+      }
       const c = await calculate(form);
       setChart(c);
       setSaveState('idle');
       setFromAccount(false);
+      setEditing(false);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(form)); } catch { /* ignore */ }
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch {
@@ -123,14 +163,15 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
       {fromAccount && chart && (
         <div className="mine-bar">
           <span>✦ {t.acct.mineBar}</span>
+          {!editing && <button type="button" className="btn btn-ghost btn-small" onClick={() => startEdit()}>{t.acct.editDetails}</button>}
           <button type="button" className="btn btn-ghost btn-small" onClick={() => {
             setForm({ name: '', date: '', time: '', timeUnknown: false, place: null, houseSystem: form.houseSystem });
-            setChart(null); setFromAccount(false); setTried(false); setError(null);
+            setChart(null); setFromAccount(false); setEditing(false); setSavedRef(null); setTried(false); setError(null);
             window.history.replaceState(null, '', `${window.location.pathname}?new=1`);
           }}>{t.acct.otherChart}</button>
         </div>
       )}
-      {!(fromAccount && chart) && <form className="form card" onSubmit={submit}>
+      {(!(fromAccount && chart) || editing) && <form className="form card" onSubmit={submit}>
         <label>
           {t.form.name}
           <input value={form.name} maxLength={60} placeholder={t.form.namePlaceholder} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -142,7 +183,7 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
           </label>
           <label>
             {t.form.time}
-            <input type="time" required={!form.timeUnknown} disabled={form.timeUnknown} value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} />
+            <input ref={timeRef} type="time" required={!form.timeUnknown} disabled={form.timeUnknown} value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} />
           </label>
         </div>
         <label className="check">
@@ -152,7 +193,13 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
         {!form.timeUnknown && <p className="hint">{t.form.timeHint}</p>}
         <PlaceSearch lang={lang} t={t} value={form.place} onChange={(place) => setForm((f) => ({ ...f, place }))} showError={tried} />
         {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn" type="submit" disabled={busy}>{busy ? t.form.calculating : t.form.submit}</button>
+        <button className="btn" type="submit" disabled={busy}>{busy ? t.form.calculating : editing && fromAccount ? t.acct.saveRecalc : t.form.submit}</button>
+        {editing && fromAccount && (
+          <button type="button" className="btn btn-ghost btn-small" style={{ alignSelf: 'center' }} onClick={() => {
+            setEditing(false); setError(null);
+            loadSaved(savedRef ?? 'me').then((input) => { if (input) setForm((f) => ({ ...f, ...input })); });
+          }}>{t.acct.cancelEdit}</button>
+        )}
       </form>}
 
       {chart && (
@@ -160,8 +207,10 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
           <div className="result-head">
             <h2>{chart.name ?? t.result.bigThree}</h2>
             <p>
-              {t.result.calculatedFor} {form.place?.name}, {chart.input.date}{chart.input.time ? ` ${chart.input.time}` : ''} ·{' '}
-              {String(chart.utc.hour).padStart(2, '0')}:{String(chart.utc.minute).padStart(2, '0')} {t.result.utc} ({chart.utc.abbreviation})
+              {t.result.calculatedFor} {form.place?.name}, {chart.input.date}
+              {chart.timeKnown
+                ? <>{chart.input.time ? ` ${chart.input.time}` : ''} · {String(chart.utc.hour).padStart(2, '0')}:{String(chart.utc.minute).padStart(2, '0')} {t.result.utc} ({chart.utc.abbreviation})</>
+                : <> · {t.result.timeUnknownShort}</>}
             </p>
           </div>
 
@@ -176,7 +225,8 @@ export default function BirthChartTool({ lang, t, waitlistUrl, sourceUrl }: { la
             <BigCard label={t.result.moon} meaning={t.result.moonText} sign={chart.bigThree.moon} t={t} note={chart.moonSignUncertain ? t.result.moonUncertain : undefined} />
             {chart.bigThree.rising
               ? <BigCard label={t.result.rising} meaning={t.result.risingText} sign={chart.bigThree.rising} t={t} />
-              : <div className="card big"><div className="label">{t.result.rising}</div><div className="meaning" style={{ marginTop: 24 }}>{t.result.risingUnknown}</div></div>}
+              : <div className="card big"><div className="label">{t.result.rising}</div><div className="meaning" style={{ marginTop: 24 }}>{t.result.risingUnknown}</div>
+                  {(fromAccount || !editing) && <button type="button" className="btn btn-small" style={{ marginTop: 18 }} onClick={() => startEdit(true)}>{t.result.addTime}</button>}</div>}
           </section>
 
           <div className="card wheel-wrap"><ChartWheel chart={chart} t={t} /></div>
