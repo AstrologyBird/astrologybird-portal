@@ -30,7 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: t.meta.title,
     description: t.meta.description,
     icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
-    openGraph: { siteName: 'AstrologyBird', locale: lang === 'nl' ? 'nl_NL' : 'en_GB', images: ['/cards/card-back.jpg'] },
+    openGraph: { siteName: 'AstrologyBird', locale: lang === 'nl' ? 'nl_NL' : 'en_GB', images: [{ url: '/social-preview.jpg', width: 1200, height: 630, alt: 'AstrologyBird: Night owl questions.' }] },
+    twitter: { card: 'summary_large_image', images: ['/social-preview.jpg'] },
   };
 }
 
@@ -65,17 +66,18 @@ export default async function LangLayout({ children, params }: { children: React
               label={t.nav.label}
               menuLabel={t.nav.menu}
               closeLabel={t.nav.close}
+              accounts={ACCOUNTS_OPEN}
               items={[
                 { path: '/relationship', label: t.nav.relationship, hint: t.nav.relationshipHint },
-                { path: '/', label: t.nav.chart, hint: t.nav.chartHint },
+                { path: '/', label: t.nav.chart, hint: t.nav.chartHint, signedInLabel: t.nav.myChart, signedInHint: t.nav.myChartHint },
                 { path: 'card', label: t.nav.card, hint: t.nav.cardHint, href: `${SITE}/oracle` },
                 ACCOUNTS_OPEN
                   ? { path: '/club', label: t.lounge.nav, hint: t.nav.clubHint }
                   : { path: 'club', label: t.lounge.nav, hint: t.nav.clubHint, href: `${SITE}/#club` },
                 { path: '/readers', label: t.nav.readers, hint: t.nav.readersHint },
+                { path: 'read-with-us', label: t.nav.becomeReader, hint: t.nav.becomeReaderHint, href: `${SITE}/read-with-us` },
               ]}
               extra={[
-                { path: 'read-with-us', label: t.nav.becomeReader, href: `${SITE}/read-with-us` },
                 { path: 'blog', label: t.nav.blog, href: `${SITE}/blog` },
               ]}
             />

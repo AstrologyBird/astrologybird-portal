@@ -10,7 +10,7 @@ const DESC = 'The synastry aspects that matter most in love: Sun-Moon, Venus-Mar
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (lang !== 'en') return {};
-  return { title: TITLE, description: DESC, alternates: enOnly('/synastry-aspects'), openGraph: { title: TITLE, description: DESC, type: 'article' } };
+  return { title: TITLE, description: DESC, alternates: enOnly('/synastry-aspects'), openGraph: { title: TITLE, description: DESC, type: 'article', images: ['/social-preview.jpg'] } };
 }
 
 export default async function SynastryAspects({ params }: { params: Promise<{ lang: string }> }) {

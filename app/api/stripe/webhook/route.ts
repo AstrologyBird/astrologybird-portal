@@ -3,7 +3,7 @@ import type Stripe from 'stripe';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
 import { planForPrice, stripe, type Plan } from '../../../../lib/stripe';
 import { ADMIN_TO, esc, sendMail } from '../../../../lib/readers';
-import { adminBookingUrl, mailReader, move } from '../../../../lib/bookings';
+import { adminBookingUrl, markPaid, move } from '../../../../lib/bookings';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,13 +38,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ received: true });
       }
       if (session.payment_status !== 'paid') return NextResponse.json({ received: true, note: 'not paid yet' });
-      const piId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
-      const pi = piId ? await s.paymentIntents.retrieve(piId) : null;
-      const chargeId = pi ? (typeof pi.latest_charge === 'string' ? pi.latest_charge : pi.latest_charge?.id) : null;
-      const b = await move(admin, bookingId, ['pending_payment', 'canceled'], {
-        status: 'requested', requested_at: new Date().toISOString(), payment_intent_id: piId ?? null, charge_id: chargeId ?? null, closed_at: null,
-      });
-      if (b) await mailReader(admin, b, 'request');
+      await markPaid(admin, session);
       return NextResponse.json({ received: true });
     }
   }

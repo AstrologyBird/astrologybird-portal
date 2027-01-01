@@ -25,4 +25,12 @@ export function stripe(): Stripe | null {
   return client;
 }
 
-export const appUrl = () => (process.env.NEXT_PUBLIC_APP_URL || 'https://app.astrologybird.com').replace(/\/$/, '');
+/**
+ * Where links in mails and Stripe redirects point. A Vercel preview points at itself, so a test
+ * run there (with Stripe test keys) never sends anyone to the live site.
+ */
+export const siteUrl = (override?: string) =>
+  (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_BRANCH_URL
+    ? `https://${process.env.VERCEL_BRANCH_URL}`
+    : override || 'https://app.astrologybird.com').replace(/\/$/, '');
+export const appUrl = () => siteUrl(process.env.NEXT_PUBLIC_APP_URL);

@@ -1,11 +1,11 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { supabaseServer } from '../../../lib/supabase/server';
-import type { ProfileRow } from '../../../lib/people';
+import type { PersonRow, ProfileRow } from '../../../lib/people';
 import type { Chart } from '../../../lib/chart-types';
 import { FREE_BIRD_QUESTIONS, isMember, questionsUsedThisMonth } from '../../../lib/membership';
-import { cardOfTheDay, describeChart, describeTransits, moonPhase, natalChart, personalTransits, skyNow } from '../../../lib/sky';
-import { BIRD_CHAT, BIRD_PERSONA, SKY_TOOL, skyContext } from '../../../lib/bird-prompt';
-import { describePeriod, isoDay, MAX_PERIOD_DAYS, periodTransits } from '../../../lib/period-transits';
+import { cardOfTheDay, describeChart, describeTransits, moonPhase, natalChart, personalTransits, personChart, skyNow } from '../../../lib/sky';
+import { BIRD_CHAT, BIRD_PERSONA, PERSON_TOOL, SKY_TOOL, skyContext } from '../../../lib/bird-prompt';
+import { describePeriod, describeSynastry, isoDay, MAX_PERIOD_DAYS, periodTransits } from '../../../lib/period-transits';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -30,6 +30,29 @@ async function runSkyTool(natal: Chart, input: unknown): Promise<{ content: stri
   } catch (err) {
     console.error('bird sky tool failed', err);
     return { content: 'the chart engine could not compute this period right now; answer from the natal chart only and say the timing could not be checked', isError: true };
+  }
+}
+
+const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+/** Runs the person_chart tool: a saved person's chart plus synastry with the asker. */
+async function runPersonTool(natal: Chart, people: PersonRow[], profile: ProfileRow, input: unknown): Promise<{ content: string; isError: boolean }> {
+  const name = typeof (input as { name?: unknown })?.name === 'string' ? norm((input as { name: string }).name) : '';
+  const person = name ? people.find((p) => norm(p.name) === name)
+    ?? people.find((p) => norm(p.name).split(/\s+/)[0] === name.split(/\s+/)[0])
+    ?? people.find((p) => norm(p.name).includes(name) || name.includes(norm(p.name))) : undefined;
+  if (!person) {
+    return { content: `No saved person called that. Saved: ${people.map((p) => p.name).join(', ') || 'nobody yet'}. Answer from the asker's own chart and sky, then invite them to add this person's birth date.`, isError: false };
+  }
+  try {
+    const chart = await personChart(person, profile.house_system);
+    return {
+      content: `${person.name}${person.relation ? ` (${person.relation})` : ''}, born ${person.birth_date}${person.time_unknown ? ', birth time unknown' : ''}.\n${describeChart(chart)}\n\nSynastry with the asker:\n${describeSynastry(natal, chart, 'asker', person.name)}`,
+      isError: false,
+    };
+  } catch (err) {
+    console.error('bird person tool failed', err);
+    return { content: 'the chart engine could not compute this chart right now; answer from the asker\'s own chart', isError: true };
   }
 }
 
@@ -71,10 +94,12 @@ export async function POST(req: Request) {
   const natalP = natalChart(profile);
   if (!natalP) return json({ error: 'profile' }, 400);
 
-  const [natal, sky, history] = await Promise.all([
+  const [natal, sky, history, peopleRes] = await Promise.all([
     natalP, skyNow(),
     sb.from('bird_messages').select('role,content').eq('owner_id', user.id).order('created_at', { ascending: false }).limit(HISTORY),
+    sb.from('people').select('*').order('created_at').limit(50),
   ]);
+  const people = (peopleRes.data ?? []) as PersonRow[];
 
   const { error: insertError } = await sb.from('bird_messages').insert({ owner_id: user.id, role: 'user', content: question });
   if (insertError) return json({ error: 'save' }, 500);
@@ -85,7 +110,8 @@ export async function POST(req: Request) {
     name: profile.display_name, natal: describeChart(natal), transits: describeTransits(personalTransits(sky, natal, 8)),
     moonPhase: moonPhase(sky).key, today: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date()),
     card: { ...card.en, name: card.en.name, title: card.en.title },
-  }) + (lang === 'nl' ? '\n\nTheir account language is Dutch.' : '');
+  }) + `\n\nPeople they saved (use person_chart for their chart): ${people.length ? people.map((p) => `${p.name}${p.relation ? ` (${p.relation})` : ''}`).join(', ') : 'none yet'}.`
+    + (lang === 'nl' ? '\n\nTheir account language is Dutch.' : '');
 
   // Past turns, oldest first; the API needs strictly alternating roles starting with the user.
   const past: Anthropic.Beta.BetaMessageParam[] = [];
@@ -110,7 +136,7 @@ export async function POST(req: Request) {
       { type: 'text', text: `${BIRD_PERSONA}\n\n${BIRD_CHAT}`, cache_control: { type: 'ephemeral' } },
       { type: 'text', text: system },
     ],
-    tools: [SKY_TOOL],
+    tools: [SKY_TOOL, PERSON_TOOL],
     // On the last round the tool stays defined (earlier turns use it) but may not be called again.
     ...(tools ? {} : { tool_choice: { type: 'none' as const } }),
     messages,
@@ -142,7 +168,9 @@ export async function POST(req: Request) {
           if (final.stop_reason !== 'tool_use') break;
           const calls = final.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === 'tool_use');
           const results = await Promise.all(calls.map(async (call) => {
-            const r = call.name === SKY_TOOL.name ? await runSkyTool(natal, call.input) : { content: 'unknown tool', isError: true };
+            const r = call.name === SKY_TOOL.name ? await runSkyTool(natal, call.input)
+              : call.name === PERSON_TOOL.name ? await runPersonTool(natal, people, profile, call.input)
+              : { content: 'unknown tool', isError: true };
             return { type: 'tool_result' as const, tool_use_id: call.id, content: r.content, is_error: r.isError };
           }));
           messages.push({ role: 'assistant', content: final.content }, { role: 'user', content: results });

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ sign: str
   if (!s) return {};
   const title = `Venus in ${s.name}: how you love and what attracts you · AstrologyBird`;
   const description = `${s.venus.intro}`.slice(0, 155).replace(/\s+\S*$/, '…');
-  return { title, description, alternates: enOnly(`/venus/${s.id}`), openGraph: { title, description, type: 'article' } };
+  return { title, description, alternates: enOnly(`/venus/${s.id}`), openGraph: { title, description, type: 'article', images: ['/social-preview.jpg'] } };
 }
 
 export default async function VenusSign({ params }: { params: Promise<{ lang: string; sign: string }> }) {

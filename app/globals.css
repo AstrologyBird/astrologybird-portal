@@ -779,3 +779,13 @@ label > .error { display: block; margin-top: 4px; }
   .share-actions .btn { width: 100%; }
   .share-preview img, .share-preview-wait { width: 180px; height: 320px; }
 }
+
+/* Sign-in code under "Check your inbox": works in any browser, next to the link */
+.login-code { width: 100%; max-width: 360px; display: grid; gap: 8px; margin-top: 8px; text-align: left; }
+.login-code label { font-size: 14px; color: var(--muted); }
+.login-code-row { display: flex; gap: 10px; }
+.login-code-row input { flex: 1; min-width: 0; font-size: 20px; letter-spacing: .25em; text-align: center; }
+
+/* Header: "Log in" and "Menu" on exactly the same line and the same height */
+.menu-wrap { display: flex; align-items: center; }
+.topbar .login-btn, .menu-toggle { min-height: 36px; box-sizing: border-box; line-height: 1; }
