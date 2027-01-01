@@ -131,8 +131,10 @@ export async function POST(req: Request) {
   };
 
   const invalid =
-    !a.name || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(a.email) || !a.agreed || !a.crafts.length || !a.languages.length ||
-    !looksLikeUrl(a.website) || (a.sample && !looksLikeUrl(a.sample)) || a.about.length < 20;
+    // Required: name, email, Instagram/TikTok (or, from the older form, a website), what you read, the code.
+    // Everything else is optional. Instagram is only for our review and never shown on the profile.
+    !a.name || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(a.email) || !a.agreed || !a.crafts.length ||
+    !(a.social || a.website) || (a.website && !looksLikeUrl(a.website)) || (a.sample && !looksLikeUrl(a.sample));
   if (invalid) return json(req, { error: 'invalid' }, 400);
 
   // Spam patterns that a reader would never send.

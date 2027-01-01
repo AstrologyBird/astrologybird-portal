@@ -1,6 +1,6 @@
 # AstrologyBird
 
-> AstrologyBird is an astrology site for the questions people ask at 11pm: who you are when nobody is watching, why one person still gets under your skin, what to do with the part of yourself you would rather not look at. It offers a free birth chart, a free relationship chart (synastry and composite) for you and someone else, a free 26-card astrology oracle, an AI astrologer called Ask the Bird, and Night Owls, a members' chat for astrology lovers.
+> AstrologyBird is an astrology site for the questions that keep people up at night: who you are when nobody is watching, why one person still gets under your skin, what to do with the part of yourself you would rather not look at. It offers a free birth chart, a free relationship chart (synastry and composite) for you and someone else, a free 26-card astrology oracle, an AI astrologer called Ask the Bird, and Night Owls, a members' chat for astrology lovers.
 
 Key facts:
 - Birth charts and relationship charts are free, with or without an account. Charts are calculated with the Swiss Ephemeris (Placidus houses by default, Whole Sign as an option). Without an exact birth time, the rising sign and houses are left out.
@@ -25,7 +25,7 @@ Key facts:
 # FAQ
 
 ## What is AstrologyBird?
-An astrology site for the questions you only ask at 11pm. You can make your birth chart and a relationship chart for free, pull a card from the AstrologyBird Oracle, ask an AI astrologer about your chart, and talk with other astrology lovers in Night Owls.
+An astrology site for the questions that keep you up at night. You can make your birth chart and a relationship chart for free, pull a card from the AstrologyBird Oracle, ask an AI astrologer about your chart, and talk with other astrology lovers in Night Owls.
 
 ## Is the birth chart really free?
 Yes. The birth chart and the relationship chart (synastry and composite) are free, without an account. With a free account you can save your chart and the people you compare it with.

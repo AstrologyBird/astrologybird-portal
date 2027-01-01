@@ -40,7 +40,7 @@ export default function BookForm({ offerId, kind, readerFirst, price, defaultNam
   return (
     <form className="card form" onSubmit={submit}>
       <label>Your first name<input maxLength={40} value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" aria-invalid={bad.includes('name')} />{err('name')}</label>
-      <label>What’s on your mind?<textarea rows={5} maxLength={1500} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="The question you’d only ask at 11pm." aria-invalid={bad.includes('question')} />{err('question')}</label>
+      <label>What’s on your mind?<textarea rows={5} maxLength={1500} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="The question that keeps you up at night." aria-invalid={bad.includes('question')} />{err('question')}</label>
       {kind === 'live' && (
         <label>When suits you?<input maxLength={300} value={times} onChange={(e) => setTimes(e.target.value)} placeholder="Weekday evenings, or Sat morning" aria-invalid={bad.includes('times')} />{err('times')}</label>
       )}
