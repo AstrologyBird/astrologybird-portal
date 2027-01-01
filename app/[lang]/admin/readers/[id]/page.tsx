@@ -4,6 +4,7 @@ import { isLocale } from '../../../../../lib/i18n';
 import { supabaseAdmin } from '../../../../../lib/supabase/admin';
 import { READER_COLUMNS, adminKey, adminKeyOk, profileUrl, type Reader } from '../../../../../lib/readers';
 import ReaderProfileView from '../../../../../components/ReaderProfileView';
+import { OFFER_COLUMNS, adminBookingKey, type Offer } from '../../../../../lib/bookings';
 
 // AstrologyBird's review page, opened from the review e-mail. The signed key in the link
 // is the login. "all" lists every profile that waits for review.
@@ -14,7 +15,7 @@ const DONE: Record<string, string> = {
   approved: 'Approved. The profile is live and the reader got an e-mail.',
   declined: 'Marked as not a match. The reader got a kind e-mail.',
   paused: 'Taken offline. The reader was not e-mailed.',
-  nobooking: 'This profile has no booking link yet, so it can’t go live.',
+  nooffers: 'This profile has no offers yet, so it can’t go live.',
 };
 
 export default async function ReviewPage({ params, searchParams }: {
@@ -48,6 +49,7 @@ export default async function ReviewPage({ params, searchParams }: {
         <Section title="Live" list={group('listed')} />
         <Section title="Offline" list={group('paused')} />
         <Section title="Still setting up their profile" list={group('draft')} />
+        <p className="hint" style={{ textAlign: 'center' }}><a href={`/admin/bookings/all?k=${adminBookingKey('all')}`}>Bookings, KOR counter and DAC7</a></p>
       </main>
     );
   }
@@ -56,6 +58,7 @@ export default async function ReviewPage({ params, searchParams }: {
   if (!data) notFound();
   const r = data as Reader;
   const { data: priv } = await admin.from('reader_private').select('email, application_id').eq('reader_id', id).maybeSingle();
+  const { data: offers } = await admin.from('reader_offers').select(OFFER_COLUMNS).eq('reader_id', id).order('position');
   const { data: app } = priv?.application_id
     ? await admin.from('reader_applications').select('website, instagram, about, sample_reading_url, created_at').eq('id', priv.application_id).maybeSingle()
     : { data: null };
@@ -83,7 +86,8 @@ export default async function ReviewPage({ params, searchParams }: {
           {r.status === 'paused' && <Btn action="relist" label="Put back online" />}
         </div>
       </section>
-      <ReaderProfileView r={r} preview />
+      <ReaderProfileView r={r} offers={(offers ?? []) as Offer[]} bookable={r.payouts_ready} preview />
+      <p className="hint" style={{ textAlign: 'center' }}>Payouts {r.payouts_ready ? 'connected' : 'not connected yet (clients can’t book until they are)'} · Reader agreement {r.agreed_terms_at ? 'accepted' : 'not accepted'}</p>
       <section className="card review-app">
         <h3>From the application</h3>
         <dl className="reader-facts">

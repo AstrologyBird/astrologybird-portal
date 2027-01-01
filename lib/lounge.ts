@@ -1,3 +1,4 @@
+import { hasContactDetails } from './no-contact';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { isMember } from './membership';
 import { SIGNS } from './glyphs';
@@ -110,13 +111,7 @@ export async function blockedIds(admin: SupabaseClient, userId: string): Promise
  */
 export function bodyProblem(body: string): 'length' | 'contact' | null {
   if (!body || body.length > MAX_BODY) return 'length';
-  const s = body.toLowerCase();
-  if (/(https?:\/\/|www\.)/.test(s)) return 'contact';
-  if (/\b[a-z0-9-]+\.(com|nl|net|org|io|me|app|ly|gg|co|be|de|info|link|to|tv|xyz|site|online|shop)\b/.test(s)) return 'contact';
-  if (/[a-z0-9._%+-]+\s*(@|\(at\)|\[at\])\s*[a-z0-9-]+\s*(\.|dot)\s*[a-z]{2,}/.test(s)) return 'contact';
-  if ((s.replace(/[^0-9]/g, '').length >= 9) && /(\+|00)?\d[\d\s().-]{7,}\d/.test(s)) return 'contact';
-  if (/(^|\s)@[a-z0-9_.]{3,}/.test(s)) return 'contact';
-  if (/\b(whats\s?app|telegram|snap(chat)?|insta(gram)?|tiktok|kik|signal|discord|onlyfans|cash\s?app|paypal|tikkie|venmo)\b/.test(s)) return 'contact';
+  if (hasContactDetails(body)) return 'contact';
   return null;
 }
 

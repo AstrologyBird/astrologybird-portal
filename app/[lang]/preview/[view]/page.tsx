@@ -1,5 +1,10 @@
 // Local preview with sample people, for design work without signing in.
 // Never available in production.
+import type { Booking, BookingMessage, Offer } from '../../../../lib/bookings';
+import { feeFor, feeLabel } from '../../../../lib/bookings';
+import BookingView from '../../../../components/BookingView';
+import BookForm from '../../../../components/BookForm';
+import { PAYOUT_COUNTRIES } from '../../../../lib/reader-payouts';
 import { notFound } from 'next/navigation';
 import { getDictionary, isLocale } from '../../../../lib/i18n';
 import type { PersonRow, ProfileRow } from '../../../../lib/people';
@@ -38,11 +43,29 @@ export default async function Preview({ params }: { params: Promise<{ lang: stri
     const r: Reader = {
       id: '00000000-0000-0000-0000-000000000000', slug: 'luna-reads', display_name: 'Luna Vermeer', tagline: 'Tarot for the decisions you keep postponing',
       bio: 'I read for people who already know the answer but need to hear it out loud. Sessions are 45 minutes on video, cards on the table, no fortune telling.',
-      photo_url: null, modalities: ['Tarot', 'Astrology'], languages: ['EN', 'NL'], timezone: 'Europe/Amsterdam', booking_url: 'https://example.com/book',
-      price_from_eur: 45, founding: true, bird_certified: false, status: 'draft', submitted_at: null, reviewed_at: null,
+      photo_url: null, modalities: ['Tarot', 'Astrology'], languages: ['EN', 'NL'], timezone: 'Europe/Amsterdam', booking_url: null,
+      price_from_eur: 25, founding: true, bird_certified: false, status: 'draft', submitted_at: null, reviewed_at: null,
+      payouts_ready: view === 'reader-public', country: 'NL', agreed_terms_at: null,
     };
-    if (view === 'reader-public') return <main className="reader-page"><ReaderProfileView r={{ ...r, status: 'listed' }} /></main>;
-    return <main><ReaderEditor token="preview" initial={r} crafts={CRAFTS} languages={LANGUAGES} portal="https://app.astrologybird.com" /></main>;
+    const offers: Offer[] = [
+      { id: '11111111-1111-1111-1111-111111111111', reader_id: r.id, kind: 'live', title: 'You + them, on the table', description: 'Your synastry and three cards', minutes: 45, price_cents: 5500, active: true, position: 0 },
+      { id: '22222222-2222-2222-2222-222222222222', reader_id: r.id, kind: 'written', title: 'The 11pm question', description: 'One question, answered in writing within 3 days', minutes: null, price_cents: 2500, active: true, position: 1 },
+    ];
+    if (view === 'reader-public') return <main className="reader-page"><ReaderProfileView r={{ ...r, status: 'listed' }} offers={offers} bookable /></main>;
+    return <main><ReaderEditor token="preview" initial={r} initialOffers={offers} crafts={CRAFTS} languages={LANGUAGES} countries={PAYOUT_COUNTRIES} portal="https://app.astrologybird.com" fee={feeLabel()} /></main>;
+  }
+  if (view === 'booking-reader' || view === 'booking-client' || view === 'book') {
+    if (view === 'book') return <main className="booking-page"><section className="hero"><div className="eyebrow">45 min · live video · €55</div><h1>You + them, on the table</h1><p className="lead">with Luna Vermeer</p></section><BookForm offerId="x" kind="live" readerFirst="Luna" price="€55" defaultName="Sam" /></main>;
+    const b: Booking = {
+      id: '33333333-3333-3333-3333-333333333333', reader_id: 'r', offer_id: null, client_id: '', client_name: 'Sam', kind: 'live', title: 'You + them, on the table', minutes: 45,
+      price_cents: 5500, fee_cents: null, status: 'requested', question: 'He texted again after three months. Is this Venus retrograde or is he actually back?', preferred_times: 'Weekday evenings after 20:00',
+      scheduled_at: null, reading: null, issue_note: null, payment_intent_id: null, charge_id: null, transfer_id: null, refund_id: null, video_room: null,
+      requested_at: null, accepted_at: null, delivered_at: null, completed_at: null, created_at: '2027-01-01T12:00:00Z',
+    };
+    const msgs: BookingMessage[] = [{ id: 1, sender: 'client', body: 'Sunday works too if that’s easier!', created_at: '2027-01-01T12:05:00Z' }];
+    return <main className="booking-page">{view === 'booking-reader'
+      ? <BookingView role="reader" booking={b} messages={msgs} otherName="Sam" k="x" fee={feeFor(5500)} />
+      : <BookingView role="client" booking={{ ...b, status: 'accepted', scheduled_at: '2027-01-05T19:30:00Z' }} messages={[...msgs, { id: 2, sender: 'system', body: 'Accepted. The session is on Tuesday 5 January 2027 at 20:30 CET.', created_at: '2027-01-01T13:00:00Z' }]} otherName="Luna Vermeer" />}</main>;
   }
   if (view === 'constellation') {
     const sky = await loadSky(PROFILE, PEOPLE, false, t.con.you);

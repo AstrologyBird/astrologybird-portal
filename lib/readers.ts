@@ -30,9 +30,12 @@ export type Reader = {
   status: ReaderStatus;
   submitted_at: string | null;
   reviewed_at: string | null;
+  payouts_ready: boolean;
+  country: string;
+  agreed_terms_at: string | null;
 };
 export const READER_COLUMNS =
-  'id, slug, display_name, tagline, bio, photo_url, modalities, languages, timezone, booking_url, price_from_eur, founding, bird_certified, status, submitted_at, reviewed_at';
+  'id, slug, display_name, tagline, bio, photo_url, modalities, languages, timezone, booking_url, price_from_eur, founding, bird_certified, status, submitted_at, reviewed_at, payouts_ready, country, agreed_terms_at';
 
 function secret(): string | null {
   return process.env.FORM_SECRET || process.env.CRON_SECRET || process.env.SUPABASE_SECRET_KEY || null;
@@ -120,12 +123,12 @@ export function mailWelcome(name: string, token: string) {
     subject: 'Set up your AstrologyBird profile',
     html: shell(
       h(`Thanks, ${first}. You can start right away.`) +
-      p('Set up your reader profile now: your photo, a few lines about how you read, and the link where clients book you.') +
+      p('Set up your reader profile now: your photo, a few lines about how you read, and what clients can book with you.') +
       button(url, 'Set up my profile') +
       p('When it looks right, press <b>Send for review</b>. We read every profile ourselves and you hear from us by e-mail, also if it’s not a match.') +
       p('<span style="color:#b8b4c8;font-size:14px">This link is only for you. Keep this e-mail: you can use the same link to change your profile later.</span>'),
     ),
-    text: `Thanks, ${first}. You can start right away.\n\nSet up your reader profile now: ${url}\n\nWhen it looks right, press "Send for review". We read every profile ourselves and you hear from us by e-mail, also if it's not a match.\n\nThis link is only for you. Keep this e-mail: you can use the same link to change your profile later.\n\nAstrologyBird`,
+    text: `Thanks, ${first}. You can start right away.\n\nSet up your reader profile now (your photo, how you read, what clients can book): ${url}\n\nWhen it looks right, press "Send for review". We read every profile ourselves and you hear from us by e-mail, also if it's not a match.\n\nThis link is only for you. Keep this e-mail: you can use the same link to change your profile later.\n\nAstrologyBird`,
   };
 }
 
@@ -137,10 +140,11 @@ export function mailApproved(r: Reader) {
       h(`Welcome, ${r.display_name.split(' ')[0]}.`) +
       p('We read your profile and said yes. It’s live now:') +
       button(live, 'See my profile') +
-      p('Clients book you on your own site, and the listing is free during the founding period.') +
+      p('Clients book and pay you here, and the session happens here too. Joining is free; you only give up a small fee for each booking you accept.') +
+      p('One thing left if you haven’t done it: connect your payouts in your profile, so the Book button shows.') +
       p('Want to change something? Use the link from your first e-mail.'),
     ),
-    text: `Welcome, ${r.display_name.split(' ')[0]}.\n\nWe read your profile and said yes. It's live now: ${live}\n\nClients book you on your own site, and the listing is free during the founding period.\n\nWant to change something? Use the link from your first e-mail.\n\nAstrologyBird`,
+    text: `Welcome, ${r.display_name.split(' ')[0]}.\n\nWe read your profile and said yes. It's live now: ${live}\n\nClients book and pay you here, and the session happens here too. Joining is free; you only give up a small fee for each booking you accept.\n\nOne thing left if you haven't done it: connect your payouts in your profile, so the Book button shows.\n\nWant to change something? Use the link from your first e-mail.\n\nAstrologyBird`,
   };
 }
 
@@ -158,11 +162,11 @@ export function mailDeclined(r: Reader) {
 }
 
 /** To AstrologyBird: one profile is ready, one button to open it and click OK. */
-export function mailReview(r: Reader, email: string, application: Record<string, unknown> | null) {
+export function mailReview(r: Reader, email: string, application: Record<string, unknown> | null, offers: string[] = []) {
   const url = reviewUrl(r.id);
   const rows: [string, string][] = [
     ['Name', r.display_name], ['E-mail', email], ['Tagline', r.tagline || ''], ['Crafts', r.modalities.join(', ')],
-    ['Languages', r.languages.join(', ')], ['Booking link', r.booking_url || ''], ['Price from', r.price_from_eur ? `EUR ${r.price_from_eur}` : ''],
+    ['Languages', r.languages.join(', ')], ['Offers', offers.join('\n')], ['Payouts', r.payouts_ready ? 'connected' : 'not connected yet'],
     ['About', r.bio || ''],
     ...(application ? ([['Sample reading', String(application.sample_reading_url || '')], ['From the application', String(application.about || '')]] as [string, string][]) : []),
   ];
