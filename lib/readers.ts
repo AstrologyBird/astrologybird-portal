@@ -1,11 +1,12 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { siteUrl } from './stripe';
 
 // Founding readers: apply on www.astrologybird.com/read-with-us, set up their own profile
 // straight away through a private link, send it for review, and AstrologyBird clicks OK.
 // Every e-mail along the way goes out automatically and is signed "AstrologyBird".
 
-export const PORTAL = (process.env.PORTAL_URL || 'https://app.astrologybird.com').replace(/\/$/, '');
+export const PORTAL = siteUrl(process.env.PORTAL_URL);
 export const CRAFTS = ['Astrology', 'Tarot', 'Oracle', 'Coaching', 'Shadow work', 'Other'];
 export const LANGUAGES = ['EN', 'NL', 'ES', 'DE', 'FR', 'PT', 'Other'];
 export const ADMIN_TO = (process.env.READER_APPLICATION_TO || 'info@astrologybird.com,daphnedatema@gmail.com')
