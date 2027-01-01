@@ -30,7 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: t.meta.title,
     description: t.meta.description,
     icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
-    openGraph: { siteName: 'AstrologyBird', locale: lang === 'nl' ? 'nl_NL' : 'en_GB', images: ['/cards/card-back.jpg'] },
+    openGraph: { siteName: 'AstrologyBird', locale: lang === 'nl' ? 'nl_NL' : 'en_GB', images: [{ url: '/social-preview.jpg', width: 1200, height: 630, alt: 'AstrologyBird: Night owl questions.' }] },
+    twitter: { card: 'summary_large_image', images: ['/social-preview.jpg'] },
   };
 }
 
