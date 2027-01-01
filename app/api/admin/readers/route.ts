@@ -23,7 +23,8 @@ export async function POST(req: Request) {
 
   if (action === 'approve') {
     if (r.status === 'listed') return back('approved');
-    if (!r.booking_url) return back('nobooking');
+    const { count } = await admin.from('reader_offers').select('id', { count: 'exact', head: true }).eq('reader_id', id);
+    if (!count) return back('nooffers');
     await admin.from('readers').update({ status: 'listed', reviewed_at: now }).eq('id', id);
     if (priv.application_id) await admin.from('reader_applications').update({ status: 'accepted' }).eq('id', priv.application_id);
     await sendMail({ to: priv.email, ...mailApproved(r) });

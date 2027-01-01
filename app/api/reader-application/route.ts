@@ -168,7 +168,6 @@ export async function POST(req: Request) {
     const { data: reader, error: rErr } = await admin.from('readers').insert({
       slug: await freeSlug(admin, a.name), display_name: a.name.slice(0, 60),
       modalities: a.crafts, languages: a.languages.filter((l) => l !== 'Other'), timezone: a.timezone.slice(0, 64) || null,
-      booking_url: a.website ? (/^https?:\/\//i.test(a.website) ? a.website : `https://${a.website}`) : null,
       founding: true, status: 'draft',
     }).select('id').single();
     if (rErr || !reader) {

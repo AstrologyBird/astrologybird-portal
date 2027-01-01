@@ -44,8 +44,16 @@ export function Terms({ lang }: { lang: Locale }) {
       <h2>6. Right of withdrawal</h2>
       <p>As a consumer in the EU you normally have 14 days to withdraw from an online purchase. The membership gives you digital content and features right away. Before paying, you ask us to start immediately and confirm that you lose your right of withdrawal once access starts. Without that confirmation we cannot start your membership. You can still cancel any time as described above.</p>
 
-      <h2>7. Readers in our directory</h2>
-      <p>Readers listed on astrologybird.com are independent. If you book a reading, you make the agreement and payment directly with the reader. AstrologyBird is not a party to that agreement and is not responsible for the reading, but we do want to hear about any reader who breaks The Bird Code.</p>
+      <h2>7. Booking a reader</h2>
+      <p>Readers on AstrologyBird are independent. When you book a reading, you buy it from the reader: the reader is the seller, sets the price and the offer, and is responsible for the reading. AstrologyBird is an intermediary. We arrange the booking and take your payment in the name and for the account of the reader, through Stripe. Your payment to us counts as payment to the reader. We hold it until the session has happened and then pass it on to the reader, minus our fee. The price you see is the price you pay; our fee is charged to the reader, not to you.</p>
+      <ul>
+        <li>The reader has 48 hours to accept. If they don&apos;t, or they say no, you get the full amount back automatically.</li>
+        <li>You can cancel for a full refund until the reader accepts, and for a live session until 24 hours before it starts. If the reader cancels or doesn&apos;t show up, you get the full amount back.</li>
+        <li>After the session you have 48 hours to tell us if something went wrong. We then decide between a refund and paying the reader.</li>
+        <li>When booking you ask the reader to start within 14 days; once the reading is done you can no longer withdraw.</li>
+        <li>Everything between you and the reader stays on AstrologyBird: links and contact details are blocked in messages. This protects your money.</li>
+      </ul>
+      <p>For readers: you join for free. For each booking you accept, AstrologyBird charges you an intermediary fee (10% of the booking, at least €2), which we keep from the payment before passing the rest on. You sell your readings in your own name and are responsible for your own taxes, including any VAT on your readings. EU law (DAC7) requires us to report what you earn through AstrologyBird to the Dutch tax office once a year, and to send you a copy. You agree to serve clients you meet here only through AstrologyBird; a reader who breaks this, or The Bird Code, is removed.</p>
 
       <h2>8. Fair use</h2>
       <p>Do not misuse the service: no attempts to break in, scrape it at scale, resell access or use the Bird to harm others. We may suspend accounts that do.</p>
@@ -83,6 +91,8 @@ export function Privacy({ lang }: { lang: Locale }) {
         <li><strong>Your conversations with the Bird</strong>, so the conversation can continue and to count free questions.</li>
         <li><strong>The club chat</strong>: the name and placements you chose to show there, your messages in rooms, sky groups, circles and private chats, who you asked for or accepted a private chat with, the circles you made, joined or were invited to, the minutes you spent there, and the reports and blocks you made. Other people only see your chosen name, placements and messages (a private message only the person you write with, a circle message only the people in that circle), never your e-mail, real name or birth details. If you use &quot;fill in from my chart&quot;, we read your own saved chart to suggest placements; nothing is shown until you save it. To suggest people whose chart may click with yours, we compare only the placements people chose to show, and only among people who were in the club in the last 30 days. If you leave mails about private chats on, we e-mail you when someone asks for a private chat or writes to you while you are away (at most once every 6 hours, never with the message itself); you can turn this off under Edit profile. Reported messages are read by us to keep the chat safe. Each message is sent to Anthropic&apos;s AI for a house-rules check before it is posted; blocked messages and warnings are kept so the two-strike rule can work.</li>
         <li><strong>Digest settings</strong> and which days a digest was sent.</li>
+        <li><strong>Bookings with a reader</strong>: what you booked, your first name, your question, the messages and the reading, and the payment status. The reader sees your first name, question and messages, never your e-mail address.</li>
+        <li><strong>If you are a reader</strong>: your profile, your offers, and the tax details EU law (DAC7) asks us to report once a year to the Dutch tax office: legal name, address, date of birth, tax and VAT number, bank account, and what you earned per quarter. Stripe checks your identity and handles your payouts.</li>
         <li><strong>Membership details</strong>: plan, status, renewal date, Stripe customer number and the moment you asked for immediate access. We never see or store your card or bank details.</li>
       </ul>
 
@@ -91,7 +101,7 @@ export function Privacy({ lang }: { lang: Locale }) {
         <li>To provide your account, charts, the Bird and the membership you asked for (performance of a contract).</li>
         <li>To send the AstrologyBird e-mail (monthly, or a weekly recap for members), only when you switch it on (consent, which you can withdraw in your account).</li>
         <li>To keep the service safe and working (legitimate interest).</li>
-        <li>To keep payment records for 7 years, as Dutch tax law requires (legal obligation).</li>
+        <li>To keep payment records for 7 years, as Dutch tax law requires, and to report readers&apos; earnings under DAC7 (legal obligation).</li>
       </ul>
 
       <h2>Who helps us</h2>
@@ -99,7 +109,8 @@ export function Privacy({ lang }: { lang: Locale }) {
         <li><strong>Supabase</strong>: database and sign-in, stored in the EU (Ireland).</li>
         <li><strong>Vercel</strong>: hosting of the website and its server functions.</li>
         <li><strong>Anthropic</strong>: the AI model behind the Bird. Your question, your chart and today&apos;s sky are sent to it to write the answer. Club chat messages are also sent to it for the house-rules check. Under Anthropic&apos;s commercial terms this data is not used to train its models.</li>
-        <li><strong>Stripe</strong>: payments and invoices.</li>
+        <li><strong>Stripe</strong>: payments, invoices and payouts to readers.</li>
+        <li><strong>Daily</strong>: the private video room for live readings. Video is not recorded.</li>
         <li><strong>Resend</strong>: sending sign-in links and the AstrologyBird e-mail.</li>
         <li><strong>Google</strong> (Tag Manager and Analytics): visit statistics, only after you agree in the cookie notice.</li>
       </ul>

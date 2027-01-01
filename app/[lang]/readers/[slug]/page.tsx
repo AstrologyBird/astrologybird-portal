@@ -4,6 +4,7 @@ import { isLocale } from '../../../../lib/i18n';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
 import { READER_COLUMNS, type Reader } from '../../../../lib/readers';
 import ReaderProfileView from '../../../../components/ReaderProfileView';
+import { OFFER_COLUMNS, bookingsOpen, type Offer } from '../../../../lib/bookings';
 
 // Public reader profile: only shows once AstrologyBird clicked OK (status "listed").
 // Not linked from the menu yet (readers stay in the background for now).
@@ -29,11 +30,12 @@ export default async function ReaderPage({ params }: { params: Promise<{ lang: s
   if (!isLocale(lang)) notFound();
   const r = await load(slug);
   if (!r) notFound();
+  const { data: offers } = await supabaseAdmin()!.from('reader_offers').select(OFFER_COLUMNS).eq('reader_id', r.id).eq('active', true).order('position');
   return (
     <main className="reader-page">
-      <ReaderProfileView r={r} />
+      <ReaderProfileView r={r} offers={(offers ?? []) as Offer[]} bookable={r.payouts_ready && bookingsOpen()} />
       <p className="hint reader-small">
-        Readers book and charge through their own websites. AstrologyBird reads every profile before it goes live, but the reading itself is between you and them. For reflection, not for medical, legal or financial decisions.
+        AstrologyBird reads every profile before it goes live. Readings are for reflection, not for medical, legal or financial decisions.
       </p>
     </main>
   );

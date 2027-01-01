@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 import type Stripe from 'stripe';
 import { supabaseAdmin } from '../../../../lib/supabase/admin';
 import { planForPrice, stripe, type Plan } from '../../../../lib/stripe';
+import { ADMIN_TO, esc, sendMail } from '../../../../lib/readers';
+import { adminBookingUrl, mailReader, move } from '../../../../lib/bookings';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +26,37 @@ export async function POST(req: NextRequest) {
     event = s.webhooks.constructEvent(await req.text(), req.headers.get('stripe-signature') ?? '', secret);
   } catch {
     return NextResponse.json({ error: 'signature' }, { status: 400 });
+  }
+
+  // Bookings (one-off payments for a reader). Memberships are handled below.
+  if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded' || event.type === 'checkout.session.expired') {
+    const session = event.data.object;
+    const bookingId = session.metadata?.booking_id;
+    if (session.mode === 'payment' && bookingId) {
+      if (event.type === 'checkout.session.expired') {
+        await move(admin, bookingId, ['pending_payment'], { status: 'canceled', closed_at: new Date().toISOString() });
+        return NextResponse.json({ received: true });
+      }
+      if (session.payment_status !== 'paid') return NextResponse.json({ received: true, note: 'not paid yet' });
+      const piId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
+      const pi = piId ? await s.paymentIntents.retrieve(piId) : null;
+      const chargeId = pi ? (typeof pi.latest_charge === 'string' ? pi.latest_charge : pi.latest_charge?.id) : null;
+      const b = await move(admin, bookingId, ['pending_payment', 'canceled'], {
+        status: 'requested', requested_at: new Date().toISOString(), payment_intent_id: piId ?? null, charge_id: chargeId ?? null, closed_at: null,
+      });
+      if (b) await mailReader(admin, b, 'request');
+      return NextResponse.json({ received: true });
+    }
+  }
+  if (event.type === 'charge.dispute.created') {
+    const dispute = event.data.object;
+    const chargeId = typeof dispute.charge === 'string' ? dispute.charge : dispute.charge.id;
+    const { data: b } = await admin.from('bookings').select('id, title, status').eq('charge_id', chargeId).maybeSingle();
+    if (b) {
+      if (['requested', 'accepted', 'delivered'].includes(b.status)) await admin.from('bookings').update({ status: 'issue', issue_note: 'Bank dispute (chargeback)', updated_at: new Date().toISOString() }).eq('id', b.id);
+      await sendMail({ to: ADMIN_TO, subject: `Chargeback on booking: ${b.title}`, html: `<p>A client disputed the payment for booking ${esc(b.title)}. Answer it in Stripe within the deadline.</p><p><a href="${esc(adminBookingUrl(b.id))}">Open the booking</a></p>`, text: `A client disputed the payment for booking ${b.title}. Answer it in Stripe within the deadline.\n${adminBookingUrl(b.id)}` });
+    }
+    return NextResponse.json({ received: true });
   }
 
   let sub: Stripe.Subscription | null = null;

@@ -1,9 +1,11 @@
 import type { Reader } from '../lib/readers';
+import type { Offer } from '../lib/bookings';
 
-/** How a reader's profile looks to clients. Used on the public page and in the admin preview. */
-export default function ReaderProfileView({ r, preview = false }: { r: Reader; preview?: boolean }) {
+const price = (c: number) => `€${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
+
+/** How a reader's profile looks to clients. Used on the public page, the reader's editor and the admin preview. */
+export default function ReaderProfileView({ r, offers = [], bookable = false, preview = false }: { r: Reader; offers?: Offer[]; bookable?: boolean; preview?: boolean }) {
   const first = r.display_name.split(' ')[0];
-  const booking = r.booking_url ? `${r.booking_url}${r.booking_url.includes('?') ? '&' : '?'}ref=astrologybird` : null;
   return (
     <article className="card reader-profile">
       <div className="reader-head">
@@ -23,16 +25,26 @@ export default function ReaderProfileView({ r, preview = false }: { r: Reader; p
       <dl className="reader-facts">
         {r.modalities.length > 0 && <div><dt>Crafts</dt><dd>{r.modalities.join(' · ')}</dd></div>}
         {r.languages.length > 0 && <div><dt>Reads in</dt><dd>{r.languages.join(' · ')}</dd></div>}
-        {r.price_from_eur != null && <div><dt>From</dt><dd>EUR {Number(r.price_from_eur).toFixed(0)}</dd></div>}
         {r.timezone && <div><dt>Time zone</dt><dd>{r.timezone}</dd></div>}
       </dl>
       {r.bio && <p className="reader-bio">{r.bio}</p>}
-      {booking && (
-        <div className="reader-book">
-          {preview
-            ? <span className="btn">Book with {first}</span>
-            : <a className="btn" href={booking} target="_blank" rel="noopener">Book with {first}</a>}
-          <p className="hint">You&rsquo;ll book on {first}&rsquo;s own website.</p>
+      {offers.length > 0 && (
+        <div className="offers">
+          {offers.map((o) => (
+            <div key={o.id} className="offer">
+              <div>
+                <div className="offer-title">{o.title}</div>
+                <div className="hint">{o.kind === 'live' ? `${o.minutes} min · live video` : 'Written reading'}{o.description ? ` · ${o.description}` : ''}</div>
+              </div>
+              <div className="offer-buy">
+                <span className="offer-price">{price(o.price_cents)}</span>
+                {preview || !bookable
+                  ? <span className={`btn btn-small${bookable ? '' : ' btn-ghost'}`} aria-disabled="true">{bookable ? 'Book' : 'Soon'}</span>
+                  : <a className="btn btn-small" href={`/readers/${r.slug}/book?offer=${o.id}`}>Book</a>}
+              </div>
+            </div>
+          ))}
+          <p className="hint">You pay here. {first} only gets paid after your session, and if {first} can&rsquo;t take it, you get it all back.</p>
         </div>
       )}
     </article>
